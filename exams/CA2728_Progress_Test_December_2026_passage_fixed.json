@@ -1,0 +1,2340 @@
+{
+ "title": "CA 2027-2028 – Progress Test – December 2026",
+ "parts": [
+  {
+   "title": "I. LISTENING (15 points)",
+   "sections": [
+    {
+     "title": "Part 1",
+     "instruction": "Complete the summary below. Write NO MORE THAN THREE WORDS taken from the recording for each answer. (10 points)",
+     "questions": [
+      {
+       "title": "1–5",
+       "type": "gap_fill",
+       "skill": "listening",
+       "points": 10,
+       "content": {
+        "text": "Although speakers who successfully spread their ideas can make a profound difference, many individuals underestimate their own intelligence or creativity. In reality, everyone holds a compelling concept that simply requires ___1___ to uncover. Because individuals only view themselves ___2___, having conversations with close friends and questioning one's own ___3___ can help reveal valuable topics, especially since great speeches often stem from a ___4___ and a straightforward takeaway. Even an unresolved question can serve as the basis for a presentation, meaning speakers do not already need ___5___ before starting their research; ultimately, public speaking is defined by having a meaningful message rather than smooth delivery.\n\n(Adapted from How to uncover your best ideas, TEDed)",
+        "max_words": 3
+       },
+       "key": {
+        "blanks": {
+         "1": {
+          "accept": [
+           "a little digging"
+          ]
+         },
+         "2": {
+          "accept": [
+           "from the inside"
+          ]
+         },
+         "3": {
+          "accept": [
+           "life"
+          ]
+         },
+         "4": {
+          "accept": [
+           "personal story"
+          ]
+         },
+         "5": {
+          "accept": [
+           "perfect knowledge"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "title": "Part 2",
+     "instruction": "You will hear part of a discussion programme where Florence, a marketing expert, and Mark, a retail analyst, discuss impulse buying. For questions 6-10, choose the answer (A, B, C or D) which fits best according to what you hear. (CA Nghệ An 2024-2025)",
+     "questions": [
+      {
+       "title": "6",
+       "type": "mcq",
+       "skill": "listening",
+       "points": 1,
+       "content": {
+        "prompt": "What does Mark imply when talking about the items people purchase through impulse shopping?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Many expensive items are often purchased in this way."
+         },
+         {
+          "key": "B",
+          "text": "Impulse shopping can result in consumers buying unnecessary items."
+         },
+         {
+          "key": "C",
+          "text": "Most impulse buys take place in clothes shops."
+         },
+         {
+          "key": "D",
+          "text": "People very often purchase items that they cannot afford."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "7",
+       "type": "mcq",
+       "skill": "listening",
+       "points": 1,
+       "content": {
+        "prompt": "What point do both Mark and Florence make about the retail industry?",
+        "options": [
+         {
+          "key": "A",
+          "text": "It actively encourages impulse-buying behaviours."
+         },
+         {
+          "key": "B",
+          "text": "It maximises its profits by offering promotions on expensive items."
+         },
+         {
+          "key": "C",
+          "text": "It has conducted extensive research into influencing people's way of thinking."
+         },
+         {
+          "key": "D",
+          "text": "It often presents products of lesser quality as a good deal."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "8",
+       "type": "mcq",
+       "skill": "listening",
+       "points": 1,
+       "content": {
+        "prompt": "What do Mark and Florence agree has made impulse buying easier?",
+        "options": [
+         {
+          "key": "A",
+          "text": "More disposable income"
+         },
+         {
+          "key": "B",
+          "text": "The availability of cheaper products"
+         },
+         {
+          "key": "C",
+          "text": "A wider variety of payment methods"
+         },
+         {
+          "key": "D",
+          "text": "Advances in technology"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "9",
+       "type": "mcq",
+       "skill": "listening",
+       "points": 1,
+       "content": {
+        "prompt": "When describing the relationship between stress and shopping, Florence says that .",
+        "options": [
+         {
+          "key": "A",
+          "text": "shopping may help to briefly reduce stress levels"
+         },
+         {
+          "key": "B",
+          "text": "all impulse buys are done when the consumer is stressed"
+         },
+         {
+          "key": "C",
+          "text": "the act of shopping can be stressful in itself"
+         },
+         {
+          "key": "D",
+          "text": "consumers shop online to avoid stress"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "10",
+       "type": "mcq",
+       "skill": "listening",
+       "points": 1,
+       "content": {
+        "prompt": "What advice does Mark have for anyone wanting to curb their spending habits?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Avoid the shops altogether"
+         },
+         {
+          "key": "B",
+          "text": "Be aware that emotions guide purchasing decisions"
+         },
+         {
+          "key": "C",
+          "text": "Delay making a purchase"
+         },
+         {
+          "key": "D",
+          "text": "Set a monthly budget for one's spending"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "II. USE OF ENGLISH (30 points)",
+   "sections": [
+    {
+     "title": "Part 3",
+     "instruction": "For each questions 11-30, choose the correct answer A, B, C or D which best fits each gap (10 points)",
+     "questions": [
+      {
+       "title": "11",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Following the sudden closure of the main factory, local authorities have ______ local charities to provide immediate financial relief to the laid-off workers.",
+        "options": [
+         {
+          "key": "A",
+          "text": "set on"
+         },
+         {
+          "key": "B",
+          "text": "called on"
+         },
+         {
+          "key": "C",
+          "text": "carried on"
+         },
+         {
+          "key": "D",
+          "text": "counted on"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "12",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Although the new marketing strategy seemed promising on paper, the CEO remained ______, choosing to wait for the first quarter's sales figures before expanding further.",
+        "options": [
+         {
+          "key": "A",
+          "text": "deliberately optimistic"
+         },
+         {
+          "key": "B",
+          "text": "virtually optimistic"
+         },
+         {
+          "key": "C",
+          "text": "cautiously optimistic"
+         },
+         {
+          "key": "D",
+          "text": "excessively optimistic"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "13",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "After months of intense negotiations, the two rival tech firms finally reached an agreement, though many industry analysts warned that the truce might be fragile and prone to a sudden ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "breakout"
+         },
+         {
+          "key": "B",
+          "text": "breakthrough"
+         },
+         {
+          "key": "C",
+          "text": "breakaway"
+         },
+         {
+          "key": "D",
+          "text": "breakdown"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "14",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Because the software update was designed to simplify the user interface, it has resulted in a much more ______ workflow for the entire design team.",
+        "options": [
+         {
+          "key": "A",
+          "text": "demoralized"
+         },
+         {
+          "key": "B",
+          "text": "streamlined"
+         },
+         {
+          "key": "C",
+          "text": "distorted"
+         },
+         {
+          "key": "D",
+          "text": "negligible"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "15",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Even after attending three introductory lectures on quantum mechanics, Mark confessed that he still couldn't ______ the fundamental principles behind the theory.",
+        "options": [
+         {
+          "key": "A",
+          "text": "make ends meet of"
+         },
+         {
+          "key": "B",
+          "text": "know the first thing on"
+         },
+         {
+          "key": "C",
+          "text": "make head or tail of"
+         },
+         {
+          "key": "D",
+          "text": "have it on good authority"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "16",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Despite being ______ with administrative paperwork at the end of the fiscal year, the department head still managed to review every student's research proposal.",
+        "options": [
+         {
+          "key": "A",
+          "text": "snowed under"
+         },
+         {
+          "key": "B",
+          "text": "broken out"
+         },
+         {
+          "key": "C",
+          "text": "died down"
+         },
+         {
+          "key": "D",
+          "text": "attended to"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "17",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "The investigative journalist claimed to ______ that the board of directors had been concealing the company's massive debts for over two years.",
+        "options": [
+         {
+          "key": "A",
+          "text": "do wonders for it"
+         },
+         {
+          "key": "B",
+          "text": "have it on good authority"
+         },
+         {
+          "key": "C",
+          "text": "hit the jackpot"
+         },
+         {
+          "key": "D",
+          "text": "have green fingers"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "18",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "The new community center, which ______ a panoramic view of the surrounding valley, was built to foster stronger neighborhood ______ among residents.",
+        "options": [
+         {
+          "key": "A",
+          "text": "authorizes / strings"
+         },
+         {
+          "key": "B",
+          "text": "commands / ties"
+         },
+         {
+          "key": "C",
+          "text": "appoints / joints"
+         },
+         {
+          "key": "D",
+          "text": "requires / laces"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "19",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "______ being intimidated by the panel of strict judges, the young pianist delivered a captivating performance that ______ the audience completely spellbound.",
+        "options": [
+         {
+          "key": "A",
+          "text": "Far from / left"
+         },
+         {
+          "key": "B",
+          "text": "Regardless of / brought"
+         },
+         {
+          "key": "C",
+          "text": "On the other hand / made"
+         },
+         {
+          "key": "D",
+          "text": "Beyond / perceived"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "20",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "While switching to an organic diet can ______ your overall energy levels, experts warn that relying on supplements alone will have a negative ______ your long-term health.",
+        "options": [
+         {
+          "key": "A",
+          "text": "bring enjoyment to / result in"
+         },
+         {
+          "key": "B",
+          "text": "make up for / aspect on"
+         },
+         {
+          "key": "C",
+          "text": "do wonders for / impact on"
+         },
+         {
+          "key": "D",
+          "text": "cope with / extent to"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "21",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "When several major streaming platforms started a bidding war for the rights to her debut novel, the young author knew she had finally ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "upped the ante"
+         },
+         {
+          "key": "B",
+          "text": "hit the jackpot"
+         },
+         {
+          "key": "C",
+          "text": "caught the fat one"
+         },
+         {
+          "key": "D",
+          "text": "scooped the bag"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "22",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Rather than relying on rumors circulating on social media, voters should consult verified reports in order to make an ______ decision at the ballot box.",
+        "options": [
+         {
+          "key": "A",
+          "text": "informative"
+         },
+         {
+          "key": "B",
+          "text": "unfounded"
+         },
+         {
+          "key": "C",
+          "text": "informed"
+         },
+         {
+          "key": "D",
+          "text": "uninvolved"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "23",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "The meteorological agency advised coastal residents to remain indoors until the fierce gale-force winds ______ later tonight.",
+        "options": [
+         {
+          "key": "A",
+          "text": "beat down"
+         },
+         {
+          "key": "B",
+          "text": "break through"
+         },
+         {
+          "key": "C",
+          "text": "brighten up"
+         },
+         {
+          "key": "D",
+          "text": "die down"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "24",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Because Sarah specializes in classical literature and rarely uses modern gadgets, she admits she doesn't ______ programming or web development.",
+        "options": [
+         {
+          "key": "A",
+          "text": "know the first thing about"
+         },
+         {
+          "key": "B",
+          "text": "make ends meet with"
+         },
+         {
+          "key": "C",
+          "text": "get acquainted with"
+         },
+         {
+          "key": "D",
+          "text": "keep an eye on"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "25",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Following the dramatic rise in living costs and rent across the metropolitan area, many single-income households are struggling just to ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "go on and on"
+         },
+         {
+          "key": "B",
+          "text": "be the case"
+         },
+         {
+          "key": "C",
+          "text": "make ends meet"
+         },
+         {
+          "key": "D",
+          "text": "capture the moment"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "26",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "During the summer peak, the scenic coastal highway is often congested, so drivers are advised to ______ the road closely and avoid distractions.",
+        "options": [
+         {
+          "key": "A",
+          "text": "attend to"
+         },
+         {
+          "key": "B",
+          "text": "engage in"
+         },
+         {
+          "key": "C",
+          "text": "dedicate to"
+         },
+         {
+          "key": "D",
+          "text": "apply to"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "27",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Before publishing the historical biography, the editor had to verify every archival citation, as several dates had been ______ by earlier unreliable accounts.",
+        "options": [
+         {
+          "key": "A",
+          "text": "revealed"
+         },
+         {
+          "key": "B",
+          "text": "distorted"
+         },
+         {
+          "key": "C",
+          "text": "conducted"
+         },
+         {
+          "key": "D",
+          "text": "exhibited"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "28",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Unlike automated mass production, weaving traditional bamboo baskets remains a thriving ______ in many rural villages across the region.",
+        "options": [
+         {
+          "key": "A",
+          "text": "textile industry"
+         },
+         {
+          "key": "B",
+          "text": "cottage industry"
+         },
+         {
+          "key": "C",
+          "text": "crime prevention scheme"
+         },
+         {
+          "key": "D",
+          "text": "communal facility"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "29",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Although my grandmother claims she has no formal training in botany, she clearly ______---every orchid she plants blooms within weeks.",
+        "options": [
+         {
+          "key": "A",
+          "text": "has green fingers"
+         },
+         {
+          "key": "B",
+          "text": "is beyond repair"
+         },
+         {
+          "key": "C",
+          "text": "goes by fits and starts"
+         },
+         {
+          "key": "D",
+          "text": "has a lot in common"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "30",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.5,
+       "content": {
+        "prompt": "Advertisements for luxury gadgets are specifically designed to ______ impulse buyers into spending far more money than they can realistically afford.",
+        "options": [
+         {
+          "key": "A",
+          "text": "impel"
+         },
+         {
+          "key": "B",
+          "text": "tempt"
+         },
+         {
+          "key": "C",
+          "text": "perceive"
+         },
+         {
+          "key": "D",
+          "text": "facilitate"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Part 4 – Passage A",
+     "instruction": "For questions 31 -- 50, read the passage below and decide which answer best fits each space.",
+     "passage_md": "If you want your daughter to succeed, buy her a toy construction set. That is the advice from Britain's ___31___ female engineers and scientists. Marie-Noelle Barton, who heads an Engineering Council campaign to encourage girls into science and engineering, maintains that some of Britain's most successful women have had their careers ___32___ by the toys they played with as children. Even girls who end ___33___ nowhere near a microchip or microscope could benefit from a better ___34___ of science and technology.\n\n'It's a ___35___ of giving them experience and confidence with technology so that when they are ___36___ with a situation requiring some technical know-how, they feel they can handle it and don't just ___37___ defeat immediately,' says Mrs Barton. 'I believe that lots of girls feel unsure of themselves when it comes ___38___ technology and therefore they might be losing out on jobs because they are reluctant even to apply for them.'\n\nResearch recently carried ___39___ suggests that scientific and constructional toys should be ___40___ to girls from an early age, otherwise the result is 'socialisation' into stereotypically female roles which may explain why relatively few girls study science and engineering at university in Britain. Only 14% of those who have gone for engineering options at university this year are women, although this figure does represent an improvement on the 7% recorded some years ago.",
+     "questions": [
+      {
+       "title": "31",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (31).",
+        "options": [
+         {
+          "key": "A",
+          "text": "foremost"
+         },
+         {
+          "key": "B",
+          "text": "uppermost"
+         },
+         {
+          "key": "C",
+          "text": "predominant"
+         },
+         {
+          "key": "D",
+          "text": "surpassing"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "32",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (32).",
+        "options": [
+         {
+          "key": "A",
+          "text": "styled"
+         },
+         {
+          "key": "B",
+          "text": "shaped"
+         },
+         {
+          "key": "C",
+          "text": "built"
+         },
+         {
+          "key": "D",
+          "text": "modelled"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "33",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (33).",
+        "options": [
+         {
+          "key": "A",
+          "text": "in"
+         },
+         {
+          "key": "B",
+          "text": "by"
+         },
+         {
+          "key": "C",
+          "text": "on"
+         },
+         {
+          "key": "D",
+          "text": "up"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "34",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (34).",
+        "options": [
+         {
+          "key": "A",
+          "text": "hold"
+         },
+         {
+          "key": "B",
+          "text": "grasp"
+         },
+         {
+          "key": "C",
+          "text": "insight"
+         },
+         {
+          "key": "D",
+          "text": "realisation"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "35",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (35).",
+        "options": [
+         {
+          "key": "A",
+          "text": "matter"
+         },
+         {
+          "key": "B",
+          "text": "situation"
+         },
+         {
+          "key": "C",
+          "text": "state"
+         },
+         {
+          "key": "D",
+          "text": "cause"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "36",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (36).",
+        "options": [
+         {
+          "key": "A",
+          "text": "approached"
+         },
+         {
+          "key": "B",
+          "text": "encountered"
+         },
+         {
+          "key": "C",
+          "text": "presented"
+         },
+         {
+          "key": "D",
+          "text": "offered"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "37",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (37).",
+        "options": [
+         {
+          "key": "A",
+          "text": "admit"
+         },
+         {
+          "key": "B",
+          "text": "allow"
+         },
+         {
+          "key": "C",
+          "text": "receive"
+         },
+         {
+          "key": "D",
+          "text": "permit"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "38",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (38).",
+        "options": [
+         {
+          "key": "A",
+          "text": "for"
+         },
+         {
+          "key": "B",
+          "text": "to"
+         },
+         {
+          "key": "C",
+          "text": "from"
+         },
+         {
+          "key": "D",
+          "text": "with"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "39",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (39).",
+        "options": [
+         {
+          "key": "A",
+          "text": "off"
+         },
+         {
+          "key": "B",
+          "text": "through"
+         },
+         {
+          "key": "C",
+          "text": "forward"
+         },
+         {
+          "key": "D",
+          "text": "out"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "40",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (40).",
+        "options": [
+         {
+          "key": "A",
+          "text": "accessible"
+         },
+         {
+          "key": "B",
+          "text": "feasible"
+         },
+         {
+          "key": "C",
+          "text": "reachable"
+         },
+         {
+          "key": "D",
+          "text": "obtainable"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      }
+     ],
+     "passage": "If you want your daughter to succeed, buy her a toy construction set. That is the advice from Britain's ___31___ female engineers and scientists. Marie-Noelle Barton, who heads an Engineering Council campaign to encourage girls into science and engineering, maintains that some of Britain's most successful women have had their careers ___32___ by the toys they played with as children. Even girls who end ___33___ nowhere near a microchip or microscope could benefit from a better ___34___ of science and technology.\n\n'It's a ___35___ of giving them experience and confidence with technology so that when they are ___36___ with a situation requiring some technical know-how, they feel they can handle it and don't just ___37___ defeat immediately,' says Mrs Barton. 'I believe that lots of girls feel unsure of themselves when it comes ___38___ technology and therefore they might be losing out on jobs because they are reluctant even to apply for them.'\n\nResearch recently carried ___39___ suggests that scientific and constructional toys should be ___40___ to girls from an early age, otherwise the result is 'socialisation' into stereotypically female roles which may explain why relatively few girls study science and engineering at university in Britain. Only 14% of those who have gone for engineering options at university this year are women, although this figure does represent an improvement on the 7% recorded some years ago."
+    },
+    {
+     "title": "Part 4 – Passage B",
+     "instruction": "For questions 31 -- 50, read the passage below and decide which answer best fits each space.",
+     "passage_md": "Although the earth was formed about 4,500 million years ago, human beings have inhabited it for less than half a million years. Within this time, population has increased hugely and people have had a vast ___41___ upon the earth. They have long been able to ___42___ the forces of nature to use. Now, with modern technology, they have the power to alter the balance of life on earth.\n\nReports back from the first astronauts helped dispel the dangerous ___43___ that the world had no boundaries and had limitless resources. ___44___, ecologists have shown that all forms of life on earth are interconnected, so it ___45___ that all human activity has an effect on the natural environment.\n\nIn recent years, people have been putting the environment under stress. As a result, certain ___46___ materials such as timber, water and minerals are beginning to ___47___ short. Pollution and the ___48___ of waste are already critical issues, and the ___49___ of the environment is fast becoming the most pressing problem ___50___ us all. The way we respond to the challenge will have a profound effect on the earth and its life support systems.",
+     "questions": [
+      {
+       "title": "41",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (41).",
+        "options": [
+         {
+          "key": "A",
+          "text": "imprint"
+         },
+         {
+          "key": "B",
+          "text": "indication"
+         },
+         {
+          "key": "C",
+          "text": "impression"
+         },
+         {
+          "key": "D",
+          "text": "impact"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "42",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (42).",
+        "options": [
+         {
+          "key": "A",
+          "text": "put"
+         },
+         {
+          "key": "B",
+          "text": "make"
+         },
+         {
+          "key": "C",
+          "text": "place"
+         },
+         {
+          "key": "D",
+          "text": "stand"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "43",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (43).",
+        "options": [
+         {
+          "key": "A",
+          "text": "judgement"
+         },
+         {
+          "key": "B",
+          "text": "notion"
+         },
+         {
+          "key": "C",
+          "text": "reflection"
+         },
+         {
+          "key": "D",
+          "text": "concept"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "44",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (44).",
+        "options": [
+         {
+          "key": "A",
+          "text": "However"
+         },
+         {
+          "key": "B",
+          "text": "Likewise"
+         },
+         {
+          "key": "C",
+          "text": "Moreover"
+         },
+         {
+          "key": "D",
+          "text": "Otherwise"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "45",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (45).",
+        "options": [
+         {
+          "key": "A",
+          "text": "results"
+         },
+         {
+          "key": "B",
+          "text": "follows"
+         },
+         {
+          "key": "C",
+          "text": "complies"
+         },
+         {
+          "key": "D",
+          "text": "develops"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "46",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (46).",
+        "options": [
+         {
+          "key": "A",
+          "text": "raw"
+         },
+         {
+          "key": "B",
+          "text": "coarse"
+         },
+         {
+          "key": "C",
+          "text": "crude"
+         },
+         {
+          "key": "D",
+          "text": "rough"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "47",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (47).",
+        "options": [
+         {
+          "key": "A",
+          "text": "turn"
+         },
+         {
+          "key": "B",
+          "text": "come"
+         },
+         {
+          "key": "C",
+          "text": "go"
+         },
+         {
+          "key": "D",
+          "text": "run"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "48",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (48).",
+        "options": [
+         {
+          "key": "A",
+          "text": "disposal"
+         },
+         {
+          "key": "B",
+          "text": "displacement"
+         },
+         {
+          "key": "C",
+          "text": "dismissal"
+         },
+         {
+          "key": "D",
+          "text": "disposition"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "49",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (49).",
+        "options": [
+         {
+          "key": "A",
+          "text": "state"
+         },
+         {
+          "key": "B",
+          "text": "situation"
+         },
+         {
+          "key": "C",
+          "text": "case"
+         },
+         {
+          "key": "D",
+          "text": "circumstance"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "50",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "prompt": "Choose the word that best fits gap (50).",
+        "options": [
+         {
+          "key": "A",
+          "text": "encountering"
+         },
+         {
+          "key": "B",
+          "text": "opposing"
+         },
+         {
+          "key": "C",
+          "text": "meeting"
+         },
+         {
+          "key": "D",
+          "text": "confronting"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      }
+     ],
+     "passage": "Although the earth was formed about 4,500 million years ago, human beings have inhabited it for less than half a million years. Within this time, population has increased hugely and people have had a vast ___41___ upon the earth. They have long been able to ___42___ the forces of nature to use. Now, with modern technology, they have the power to alter the balance of life on earth.\n\nReports back from the first astronauts helped dispel the dangerous ___43___ that the world had no boundaries and had limitless resources. ___44___, ecologists have shown that all forms of life on earth are interconnected, so it ___45___ that all human activity has an effect on the natural environment.\n\nIn recent years, people have been putting the environment under stress. As a result, certain ___46___ materials such as timber, water and minerals are beginning to ___47___ short. Pollution and the ___48___ of waste are already critical issues, and the ___49___ of the environment is fast becoming the most pressing problem ___50___ us all. The way we respond to the challenge will have a profound effect on the earth and its life support systems."
+    }
+   ]
+  },
+  {
+   "title": "III. READING (40 points)",
+   "sections": [
+    {
+     "title": "Part 5",
+     "instruction": "Read and choose the correct answer (A-D) to each of the questions. (10 points)",
+     "passage_md": "**P1** For decades, the eight-hour continuous sleep pattern has been considered the natural human way of resting. However, historical evidence suggests our current sleep habits are largely a product of industrialisation rather than our natural biological rhythm. Research into pre-industrial documents, diaries and literature has revealed that humans previously experienced sleep quite differently, challenging our assumptions about what constitutes 'normal' sleep patterns.\n\n**P2** Historical records from across Europe show that before the 18th century, most people practised what historians now call 'biphasic sleep'. They would go to bed shortly after dusk for their 'first sleep', wake for one to two hours around midnight, and then have their 'second sleep' until dawn. This intervening period of wakefulness was not seen as insomnia or a sleep disorder, but rather as a natural and valued part of the night. People would use this time for various activities: reading, writing, praying, or visiting neighbours. Medical texts from the era even suggested this was the best time for conception, as people were more relaxed and refreshed.\n\n**P3** The shift towards our modern sleep pattern began with the advent of street lighting and continued through the Industrial Revolution. As artificial lighting became more common, people began staying up later, and the demands of factory schedules forced workers to compress their sleep into a single period. By the 1920s, the practice of biphasic sleep had largely disappeared from public consciousness, and references to 'first' and 'second' sleep became increasingly rare in literature and medical texts.\n\n**P4** [A] Sleep researchers are now investigating whether some modern sleep problems might result from forcing ourselves to sleep in a pattern that conflicts with our natural rhythms. [B] Some sleep specialists suggest that people experiencing middle-of-the-night waking shouldn't automatically consider it a disorder, as **[[it]]** might reflect an older, natural pattern. [C] However, they acknowledge that adapting modern life to accommodate split sleep would require significant social and economic changes. [D]\n\n**P5** Recent studies conducted across multiple sleep laboratories have shown that enforcing a single, standardised sleep pattern may contribute to various modern health issues, including increased stress levels and decreased cognitive performance. Scientists have observed that individuals who naturally wake during the night often experience more vivid dreams and better memory consolidation when they don't force themselves back to sleep immediately. This has led to growing interest in personalised sleep recommendations that take into account individual circadian rhythms and lifestyle factors.\n\n**P6** The recognition that our current sleep patterns might not be optimal has sparked a broader debate about work schedules and social organisation. Some progressive companies are experimenting with flexible working hours that better **[[accommodate]]** natural sleep patterns, while certain educational institutions are considering later start times based on research into adolescent sleep rhythms. While it's unlikely that society will return entirely to historical sleep patterns, understanding our natural tendencies could lead to more adaptable and healthy approaches to rest in the future.",
+     "questions": [
+      {
+       "title": "51",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "What does the text identify as our misconception about sleep patterns?",
+        "options": [
+         {
+          "key": "A",
+          "text": "That artificial light has improved our sleep quality"
+         },
+         {
+          "key": "B",
+          "text": "That continuous eight-hour sleep is our natural rhythm"
+         },
+         {
+          "key": "C",
+          "text": "That sleep patterns have remained constant throughout history"
+         },
+         {
+          "key": "D",
+          "text": "That modern sleep patterns are more efficient than historical ones"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "52",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "How were middle-of-the-night waking periods viewed in pre-industrial times?",
+        "options": [
+         {
+          "key": "A",
+          "text": "As a period for completing unfinished work"
+         },
+         {
+          "key": "B",
+          "text": "As an unwanted interruption to proper sleep"
+         },
+         {
+          "key": "C",
+          "text": "As a natural and beneficial part of the sleep cycle"
+         },
+         {
+          "key": "D",
+          "text": "As a time specifically reserved for social activities"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "53",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "According to the text, what brought about the end of biphasic sleep?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Changes in cultural attitudes to sleep"
+         },
+         {
+          "key": "B",
+          "text": "Scientific research into sleep disorders"
+         },
+         {
+          "key": "C",
+          "text": "Medical discoveries about sleep patterns"
+         },
+         {
+          "key": "D",
+          "text": "Industrial schedules and artificial lighting"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "54",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "What have contemporary sleep laboratories discovered about night-time waking?",
+        "options": [
+         {
+          "key": "A",
+          "text": "It can enhance dream recall and memory functions"
+         },
+         {
+          "key": "B",
+          "text": "It reduces overall sleep quality of contemporary citizens"
+         },
+         {
+          "key": "C",
+          "text": "It disrupts natural sleep patterns of a healthy human being"
+         },
+         {
+          "key": "D",
+          "text": "It leads to more stress levels and less cognitive performance"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "55",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "How does the text suggest modern workplaces are responding to sleep research?",
+        "options": [
+         {
+          "key": "A",
+          "text": "By extending the working day"
+         },
+         {
+          "key": "B",
+          "text": "By eliminating artificial lighting"
+         },
+         {
+          "key": "C",
+          "text": "By returning to traditional biphasic patterns"
+         },
+         {
+          "key": "D",
+          "text": "By considering more flexible working schedules"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "56",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "What is the text's overall perspective on modern sleep patterns?",
+        "options": [
+         {
+          "key": "A",
+          "text": "They are superior to historical sleep patterns"
+         },
+         {
+          "key": "B",
+          "text": "They should be standardised across all cultures"
+         },
+         {
+          "key": "C",
+          "text": "They represent necessary adaptation to modern life"
+         },
+         {
+          "key": "D",
+          "text": "They may be unsuitable for our natural biological needs"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "57",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "The word \"[[it]]\" in paragraph 4 refers to",
+        "options": [
+         {
+          "key": "A",
+          "text": "a disorder"
+         },
+         {
+          "key": "B",
+          "text": "an older, natural pattern"
+         },
+         {
+          "key": "C",
+          "text": "middle-of-the-night waking"
+         },
+         {
+          "key": "D",
+          "text": "a pattern that conflicts with our natural rhythms"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "58",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "Look at the four squares [ ] in paragraph 4. Where would the following sentence best fit? *\"The implications of this historical insight extend beyond mere curiosity.\"*",
+        "options": [
+         {
+          "key": "A",
+          "text": "Square A"
+         },
+         {
+          "key": "B",
+          "text": "Square B"
+         },
+         {
+          "key": "C",
+          "text": "Square C"
+         },
+         {
+          "key": "D",
+          "text": "Square D"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "59",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "The word \"[[accommodate]]\" in paragraph 6 is closest in meaning to",
+        "options": [
+         {
+          "key": "A",
+          "text": "shelter"
+         },
+         {
+          "key": "B",
+          "text": "supply"
+         },
+         {
+          "key": "C",
+          "text": "assist"
+         },
+         {
+          "key": "D",
+          "text": "adapt"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "60",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 1,
+       "content": {
+        "prompt": "Where would the following paragraph best fit? *\"Contemporary sleep scientists have found evidence supporting the naturalness of the biphasic sleep pattern. When research subjects are deprived of artificial light, they often fall into a split sleep schedule remarkably similar to the historical pattern. This suggests our bodies might naturally prefer this rhythm. However, modern society, with its rigid work schedules and constant exposure to artificial light, makes returning to such patterns impractical for most people.\"*",
+        "options": [
+         {
+          "key": "A",
+          "text": "After P.2"
+         },
+         {
+          "key": "B",
+          "text": "After P.3"
+         },
+         {
+          "key": "C",
+          "text": "After P.4"
+         },
+         {
+          "key": "D",
+          "text": "After P.5"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      }
+     ],
+     "passage": "**P1** For decades, the eight-hour continuous sleep pattern has been considered the natural human way of resting. However, historical evidence suggests our current sleep habits are largely a product of industrialisation rather than our natural biological rhythm. Research into pre-industrial documents, diaries and literature has revealed that humans previously experienced sleep quite differently, challenging our assumptions about what constitutes 'normal' sleep patterns.\n\n**P2** Historical records from across Europe show that before the 18th century, most people practised what historians now call 'biphasic sleep'. They would go to bed shortly after dusk for their 'first sleep', wake for one to two hours around midnight, and then have their 'second sleep' until dawn. This intervening period of wakefulness was not seen as insomnia or a sleep disorder, but rather as a natural and valued part of the night. People would use this time for various activities: reading, writing, praying, or visiting neighbours. Medical texts from the era even suggested this was the best time for conception, as people were more relaxed and refreshed.\n\n**P3** The shift towards our modern sleep pattern began with the advent of street lighting and continued through the Industrial Revolution. As artificial lighting became more common, people began staying up later, and the demands of factory schedules forced workers to compress their sleep into a single period. By the 1920s, the practice of biphasic sleep had largely disappeared from public consciousness, and references to 'first' and 'second' sleep became increasingly rare in literature and medical texts.\n\n**P4** [A] Sleep researchers are now investigating whether some modern sleep problems might result from forcing ourselves to sleep in a pattern that conflicts with our natural rhythms. [B] Some sleep specialists suggest that people experiencing middle-of-the-night waking shouldn't automatically consider it a disorder, as **[[it]]** might reflect an older, natural pattern. [C] However, they acknowledge that adapting modern life to accommodate split sleep would require significant social and economic changes. [D]\n\n**P5** Recent studies conducted across multiple sleep laboratories have shown that enforcing a single, standardised sleep pattern may contribute to various modern health issues, including increased stress levels and decreased cognitive performance. Scientists have observed that individuals who naturally wake during the night often experience more vivid dreams and better memory consolidation when they don't force themselves back to sleep immediately. This has led to growing interest in personalised sleep recommendations that take into account individual circadian rhythms and lifestyle factors.\n\n**P6** The recognition that our current sleep patterns might not be optimal has sparked a broader debate about work schedules and social organisation. Some progressive companies are experimenting with flexible working hours that better **[[accommodate]]** natural sleep patterns, while certain educational institutions are considering later start times based on research into adolescent sleep rhythms. While it's unlikely that society will return entirely to historical sleep patterns, understanding our natural tendencies could lead to more adaptable and healthy approaches to rest in the future."
+    },
+    {
+     "title": "Part 6",
+     "instruction": "For questions 61-65, read the text and fill in each gap with the correct extract (A-K). There are six extra extracts which you do not need to use.",
+     "questions": [
+      {
+       "title": "61–65",
+       "type": "paragraph_gap",
+       "skill": "reading",
+       "points": 10,
+       "content": {
+        "text": "Santa Monica, California, is well known as a tourist destination in the Los Angeles area. It features a famous pier, an amusement park, abundant restaurants and shops, and a three-mile stretch of beach. Any day of the week, you will find residents and visitors enjoying the sun. They might be running along the waterfront, playing volleyball, or simply enjoying the views of the Pacific Ocean. But Santa Monica is more than a place for an afternoon of fun in the sun; it is also home to about 90,000 residents. It is a leader in efforts to create an environmentally sustainable city.\n\nPublic transportation is at the heart of Santa Monica's efforts to reduce air pollution. If residents give up single-occupancy vehicles and ride with others on buses or trains, the amount of emissions logically decreases. To this end, city leaders backed the expansion of the Los Angeles Metro Rail to include Santa Monica. In 2016, the Expo Rail train line opened in the city, transporting residents to downtown Los Angeles as well as other points in the Los Angeles area. The city also operates a bus system and promotes the use of bike- and scooter-sharing programs. One constraint on public transportation use is the problem of the \"last mile.\" [61]. When they can hop on a rental bike or scooter for the last segment of their trip, they are more likely to use public transportation.\n\n[62]. Starting in 2019, the automatic option for all city residents and businesses is to receive all of their electricity from solar energy. Residents can decline this plan and choose to pay less for a mix of nonrenewable power and solar and wind power. But when they created this plan, city leaders expected that the majority of residents would choose to remain with the 100 percent renewable plan.\n\nProtection of water resources is also a top priority in this city next to the ocean. Each week, Santa Monica's facilities capture 3.5 million gallons of runoff water originally destined for the Santa Monica Bay. It is then cleaned for reuse. While the water is not suitable for consumption, it provides businesses with water for landscaping and plumbing. The city also promotes water conservation. This includes restrictions on the use of water and rewards for participation in conservation efforts. This concept of offering financial incentives is not new, but Santa Monica is using it in some creative ways. [63]. They can also earn money for using large containers to catch rainwater and for installing non-concrete driveways for their cars, which allow rain to permeate to the earth below.\n\nAnother area of sustainability for Santa Monica is in waste disposal. The city has the goal of diverting 95 percent of its garbage away from landfills. It has a residential recycling pick-up program and also provides each household with a special bin for yard waste (grass, plant and tree trimmings) and foodwaste. Since about 20 percent of a family's trash comes from uneaten food and scraps from fruits and vegetables, this bin makes a significant contribution in reducing landfill use. The city collects the organic waste from residences and restaurants weekly and delivers it to a commercial center that transforms it into compost. Additionally, the city is working to make single-use plastic items obsolete. [64]. Restaurants and stores must use reusable or biodegradable products in place of plastic ones that are thrown away after one use. Although this may be more costly at first, it creates far less garbage for the city to dispose of.\n\nCertainly city residents are having to adapt to these changes. [65]. They are separating their trash and following rules about the use of water and plastics. But leaders claim that their city is such a desirable place to live, it is worth some minor inconveniences and the breaking of old habits. In order to keep Santa Monica beautiful, green, and liveable, the natural environment must be protected and preserved. Future generations will thank the city's residents for their efforts.",
+        "paragraphs": [
+         {
+          "key": "A",
+          "text": "Alternatives to private vehicles are highly encouraged to remedy this issue."
+         },
+         {
+          "key": "B",
+          "text": "A city law bans the use of disposable bags, straws, utensils, dishes, and takeout containers."
+         },
+         {
+          "key": "C",
+          "text": "It also famous for international exhibitions and local museums opened all year round, offering plenty of activities for art-loving visitors."
+         },
+         {
+          "key": "D",
+          "text": "Residents can choose between water usage limitation over a fixed period in a day or over the fixed amount of water use."
+         },
+         {
+          "key": "E",
+          "text": "They are paying a little more for their electricity and waiting for public transportation."
+         },
+         {
+          "key": "F",
+          "text": "It also imposes more stringent requrements for using plastics in certain industries to reduce waste."
+         },
+         {
+          "key": "G",
+          "text": "In addition to these efforts to clean the air, city leaders have also initiated an exciting plan to generate 100 percent of the city's electricity from renewable1 sources."
+         },
+         {
+          "key": "H",
+          "text": "For example, residents are paid to replace the traditional grass in their yards with plants that don't require much water."
+         },
+         {
+          "key": "I",
+          "text": "At the present, the city is shifting to renewable energy as their strategic moves for urban planning."
+         },
+         {
+          "key": "J",
+          "text": "They could pay less for their electricity and reduce air pollution by switching to public transportation."
+         },
+         {
+          "key": "K",
+          "text": "Studies show that people are open to using public transportation but worry about how to get from the train station or bus stop to their office or home."
+         }
+        ]
+       },
+       "key": {
+        "slots": {
+         "61": "K",
+         "62": "G",
+         "63": "H",
+         "64": "B",
+         "65": "E"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "title": "Part 7 – Passage A",
+     "instruction": "For questions 66-85, read the following texts and think of ONE word which best fits each gap.",
+     "questions": [
+      {
+       "title": "66–75",
+       "type": "gap_fill",
+       "skill": "vocab_grammar",
+       "points": 10,
+       "content": {
+        "text": "Every museum tells a story, but the most honest ones admit that their story could have been told otherwise. Objects rarely speak for ___66___. They acquire meaning in relation ___67___ the labels, rooms and routes that surround them. A cracked bowl may be presented ___68___ evidence of hardship, ingenuity or trade, ___69___ on the questions curators ask. This does not make museums unreliable; on the ___70___, it makes their responsibility clearer. Visitors need to know not only what is on ___71___ but also what has been left out. In recent years, many museums have begun to invite communities ___72___ histories were once treated as marginal to help decide how collections should be interpreted. Such collaboration is not always easy. There are arguments over ownership, over painful memories, and over ___73___ a national institution can ever speak for those it once ignored. Still, the attempt matters. A museum that refuses to revise its story ___74___ turning heritage into decoration. A museum that listens, by contrast, allows the past to remain alive enough to challenge the present. It asks visitors to see history not as a set of facts over and done with, but as a conversation in which they too have a ___75___.",
+        "max_words": 1
+       },
+       "key": {
+        "blanks": {
+         "66": {
+          "accept": [
+           "themselves"
+          ]
+         },
+         "67": {
+          "accept": [
+           "to"
+          ]
+         },
+         "68": {
+          "accept": [
+           "as"
+          ]
+         },
+         "69": {
+          "accept": [
+           "depending"
+          ]
+         },
+         "70": {
+          "accept": [
+           "contrary"
+          ]
+         },
+         "71": {
+          "accept": [
+           "display"
+          ]
+         },
+         "72": {
+          "accept": [
+           "whose"
+          ]
+         },
+         "73": {
+          "accept": [
+           "whether"
+          ]
+         },
+         "74": {
+          "accept": [
+           "risks"
+          ]
+         },
+         "75": {
+          "accept": [
+           "say",
+           "voice"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "title": "Part 7 – Passage B",
+     "instruction": "For questions 66-85, read the following texts and think of ONE word which best fits each gap.",
+     "questions": [
+      {
+       "title": "76–85",
+       "type": "gap_fill",
+       "skill": "vocab_grammar",
+       "points": 10,
+       "content": {
+        "text": "The latest AI slop to take the internet by ___76___ features anthropomorphic fruit, specifically TikTok-based soap ___77___ videos channeling fruit and their love lives. Created with minimal human input, this low-quality, AI-generated content is as easy to absorb as it is to churn out. While specifics may ___78___, the majority of these clips are telenovela or reality TV-styled, featuring cartoony humanoid fruits with strangely mature ___79___ matter. For instance, viewers might watch a weeping strawberry discover her partner cheating ___80___ her, or two coconuts struggling to feed their children.\n\nWhile to adults, the propagation of these fruit videos feels ridiculous on the ___81___, there is an insidious underbelly, namely the exploitation of children's media and its subsequent ___82___ on younger audiences. With bright colors and speedy pacing, these videos mimic the style of ___83___ marketed at children, such as by Cocomelon, albeit with wildly inappropriate themes. While it is true that children consuming age-inappropriate media is not new, AI has accelerated the output rate, ___84___ multiplies exposure frequency and normalizes such content. Frankly, tech corporations, specifically AI companies, ought to be ___85___ accountable for this rampant, uncontrolled spread of harmful AI slop.",
+        "max_words": 1
+       },
+       "key": {
+        "blanks": {
+         "76": {
+          "accept": [
+           "storm"
+          ]
+         },
+         "77": {
+          "accept": [
+           "opera"
+          ]
+         },
+         "78": {
+          "accept": [
+           "vary",
+           "differ"
+          ]
+         },
+         "79": {
+          "accept": [
+           "subject"
+          ]
+         },
+         "80": {
+          "accept": [
+           "on"
+          ]
+         },
+         "81": {
+          "accept": [
+           "surface"
+          ]
+         },
+         "82": {
+          "accept": [
+           "effect",
+           "effects",
+           "influence",
+           "influences",
+           "impact",
+           "impacts"
+          ]
+         },
+         "83": {
+          "accept": [
+           "those"
+          ]
+         },
+         "84": {
+          "accept": [
+           "which"
+          ]
+         },
+         "85": {
+          "accept": [
+           "held"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "IV. ERROR CORRECTION (5 points)",
+   "sections": [
+    {
+     "title": "Error correction",
+     "instruction": "The passage below contains SIX mistakes. The first one, (0), has been identified. For questions 86-90, UNDERLINE the remaining FIVE mistakes and CORRECT THEM. Write your answers in the numbered boxes provided as the example. Example (0): \"have\" → \"has\" (already corrected in the text below).",
+     "questions": [
+      {
+       "title": "86–90",
+       "type": "error_id",
+       "skill": "vocab_grammar",
+       "points": 5,
+       "content": {
+        "text": "The integration of digital technology into contemporary education has fundamentally reshaped pedagogical frameworks and student engagement. By deploying online platforms, adaptive learning systems, and interactive multimedia, educational institutions can cater on diverse learning styles, making complex concepts more accessible while fostering autonomous study habits. Real-time assessment mechanisms further empower learners to continuously monitor academic progress and tailor instruction dynamically to meet individual needs. Beyond the physical classroom, cloud-based tools facilitate seamless virtual collaboration, honing essential communication skills and preparing students for interconnected modern workplaces. Moreover, the pedagogical adoption of these digital tools introduces notable challenges that require deliberate mitigation. Constant exposure to digital environments demands high levels of self-discipline from learners to resist pervasive online distractions. More critically, unequal access to reliable hardware and high-speed internet threaten to exacerbate existing socio-economic disparities in educational outcomes, widening the digital divide among student populations. Moreover, the ultimate efficacy of these technological tools depends heavily on teachers' digital proficiency; without comprehensive professional development, technology risks becoming a superficial addition than a transformative learning asset.",
+        "count": 5
+       },
+       "key": {
+        "errors": [
+         {
+          "tokens": [
+           30
+          ],
+          "accept": [
+           "to",
+           "for"
+          ]
+         },
+         {
+          "tokens": [
+           49
+          ],
+          "accept": [
+           "educators",
+           "teachers",
+           "instructors",
+           "mentors"
+          ]
+         },
+         {
+          "tokens": [
+           84
+          ],
+          "accept": [
+           "However",
+           "Nevertheless",
+           "Nonetheless",
+           "On the other hand"
+          ]
+         },
+         {
+          "tokens": [
+           126
+          ],
+          "accept": [
+           "threatens"
+          ]
+         },
+         {
+          "tokens": [
+           166
+          ],
+          "accept": [
+           "rather than"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "V. WORD FORM (10 points)",
+   "sections": [
+    {
+     "title": "Word form",
+     "instruction": "For questions 91--100, read the text below. Use the word given in capitals in brackets to form a word that fits in the gap. Write your answers in the corresponding numbered boxes provided.",
+     "passage_md": "E-learning is a digital educational framework that enables students to access virtual courses enriched with interactive quizzes, videos, and discussion forums. The rise of online learning can be attributed to its appeal to modern students who appreciate its flexible interface, (91) ______ (STIMULATE) content and opportunities for self-paced study.\n\nIn recent years, e-learning has developed into a (92) ______ (GLOBE) phenomenon, with its use becoming increasingly (93) ______ (WIDE) among learners in both urban and rural areas. This broad access has made e-learning one of the most convenient educational methods across the country. Its popularity has also accelerated the (94) ______ (EMERGE) of digital educators who use these platforms to reach larger classes and share their academic expertise.\n\nThe system is particularly popular among high schoolers and working professionals who value its (95) ______ (CAPABLE) to foster adaptability, critical thinking, and technical skills.\n\nFurthermore, the platform's course (96) ______ (RECOMMEND) feature plays a significant role in this success, allowing users to discover new subjects tailored to their career goals and (97) ______ (EXPECT).\n\nVirtual education's rise has not been without (98) ______ (CRITICAL), however. Critics raise concerns about the system's potential to compromise academic integrity and cause repeated (99) ______ (UNDERSTAND) among students lacking direct teacher supervision. Despite these concerns, online learning continues to be in (100) ______ (EXTEND) use among learners of different age groups nationwide.",
+     "word_bank": [
+      "STIMULATE",
+      "GLOBE",
+      "WIDE",
+      "EMERGE",
+      "CAPABLE",
+      "RECOMMEND",
+      "EXPECT",
+      "CRITICAL",
+      "UNDERSTAND",
+      "EXTEND"
+     ],
+     "questions": [
+      {
+       "title": "91",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "The rise of online learning can be attributed to its appeal to modern students who appreciate its flexible interface, (91) ______ (STIMULATE) content and opportunities for self-paced study.",
+        "base_word": "STIMULATE"
+       },
+       "key": {
+        "base": "STIMULATE",
+        "accept": [
+         "stimulating"
+        ]
+       }
+      },
+      {
+       "title": "92",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "In recent years, e-learning has developed into a (92) ______ (GLOBE) phenomenon, with its use becoming increasingly (93) ______ (WIDE) among learners in both urban and rural areas.",
+        "base_word": "GLOBE"
+       },
+       "key": {
+        "base": "GLOBE",
+        "accept": [
+         "global"
+        ]
+       }
+      },
+      {
+       "title": "93",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "In recent years, e-learning has developed into a (92) ______ (GLOBE) phenomenon, with its use becoming increasingly (93) ______ (WIDE) among learners in both urban and rural areas.",
+        "base_word": "WIDE"
+       },
+       "key": {
+        "base": "WIDE",
+        "accept": [
+         "widespread"
+        ]
+       }
+      },
+      {
+       "title": "94",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "Its popularity has also accelerated the (94) ______ (EMERGE) of digital educators who use these platforms to reach larger classes and share their academic expertise.",
+        "base_word": "EMERGE"
+       },
+       "key": {
+        "base": "EMERGE",
+        "accept": [
+         "emergence"
+        ]
+       }
+      },
+      {
+       "title": "95",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "The system is particularly popular among high schoolers and working professionals who value its (95) ______ (CAPABLE) to foster adaptability, critical thinking, and technical skills.",
+        "base_word": "CAPABLE"
+       },
+       "key": {
+        "base": "CAPABLE",
+        "accept": [
+         "capability",
+         "capabilities"
+        ]
+       }
+      },
+      {
+       "title": "96",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "Furthermore, the platform's course (96) ______ (RECOMMEND) feature plays a significant role in this success, allowing users to discover new subjects tailored to their career goals and (97) ______ (EXPECT).",
+        "base_word": "RECOMMEND"
+       },
+       "key": {
+        "base": "RECOMMEND",
+        "accept": [
+         "recommendation",
+         "recommendations"
+        ]
+       }
+      },
+      {
+       "title": "97",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "Furthermore, the platform's course (96) ______ (RECOMMEND) feature plays a significant role in this success, allowing users to discover new subjects tailored to their career goals and (97) ______ (EXPECT).",
+        "base_word": "EXPECT"
+       },
+       "key": {
+        "base": "EXPECT",
+        "accept": [
+         "expectations",
+         "expectation"
+        ]
+       }
+      },
+      {
+       "title": "98",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "Virtual education's rise has not been without (98) ______ (CRITICAL), however.",
+        "base_word": "CRITICAL"
+       },
+       "key": {
+        "base": "CRITICAL",
+        "accept": [
+         "criticism",
+         "criticisms"
+        ]
+       }
+      },
+      {
+       "title": "99",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "Critics raise concerns about the system's potential to compromise academic integrity and cause repeated (99) ______ (UNDERSTAND) among students lacking direct teacher supervision.",
+        "base_word": "UNDERSTAND"
+       },
+       "key": {
+        "base": "UNDERSTAND",
+        "accept": [
+         "misunderstandings",
+         "misunderstanding"
+        ]
+       }
+      },
+      {
+       "title": "100",
+       "type": "word_formation",
+       "skill": "vocab_grammar",
+       "points": 1,
+       "content": {
+        "text": "Despite these concerns, online learning continues to be in (100) ______ (EXTEND) use among learners of different age groups nationwide.",
+        "base_word": "EXTEND"
+       },
+       "key": {
+        "base": "EXTEND",
+        "accept": [
+         "extensive"
+        ]
+       }
+      }
+     ],
+     "passage": "E-learning is a digital educational framework that enables students to access virtual courses enriched with interactive quizzes, videos, and discussion forums. The rise of online learning can be attributed to its appeal to modern students who appreciate its flexible interface, (91) ______ (STIMULATE) content and opportunities for self-paced study.\n\nIn recent years, e-learning has developed into a (92) ______ (GLOBE) phenomenon, with its use becoming increasingly (93) ______ (WIDE) among learners in both urban and rural areas. This broad access has made e-learning one of the most convenient educational methods across the country. Its popularity has also accelerated the (94) ______ (EMERGE) of digital educators who use these platforms to reach larger classes and share their academic expertise.\n\nThe system is particularly popular among high schoolers and working professionals who value its (95) ______ (CAPABLE) to foster adaptability, critical thinking, and technical skills.\n\nFurthermore, the platform's course (96) ______ (RECOMMEND) feature plays a significant role in this success, allowing users to discover new subjects tailored to their career goals and (97) ______ (EXPECT).\n\nVirtual education's rise has not been without (98) ______ (CRITICAL), however. Critics raise concerns about the system's potential to compromise academic integrity and cause repeated (99) ______ (UNDERSTAND) among students lacking direct teacher supervision. Despite these concerns, online learning continues to be in (100) ______ (EXTEND) use among learners of different age groups nationwide."
+    }
+   ]
+  }
+ ]
+}

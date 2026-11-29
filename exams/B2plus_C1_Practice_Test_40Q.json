@@ -1,0 +1,1308 @@
+{
+ "title": "B2+ / C1- Practice Test – Lexico-Grammar & Reading (40 questions)",
+ "parts": [
+  {
+   "title": "PART I. LEXICO-GRAMMAR (30 questions)",
+   "sections": [
+    {
+     "title": "Part I",
+     "instruction": "For questions 1–30, choose the word or phrase (A, B, C, or D) that best completes each of the following sentences.",
+     "questions": [
+      {
+       "title": "1",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Following the sudden closure of the main factory, local authorities have ______ local charities to provide immediate financial relief to the laid-off workers.",
+        "options": [
+         {
+          "key": "A",
+          "text": "set on"
+         },
+         {
+          "key": "B",
+          "text": "called on"
+         },
+         {
+          "key": "C",
+          "text": "carried on"
+         },
+         {
+          "key": "D",
+          "text": "counted on"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "2",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Although the new marketing strategy seemed promising on paper, the CEO remained ______, choosing to wait for the first quarter's sales figures before expanding further.",
+        "options": [
+         {
+          "key": "A",
+          "text": "deliberately optimistic"
+         },
+         {
+          "key": "B",
+          "text": "virtually optimistic"
+         },
+         {
+          "key": "C",
+          "text": "cautiously optimistic"
+         },
+         {
+          "key": "D",
+          "text": "excessively optimistic"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "3",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "After months of intense negotiations, the two rival tech firms finally reached an agreement, though many industry analysts warned that the truce might be fragile and prone to a sudden ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "breakout"
+         },
+         {
+          "key": "B",
+          "text": "breakthrough"
+         },
+         {
+          "key": "C",
+          "text": "breakaway"
+         },
+         {
+          "key": "D",
+          "text": "breakdown"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "4",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Because the software update was designed to simplify the user interface, it has resulted in a much more ______ workflow for the entire design team.",
+        "options": [
+         {
+          "key": "A",
+          "text": "demoralized"
+         },
+         {
+          "key": "B",
+          "text": "streamlined"
+         },
+         {
+          "key": "C",
+          "text": "distorted"
+         },
+         {
+          "key": "D",
+          "text": "negligible"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "5",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Even after attending three introductory lectures on quantum mechanics, Mark confessed that he still couldn't ______ the fundamental principles behind the theory.",
+        "options": [
+         {
+          "key": "A",
+          "text": "make ends meet of"
+         },
+         {
+          "key": "B",
+          "text": "know the first thing on"
+         },
+         {
+          "key": "C",
+          "text": "make head or tail of"
+         },
+         {
+          "key": "D",
+          "text": "have it on good authority"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "6",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Despite being ______ with administrative paperwork at the end of the fiscal year, the department head still managed to review every student's research proposal.",
+        "options": [
+         {
+          "key": "A",
+          "text": "snowed under"
+         },
+         {
+          "key": "B",
+          "text": "broken out"
+         },
+         {
+          "key": "C",
+          "text": "died down"
+         },
+         {
+          "key": "D",
+          "text": "attended to"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "7",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "The investigative journalist claimed to ______ that the board of directors had been concealing the company's massive debts for over two years.",
+        "options": [
+         {
+          "key": "A",
+          "text": "do wonders for it"
+         },
+         {
+          "key": "B",
+          "text": "have it on good authority"
+         },
+         {
+          "key": "C",
+          "text": "hit the jackpot"
+         },
+         {
+          "key": "D",
+          "text": "have green fingers"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "8",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "The new community center, which ______ a panoramic view of the surrounding valley, was built to foster stronger neighborhood ______ among residents.",
+        "options": [
+         {
+          "key": "A",
+          "text": "authorizes / strings"
+         },
+         {
+          "key": "B",
+          "text": "commands / ties"
+         },
+         {
+          "key": "C",
+          "text": "appoints / joints"
+         },
+         {
+          "key": "D",
+          "text": "requires / laces"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "9",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "______ being intimidated by the panel of strict judges, the young pianist delivered a captivating performance that ______ the audience completely spellbound.",
+        "options": [
+         {
+          "key": "A",
+          "text": "Far from / left"
+         },
+         {
+          "key": "B",
+          "text": "Regardless of / brought"
+         },
+         {
+          "key": "C",
+          "text": "On the other hand / made"
+         },
+         {
+          "key": "D",
+          "text": "Beyond / perceived"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "10",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "While switching to an organic diet can ______ your overall energy levels, experts warn that relying on supplements alone will have a negative ______ your long-term health.",
+        "options": [
+         {
+          "key": "A",
+          "text": "bring enjoyment to / result in"
+         },
+         {
+          "key": "B",
+          "text": "make up for / aspect on"
+         },
+         {
+          "key": "C",
+          "text": "do wonders for / impact on"
+         },
+         {
+          "key": "D",
+          "text": "cope with / extent to"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "11",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "When several major streaming platforms started a bidding war for the rights to her debut novel, the young author knew she had finally ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "upped the ante"
+         },
+         {
+          "key": "B",
+          "text": "hit the jackpot"
+         },
+         {
+          "key": "C",
+          "text": "caught the fat one"
+         },
+         {
+          "key": "D",
+          "text": "scooped the bag"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "12",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Rather than relying on rumors circulating on social media, voters should consult verified reports in order to make an ______ decision at the ballot box.",
+        "options": [
+         {
+          "key": "A",
+          "text": "informative"
+         },
+         {
+          "key": "B",
+          "text": "unfounded"
+         },
+         {
+          "key": "C",
+          "text": "informed"
+         },
+         {
+          "key": "D",
+          "text": "uninvolved"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "13",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "The meteorological agency advised coastal residents to remain indoors until the fierce gale-force winds ______ later tonight.",
+        "options": [
+         {
+          "key": "A",
+          "text": "beat down"
+         },
+         {
+          "key": "B",
+          "text": "break through"
+         },
+         {
+          "key": "C",
+          "text": "brighten up"
+         },
+         {
+          "key": "D",
+          "text": "die down"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "14",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Because Sarah specializes in classical literature and rarely uses modern gadgets, she admits she doesn't ______ programming or web development.",
+        "options": [
+         {
+          "key": "A",
+          "text": "know the first thing about"
+         },
+         {
+          "key": "B",
+          "text": "make ends meet with"
+         },
+         {
+          "key": "C",
+          "text": "get acquainted with"
+         },
+         {
+          "key": "D",
+          "text": "keep an eye on"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "15",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Following the dramatic rise in living costs and rent across the metropolitan area, many single-income households are struggling just to ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "go on and on"
+         },
+         {
+          "key": "B",
+          "text": "be the case"
+         },
+         {
+          "key": "C",
+          "text": "make ends meet"
+         },
+         {
+          "key": "D",
+          "text": "capture the moment"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "16",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "During the summer peak, the scenic coastal highway is often congested, so drivers are advised to ______ the road closely and avoid distractions.",
+        "options": [
+         {
+          "key": "A",
+          "text": "attend to"
+         },
+         {
+          "key": "B",
+          "text": "engage in"
+         },
+         {
+          "key": "C",
+          "text": "dedicate to"
+         },
+         {
+          "key": "D",
+          "text": "apply to"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "17",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Before publishing the historical biography, the editor had to verify every archival citation, as several dates had been ______ by earlier unreliable accounts.",
+        "options": [
+         {
+          "key": "A",
+          "text": "revealed"
+         },
+         {
+          "key": "B",
+          "text": "distorted"
+         },
+         {
+          "key": "C",
+          "text": "conducted"
+         },
+         {
+          "key": "D",
+          "text": "exhibited"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "18",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Unlike automated mass production, weaving traditional bamboo baskets remains a thriving ______ in many rural villages across the region.",
+        "options": [
+         {
+          "key": "A",
+          "text": "textile industry"
+         },
+         {
+          "key": "B",
+          "text": "cottage industry"
+         },
+         {
+          "key": "C",
+          "text": "crime prevention scheme"
+         },
+         {
+          "key": "D",
+          "text": "communal facility"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "19",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Although my grandmother claims she has no formal training in botany, she clearly ______—every orchid she plants blooms within weeks.",
+        "options": [
+         {
+          "key": "A",
+          "text": "has green fingers"
+         },
+         {
+          "key": "B",
+          "text": "is beyond repair"
+         },
+         {
+          "key": "C",
+          "text": "goes by fits and starts"
+         },
+         {
+          "key": "D",
+          "text": "has a lot in common"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "20",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Advertisements for luxury gadgets are specifically designed to ______ impulse buyers into spending far more money than they can realistically afford.",
+        "options": [
+         {
+          "key": "A",
+          "text": "impel"
+         },
+         {
+          "key": "B",
+          "text": "tempt"
+         },
+         {
+          "key": "C",
+          "text": "perceive"
+         },
+         {
+          "key": "D",
+          "text": "facilitate"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "21",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "After a fierce argument ______ between the two neighbors over the damaged garden fence, the local council had to step in to mediate.",
+        "options": [
+         {
+          "key": "A",
+          "text": "broke out"
+         },
+         {
+          "key": "B",
+          "text": "carried on"
+         },
+         {
+          "key": "C",
+          "text": "died down"
+         },
+         {
+          "key": "D",
+          "text": "amounted to"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "22",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "The ancient wooden bridge collapsed during last night's storm, and engineers confirmed this morning that the structure is damaged ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "by fits and starts"
+         },
+         {
+          "key": "B",
+          "text": "from the inside"
+         },
+         {
+          "key": "C",
+          "text": "beyond repair"
+         },
+         {
+          "key": "D",
+          "text": "in common"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "23",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Although the chemical spill caused public alarm, independent laboratory tests revealed that the actual environmental impact was ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "negligent"
+         },
+         {
+          "key": "B",
+          "text": "negligible"
+         },
+         {
+          "key": "C",
+          "text": "malicious"
+         },
+         {
+          "key": "D",
+          "text": "faithful"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "24",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "The lights in Liam's studio are still on and his car is parked outside; he ______ for tomorrow's architecture presentation right now.",
+        "options": [
+         {
+          "key": "A",
+          "text": "must have prepared"
+         },
+         {
+          "key": "B",
+          "text": "must be preparing"
+         },
+         {
+          "key": "C",
+          "text": "will have prepared"
+         },
+         {
+          "key": "D",
+          "text": "is said to prepare"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "25",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "______ his health was after the long hospital stay, the dedicated professor insisted on returning to the lecture hall to finish the semester.",
+        "options": [
+         {
+          "key": "A",
+          "text": "Despite how fragile"
+         },
+         {
+          "key": "B",
+          "text": "Even though fragile"
+         },
+         {
+          "key": "C",
+          "text": "No matter how fragile"
+         },
+         {
+          "key": "D",
+          "text": "Although fragile"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "26",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Three centuries-old warehouses in the historic port district are believed ______ in the devastating fire that swept through the area last winter.",
+        "options": [
+         {
+          "key": "A",
+          "text": "to destroy"
+         },
+         {
+          "key": "B",
+          "text": "to be destroyed"
+         },
+         {
+          "key": "C",
+          "text": "to have destroyed"
+         },
+         {
+          "key": "D",
+          "text": "to have been destroyed"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "27",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "In ______ this complex economic phenomenon explained with such remarkable clarity and accessible examples.",
+        "options": [
+         {
+          "key": "A",
+          "text": "few other textbooks is"
+         },
+         {
+          "key": "B",
+          "text": "few other textbooks are"
+         },
+         {
+          "key": "C",
+          "text": "a few other textbooks is"
+         },
+         {
+          "key": "D",
+          "text": "few other textbook is"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "28",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "Because he only attends classes ______ rather than following a consistent study schedule, his exam results remain unpredictable.",
+        "options": [
+         {
+          "key": "A",
+          "text": "beyond repair"
+         },
+         {
+          "key": "B",
+          "text": "on good authority"
+         },
+         {
+          "key": "C",
+          "text": "by fits and starts"
+         },
+         {
+          "key": "D",
+          "text": "from the inside"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "29",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "While walking along the cliff path, we spotted a massive ______ of dolphins swimming alongside the fishing boats just off the coast.",
+        "options": [
+         {
+          "key": "A",
+          "text": "herd"
+         },
+         {
+          "key": "B",
+          "text": "swarm"
+         },
+         {
+          "key": "C",
+          "text": "school"
+         },
+         {
+          "key": "D",
+          "text": "troop"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "30",
+       "type": "mcq",
+       "skill": "vocab_grammar",
+       "points": 0.25,
+       "content": {
+        "prompt": "The high-speed rail link will make ______ much easier for commuters living in suburban towns to reach the financial district within twenty minutes. PART II. READING COMPREHENSION (10 QUESTIONS) *For questions 31–40, read the following passage and choose the correct answer (A, B, C, or D) to each of the questions.* Bridging the Gap: Education, Inequality, and SDG 4 [P1] When the United Nations adopted the 2030 Agenda for Sustainable Development, Sustainable Development Goal 4 (SDG 4) – which aims to ensure inclusive and equitable quality education for all – was widely regarded as a powerful means of promoting social mobility. Yet, the assumption that expanding school enrollment would automatically reduce inequality has increasingly come under scrutiny. Access to education, while essential, does not necessarily translate into equal opportunities to learn or succeed. Children from disadvantaged backgrounds often face overlapping barriers, including poverty, malnutrition, and linguistic disadvantages. These conditions can limit their ability to benefit from curricula that are largely designed around the experiences and expectations of more privileged communities. [P2] One significant source of educational inequality lies in the unequal distribution of public resources. In many countries, urban schools receive substantially more funding than their rural counterparts, which frequently struggle with inadequate facilities and shortages of qualified teachers. Such disparities become particularly consequential when governments introduce high-stakes examinations without first addressing these underlying deficiencies. Students are then assessed against common standards despite having unequal access to educational support. Consequently, poor examination results may be interpreted as evidence of individual inadequacy rather than unequal learning conditions. This perception can further legitimize selective admission practices and encourage families to relocate in pursuit of better educational opportunities. [P3] [A] The expansion of digital learning, particularly following recent global disruptions, was initially welcomed as a potential solution to geographical and institutional barriers. [B] Supporters argued that online platforms could make high-quality lessons accessible to students regardless of where they lived. [C] However, the promise of digital inclusion has been undermined by unequal access to essential resources. [D] For low-income households, reliable internet connections and personal devices may remain financially out of reach. As a result, students who stand to benefit most from alternative learning opportunities may be among those least able to access them. Rather than eliminating existing disparities, technological innovation can therefore reproduce them in a different form. [P4] Inequality is also reinforced by cultural and linguistic assumptions embedded in educational institutions. National curricula often prioritize the language, historical narratives, and social values of dominant groups, leaving the experiences of minority communities insufficiently represented. For indigenous children, migrants, and students from working-class backgrounds, this lack of recognition may create a sense of alienation from school life. When their cultural identities are treated as irrelevant or incompatible with academic success, their engagement with education can gradually weaken. Such experiences may contribute to higher dropout rates, particularly when combined with financial hardship and limited institutional support. Educational exclusion, therefore, is not solely a matter of insufficient funding; it can also arise from whose knowledge and experiences schools choose to recognize. [P5] Addressing these disparities requires more than isolated improvements or short-term initiatives. Distributing digital devices, for instance, is unlikely to produce lasting benefits without adequate internet access, teacher training, and appropriate learning materials. A more comprehensive approach would combine targeted investment in under-resourced schools with early-childhood education, bilingual instruction, and support for students' basic needs. Equally important is the involvement of local communities in curriculum development, ensuring that educational content reflects a wider range of cultural experiences. Such measures would not only improve access to schooling but also help create environments in which students from different backgrounds can participate meaningfully and reach their potential. [P6] Ultimately, the pursuit of SDG 4 cannot be separated from broader efforts to address economic and social inequality. Schools may expand opportunities, but their capacity to promote social mobility remains limited when employment prospects, housing conditions, and access to public services are themselves unequally distributed. Governments and international organizations can help by directing financial assistance towards disadvantaged regions and strengthening the institutions responsible for delivering essential services. Nevertheless, educational equity cannot be achieved through funding commitments alone. It also requires a shift in how societies understand education: not as a privilege determined by family circumstances, but as a fundamental right that must be meaningfully accessible to everyone.",
+        "options": [
+         {
+          "key": "A",
+          "text": "that"
+         },
+         {
+          "key": "B",
+          "text": "it"
+         },
+         {
+          "key": "C",
+          "text": "this"
+         },
+         {
+          "key": "D",
+          "text": "what"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PART II. READING COMPREHENSION (10 questions)",
+   "sections": [
+    {
+     "title": "Part II",
+     "instruction": "For questions 31–40, read the following passage and choose the correct answer (A, B, C, or D) to each of the questions.",
+     "passage_md": "**Bridging the Gap: Education, Inequality, and SDG 4**\n\n**[P1]** When the United Nations adopted the 2030 Agenda for Sustainable Development, Sustainable Development Goal 4 (SDG 4) – which aims to ensure inclusive and equitable quality education for all – was widely regarded as a powerful means of promoting social mobility. Yet, the assumption that expanding school enrollment would automatically reduce inequality has increasingly come under scrutiny. Access to education, while essential, does not necessarily translate into equal opportunities to learn or succeed. Children from disadvantaged backgrounds often face overlapping barriers, including poverty, malnutrition, and linguistic disadvantages. These conditions can limit their ability to benefit from curricula that are largely designed around the experiences and expectations of more privileged communities.\n\n**[P2]** One significant source of educational inequality lies in the unequal distribution of public resources. In many countries, urban schools receive substantially more funding than their rural counterparts, which frequently struggle with inadequate facilities and shortages of qualified teachers. Such disparities become particularly consequential when governments introduce high-stakes examinations without first addressing these underlying deficiencies. Students are then assessed against common standards despite having unequal access to educational support. Consequently, poor examination results may be interpreted as evidence of individual inadequacy rather than unequal learning conditions. This perception can further legitimize selective admission practices and encourage families to relocate in pursuit of better educational opportunities.\n\n**[P3]** **[A]** The expansion of digital learning, particularly following recent global disruptions, was initially welcomed as a potential solution to geographical and institutional barriers. **[B]** Supporters argued that online platforms could make high-quality lessons accessible to students regardless of where they lived. **[C]** However, the promise of digital inclusion has been undermined by unequal access to essential resources. **[D]** For low-income households, reliable internet connections and personal devices may remain financially out of reach. As a result, students who stand to benefit most from alternative learning opportunities may be among those least able to access them. Rather than eliminating existing disparities, technological innovation can therefore reproduce them in a different form.\n\n**[P4]** Inequality is also reinforced by cultural and linguistic assumptions embedded in educational institutions. National curricula often prioritize the language, historical narratives, and social values of dominant groups, leaving the experiences of minority communities insufficiently represented. For indigenous children, migrants, and students from working-class backgrounds, this lack of recognition may create a sense of alienation from school life. When their cultural identities are treated as irrelevant or incompatible with academic success, their engagement with education can gradually weaken. Such experiences may contribute to higher dropout rates, particularly when combined with financial hardship and limited institutional support. Educational exclusion, therefore, is not solely a matter of insufficient funding; it can also arise from whose knowledge and experiences schools choose to recognize.\n\n**[P5]** Addressing these disparities requires more than isolated improvements or short-term initiatives. Distributing digital devices, for instance, is unlikely to produce lasting benefits without adequate internet access, teacher training, and appropriate learning materials. A more comprehensive approach would combine targeted investment in under-resourced schools with early-childhood education, bilingual instruction, and support for students' basic needs. Equally important is the involvement of local communities in curriculum development, ensuring that educational content reflects a wider range of cultural experiences. Such measures would not only improve access to schooling but also help create environments in which students from different backgrounds can participate meaningfully and reach their potential.\n\n**[P6]** Ultimately, the pursuit of SDG 4 cannot be separated from broader efforts to address economic and social inequality. Schools may expand opportunities, but their capacity to promote social mobility remains limited when employment prospects, housing conditions, and access to public services are themselves unequally distributed. Governments and international organizations can help by directing financial assistance towards disadvantaged regions and strengthening the institutions responsible for delivering essential services. Nevertheless, educational equity cannot be achieved through funding commitments alone. It also requires a shift in how societies understand education: not as a privilege determined by family circumstances, but as a fundamental right that must be meaningfully accessible to everyone.",
+     "questions": [
+      {
+       "title": "31",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "What is the central argument of Paragraph 1?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Enrollment growth has weakened educational standards."
+         },
+         {
+          "key": "B",
+          "text": "Access alone cannot guarantee equal learning opportunities."
+         },
+         {
+          "key": "C",
+          "text": "Disadvantaged children benefit less from formal education."
+         },
+         {
+          "key": "D",
+          "text": "Standardized curricula should be replaced worldwide."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "32",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "What criticism does the author make of high-stakes examinations in Paragraph 2?",
+        "options": [
+         {
+          "key": "A",
+          "text": "They discourage governments from investing in urban schools."
+         },
+         {
+          "key": "B",
+          "text": "They encourage families to reject selective admission."
+         },
+         {
+          "key": "C",
+          "text": "They may disguise unequal opportunities as individual failure."
+         },
+         {
+          "key": "D",
+          "text": "They assess rural students using entirely different standards."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "33",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "What does the discussion of digital learning suggest?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Technology can reproduce inequalities without equal access."
+         },
+         {
+          "key": "B",
+          "text": "Online instruction is less effective than classroom teaching."
+         },
+         {
+          "key": "C",
+          "text": "Rural schools are generally unprepared for technological change."
+         },
+         {
+          "key": "D",
+          "text": "Digital platforms primarily benefit already privileged students."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "34",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "What can be inferred about cultural representation in education?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Minority students generally reject national educational standards."
+         },
+         {
+          "key": "B",
+          "text": "Cultural differences inevitably undermine academic achievement."
+         },
+         {
+          "key": "C",
+          "text": "Curriculum diversity matters less than financial assistance."
+         },
+         {
+          "key": "D",
+          "text": "Recognition can influence students' sense of belonging."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "35",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "Which policy best reflects the author's proposed approach?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Expanding digital access before addressing other needs."
+         },
+         {
+          "key": "B",
+          "text": "Combining resource allocation with inclusive educational policies."
+         },
+         {
+          "key": "C",
+          "text": "Standardizing curricula to ensure consistent academic outcomes."
+         },
+         {
+          "key": "D",
+          "text": "Prioritizing university funding over early-childhood education."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "36",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "Why does the author discuss employment and housing in Paragraph 6?",
+        "options": [
+         {
+          "key": "A",
+          "text": "To argue that schools should assume fewer social responsibilities."
+         },
+         {
+          "key": "B",
+          "text": "To suggest that economic growth should precede educational reform."
+         },
+         {
+          "key": "C",
+          "text": "To demonstrate that educational equality depends on wider social conditions."
+         },
+         {
+          "key": "D",
+          "text": "To explain why international funding has failed to improve schooling."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      },
+      {
+       "title": "37",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "Which statement best describes the organization of the passage?",
+        "options": [
+         {
+          "key": "A",
+          "text": "Comparing educational systems before evaluating their effectiveness."
+         },
+         {
+          "key": "B",
+          "text": "Questioning an assumption, examining barriers, and proposing reforms."
+         },
+         {
+          "key": "C",
+          "text": "Tracing educational history before discussing technological development."
+         },
+         {
+          "key": "D",
+          "text": "Presenting opposing views before rejecting international cooperation."
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "B"
+        ]
+       }
+      },
+      {
+       "title": "38",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "The word \"disparities\" in Paragraph 2 is CLOSEST in meaning to ______.",
+        "options": [
+         {
+          "key": "A",
+          "text": "differences"
+         },
+         {
+          "key": "B",
+          "text": "advantages"
+         },
+         {
+          "key": "C",
+          "text": "priorities"
+         },
+         {
+          "key": "D",
+          "text": "similarities"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "A"
+        ]
+       }
+      },
+      {
+       "title": "39",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "Which of the following is OPPOSITE in meaning to \"alienation\" in Paragraph 4?",
+        "options": [
+         {
+          "key": "A",
+          "text": "isolation"
+         },
+         {
+          "key": "B",
+          "text": "detachment"
+         },
+         {
+          "key": "C",
+          "text": "exclusion"
+         },
+         {
+          "key": "D",
+          "text": "belonging"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "D"
+        ]
+       }
+      },
+      {
+       "title": "40",
+       "type": "mcq",
+       "skill": "reading",
+       "points": 0.25,
+       "content": {
+        "prompt": "Where would the following sentence best fit in Paragraph 3?\n\"By offering remote access to interactive lessons, they believed, technology could compensate for shortcomings in local school facilities.\"",
+        "options": [
+         {
+          "key": "A",
+          "text": "Square [A]"
+         },
+         {
+          "key": "B",
+          "text": "Square [B]"
+         },
+         {
+          "key": "C",
+          "text": "Square [C]"
+         },
+         {
+          "key": "D",
+          "text": "Square [D]"
+         }
+        ]
+       },
+       "key": {
+        "correct": [
+         "C"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
