@@ -51,6 +51,11 @@ Teacher/user speaks **Vietnamese**; UI is English with some bilingual text (pare
     `log_match`). `review_card(p_card,p_correct,p_mode?,p_session?)` replaces the 2-arg version (dropped; 2-arg calls still work).
     Teacher reads `student_deck_history(deck, student, class?)`. Client: `FS.sid` per session (set in `fcShell`), `fcRev` sends
     the mode and falls back to the 2-arg call if sql/22 is missing (`FCOLD`). Teacher clicks a student row (`dpRow`) → `dpHist`.
+- Speed: Supabase (Mumbai) answers in 0.7–2 s per call from Vietnam (measured 30/11, other sites 0.2–0.6 s). Read calls of
+  classes/flashcards go through `rpcSW(name,args,onFresh)` (classes-js): cached result shown at once, refreshed in the background
+  (>3 s old), `onFresh` re-renders if the route is still current (`RTK` token). Any RPC whose name is not in `RC_READ` clears the
+  cache. Add new read RPCs to `RC_READ`. `classv` prefetches the tab data in parallel with the roster; deck page loads
+  `deck_classes` once and passes it to `deckClassProg(L)`. Writes through `SB.from(...)` do NOT clear the cache.
 - Page transitions (`go()` in ui-v2 block): no sliding ghost / staggered rise any more; one 150 ms fade when the section
   changes, nothing within the same section (tabs, refresh). The tab highlight pill still slides.
 - Flashcards teacher view (`VIEW=="t"`): deck page shows "Class progress" (`deckClassProg`, per assigned class) and hides the

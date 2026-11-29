@@ -1405,7 +1405,18 @@ async function delRunGo(){const ids=DELQ.slice(),g=$("#delgo");if(g){g.disabled=
 </style>
 <script id="classes-js">
 // ===== Classes: rosters, assignments, who has not started, gradebook. Needs sql/19_classes.sql =====
-let CLS=null,CTAB="students",CLG=null,CLPRE=null,RCL={},RCLADD=null,CLLIST=null;
+let CLS=null,CTAB="students",CLG=null,CLPRE=null,RCL={},RCLADD=null,CLLIST=null,RTK=0;
+// ===== Faster pages: remember read results, show them at once, refresh in the background =====
+// The Supabase server answers slowly (0.7–2 s per call from Vietnam), so every saved round trip counts.
+// Any call that writes (not in the list below) clears the memory, so a write is never followed by stale data.
+const RC=new Map(),RC_READ=/^(get_|my_|list_|class_roster$|class_assignments$|class_decks$|class_gradebook$|class_deck_progress$|assignment_status$|deck_classes$|student_deck_history$|run_classes$|due_cards$|deck_progress$|live_lobby$|live_leaderboard$|run_audio$|heartbeat$|save_answer$|save_highlights$|log_risk$)/;
+{const _r=SB.rpc.bind(SB);SB.rpc=(n,...a)=>{if(!RC_READ.test(n))RC.clear();return _r(n,...a)}}
+function rpcSW(name,args,onFresh){const k=name+"|"+JSON.stringify(args||{}),e=RC.get(k);
+ const run=()=>{const p=SB.rpc(name,args).then(r=>{const prev=RC.get(k),had=prev&&prev.has,changed=!had||JSON.stringify(prev.data)!==JSON.stringify(r.data);
+   if(r.error)RC.delete(k);else RC.set(k,{t:Date.now(),has:true,data:r.data,p:null});if(had&&changed&&!r.error&&onFresh)onFresh(r);return r},err=>{RC.delete(k);throw err});
+  RC.set(k,Object.assign({},e||{},{p}));return p};
+ if(e&&e.has){if(!e.p&&Date.now()-e.t>3000)run();return Promise.resolve({data:e.data,error:null})}
+ if(e&&e.p)return e.p;return run()}
 TRN.push("classes","classv");
 const clMiss=e=>/could not find the function|PGRST202|does not exist/i.test(String(e&&e.message||"")+String(e&&e.code||""));
 function clErr(r){if(!r.error)return false;toast(clMiss(r.error)?"Classes are not set up yet: run sql/19_classes.sql once in Supabase (SQL Editor).":r.error.message,true);return true}
@@ -1416,7 +1427,7 @@ const clIni=n=>String(n||"?").trim().split(/\s+/).slice(-2).map(w=>w[0]).join(""
 const clS=(n,w)=>n+" "+w+(n==1?"":w.endsWith("s")?"es":"s");
 
 // ----- list
-async function classes(){VIEW="t";clRoute("classes",[]);const r=await SB.rpc("my_classes");
+async function classes(){VIEW="t";clRoute("classes",[]);const tk=++RTK,r=await rpcSW("my_classes",null,()=>{if(RTK===tk)classes()});
  const H=`<div class="hd"><div><small class="eyebrow">YOUR STUDENTS</small><h1>Classes</h1></div><span><button class="btn pri" data-role="cl-new" onclick="clNew()">+ New class</button></span></div>`;
  if(r.error){if(clMiss(r.error))return page("classes",H+`<div class="card"><b>Classes are not set up yet.</b><p class="hint">Run <span class="mono">sql/19_classes.sql</span> once in Supabase → SQL Editor, then reload this page.</p></div>`);return toast(r.error.message,true)}
  const L=(r.data&&r.data.teaching)||[],act=L.filter(c=>!c.archived),arc=L.filter(c=>c.archived);CLLIST=L;
@@ -1426,7 +1437,8 @@ function clNew(){modal(`<h2 style="margin:0">New class</h2><p class="hint">For e
 async function clNewGo(){const n=($("#cl_n").value||"").trim();if(!n)return toast("Give the class a name",true);const r=await SB.rpc("create_class",{p_name:n});if(clErr(r))return;mclose();CTAB="students";classv(r.data)}
 
 // ----- one class
-async function classv(id,tab){VIEW="t";if(tab)CTAB=tab;clRoute("classv",[id]);const r=await SB.rpc("class_roster",{p_class:id});if(clErr(r))return classes();CLS=r.data;CLS.id=id;
+async function classv(id,tab){VIEW="t";if(tab)CTAB=tab;clRoute("classv",[id]);const tk=++RTK,tf={assign:"class_assignments",decks:"class_decks",grades:"class_gradebook"}[CTAB];if(tf)rpcSW(tf,{p_class:id});
+ const r=await rpcSW("class_roster",{p_class:id},()=>{if(RTK===tk)classv(id)});if(clErr(r))return classes();CLS=r.data;CLS.id=id;
  const c=CLS,t=CTAB,n=c.students.length;
  page("classes",`<div class="hd"><div><small class="eyebrow"><a class="lk" onclick="classes()">← CLASSES</a></small><h1>${esc(c.name)}${c.archived?' <span class="pill">archived</span>':""}</h1><div class="hint">${clS(n,"student")}${c.invites.length?` · ${c.invites.length} invited`:""} · class code <b class="mono">${esc(c.join_code)}</b></div></div><span><button class="btn" data-role="cl-invite" onclick="clInvite()">+ Add students</button><button class="btn pri" data-role="cl-assign" onclick="clAssign()">+ Assign a test</button><button class="btn" data-role="cl-settings" title="Class settings" onclick="clSet()">⚙ Settings</button></span></div>
  <div class="tabs">${[["students","Students"],["assign","Tests"],["decks","Flashcards"],["grades","Grades"]].map(([k,l])=>`<button class="tab ${t==k?"on":""}" data-role="cl-tab-${k}" onclick="classv('${id}','${k}')">${l}</button>`).join("")}</div>
@@ -1442,7 +1454,7 @@ function clSet(){const c=CLS;modal(`<h2 style="margin:0 0 12px">Class settings</
 async function clUpd(o){if(o.p_name!=null&&!o.p_name.trim())return toast("Give the class a name",true);const r=await SB.rpc("update_class",Object.assign({p_class:CLS.id},o));if(clErr(r))return;mclose();toast("Saved");classv(CLS.id)}
 
 // ----- assignments tab
-async function clAssignTab(){const id=CLS.id,r=await SB.rpc("class_assignments",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}const L=r.data||[];
+async function clAssignTab(){const id=CLS.id,tk=RTK,r=await rpcSW("class_assignments",{p_class:id},()=>{if(RTK===tk&&CTAB=="assign")clAssignTab()}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}const L=r.data||[];
  e.innerHTML=L.length?`<div class="card" style="padding:6px 8px">${L.map(a=>{const n=a.students||0,s=a.submitted||0,p=a.in_progress||0,to=a.timed_out||0,ns=Math.max(0,n-s-p-to),over=a.due_at&&new Date(a.due_at)<new Date();
   return `<div class="cl-as"><div class="row" style="cursor:pointer" data-role="cl-who" onclick="clWho('${a.run_id}')"><span class="grow"><b>${esc(a.title)}</b><div class="hint"><span class="pill st-${a.status}">${stl(a)}</span> ${a.due_at?(over?"was due ":"due ")+clWhen(a.due_at):"no due date"}${a.note?" · "+esc(a.note):""}</div></span>${clPct(a.avg)}</div><div class="cl-bar"><i class="s" style="width:${n?s/n*100:0}%"></i><i class="p" style="width:${n?p/n*100:0}%"></i></div><div class="hint cl-cnt">${s}/${n} submitted · ${p} in progress${to?` · <b class="badc">${to} time up, not submitted</b>`:""} · <b class="${ns?"badc":""}">${ns} not started</b>${a.late?` · ${a.late} late`:""}</div><div class="cl-who" id="who_${a.run_id}" hidden></div></div>`}).join("")}</div>`:`<div class="card empty">Nothing assigned yet. Use “+ Assign a test”.</div>`}
 async function clWho(run){const box=$("#who_"+run);if(!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<span class="hint">Loading…</span>';
@@ -1461,7 +1473,7 @@ async function clAssignGo(){const ids=pkVals("clr"),note=$("#clnote2").value;if(
  for(const r of ids){const x=await SB.rpc("assign_run",{p_run:r,p_classes:[CLS.id],p_note:note});if(clErr(x))return}mclose();toast("Assigned "+clS(ids.length,"challenge"));classv(CLS.id,"assign")}
 
 // ----- gradebook
-async function clGrades(){const id=CLS.id,r=await SB.rpc("class_gradebook",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}
+async function clGrades(){const id=CLS.id,tk=RTK,r=await rpcSW("class_gradebook",{p_class:id},()=>{if(RTK===tk&&CTAB=="grades")clGrades()}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}
  const G=CLG=r.data,As=G.assignments||[],Ss=G.students||[];
  if(!As.length||!Ss.length){e.innerHTML=`<div class="card empty">${!Ss.length?"No students yet.":"Nothing assigned yet."} The gradebook fills in as students submit.</div>`;return}
  const cell=c=>!c||c.state=="not_started"?'<span class="hint">—</span>':c.state=="in_progress"?'<span class="hint" title="In progress">…</span>':c.state=="timed_out"?'<span class="badc" title="Time up, not submitted">⏱</span>':`${c.pct==null?'<span class="hint">✓</span>':clPct(c.pct)}${c.late?'<span class="cl-late">late</span>':""}`;
@@ -1504,7 +1516,7 @@ async function asgStart(code,b){if(b)b.disabled=true;const{data,error}=await SB.
  let aid=data.attempt_id;if(data.mode!="live"){const r=await SB.rpc("start_attempt",{p_run:data.run_id});if(r.error){if(b)b.disabled=false;return toast(r.error.message,true)}aid=r.data}open(aid)}
 async function asgFill(){const h=[...document.querySelectorAll(".mn .hd2 h2")].find(x=>x.textContent.trim()=="Assigned to you");if(!h)return;const hd=h.parentElement,box=hd.nextElementSibling;if(!box)return;
  if(!hd.querySelector('[data-role="cls-join"]')){hd.insertAdjacentHTML("beforeend",`<button class="btn" data-role="cls-join" onclick="clsJoin()">+ Join a class</button>`)}
- const[a,c,dk]=await Promise.all([SB.rpc("my_assignments"),SB.rpc("my_classes"),SB.rpc("my_deck_tasks")]);if(a.error){if(clMiss(a.error)){const j=hd.querySelector('[data-role="cls-join"]');if(j)j.remove()}return}
+ const tk=RTK,re=()=>{if(RTK===tk)asgFill()},[a,c,dk]=await Promise.all([rpcSW("my_assignments",null,re),rpcSW("my_classes",null,re),rpcSW("my_deck_tasks",null,re)]);if(a.error){if(clMiss(a.error)){const j=hd.querySelector('[data-role="cls-join"]');if(j)j.remove()}return}
  const L=a.data||[],K=dk.error?[]:(dk.data||[]),kd=d=>d.n>0&&d.known>=d.n,now=L.filter(x=>x.open&&x.state!="submitted"&&x.state!="timed_out").map(asgRow).concat(K.filter(d=>!kd(d)).map(dkRow)),past=L.filter(x=>!(x.open&&x.state!="submitted"&&x.state!="timed_out")).map(asgRow).concat(K.filter(kd).map(dkRow)),C=((c.data&&c.data.joined)||[]);if(!box.isConnected)return;
  box.className="card asg-box";box.style.padding="6px 8px";
  box.innerHTML=(C.length?`<div class="hint asg-cls">${C.length==1?"Class":"Classes"}: ${C.map(x=>`<b>${esc(x.name)}</b>`).join(", ")}</div>`:"")+
@@ -1512,7 +1524,7 @@ async function asgFill(){const h=[...document.querySelectorAll(".mn .hd2 h2")].f
   (past.length?`<details class="asg-past"><summary class="hint">Done and closed (${past.length})</summary>${past.join("")}</details>`:"")}
 function clsJoin(pre){modal(`<h2 style="margin:0">Join a class</h2><p class="hint">Enter the class code from your teacher.</p><input id="clsc" type="text" maxlength="6" placeholder="ABC123" autocapitalize="characters" value="${esc(pre||"")}" style="width:100%;text-transform:uppercase;letter-spacing:.2em;font-size:20px" onkeydown="if(event.key=='Enter')clsJoinGo()"><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cls-join-go" onclick="clsJoinGo()">Join</button></div>`);setTimeout(()=>{const i=$("#clsc");if(i)i.focus()},50)}
 async function clsJoinGo(code){const c=(code||($("#clsc")||{}).value||"").trim().toUpperCase();if(!c)return toast("Enter the class code",true);const r=await SB.rpc("join_class",{p_code:c});if(clErr(r))return;mclose();toast("You joined "+r.data.name);asgFill()}
-{const _home=home;home=async function(...a){const r=await _home.apply(this,a);let c="";try{c=sessionStorage.getItem("class")||""}catch(e){}
+{const _home=home;home=async function(...a){++RTK;if(U&&!U.is_anonymous){rpcSW("my_assignments");rpcSW("my_classes");rpcSW("my_deck_tasks")}const r=await _home.apply(this,a);let c="";try{c=sessionStorage.getItem("class")||""}catch(e){}
  if(c&&U&&!U.is_anonymous){try{sessionStorage.removeItem("class");history.replaceState(null,"",location.pathname)}catch(e){}const j=await SB.rpc("join_class",{p_code:c});if(j.error)toast(clMiss(j.error)?"Classes are not set up yet.":j.error.message,true);else toast("You joined "+j.data.name)}
  asgFill();return r}}
 </script>
@@ -1622,7 +1634,7 @@ const fcF=c=>FO.def?c.definition:c.term,fcB=c=>FO.def?c.term:c.definition;
 const fcMeter=(n,k,l)=>`<div class="fc-meter" title="${k} known · ${l} learning · ${n-k-l} new"><i class="k" style="width:${n?k/n*100:0}%"></i><i class="l" style="width:${n?l/n*100:0}%"></i></div>`;
 
 // ----- deck list
-async function decks(){fcV();stopFS();fcRoute("decks",[]);const r=await SB.rpc("my_decks");
+async function decks(){fcV();stopFS();fcRoute("decks",[]);const tk=++RTK,r=await rpcSW("my_decks",null,()=>{if(RTK===tk)decks()});
  const H=`<div class="hd"><div><small class="eyebrow">STUDY SETS</small><h1>Flashcards</h1></div>${fcG()?"":`<span><button class="btn pri" data-role="fc-new" onclick="deckEdit()">+ New deck</button></span>`}</div>`;
  if(r.error){if(fcMiss(r.error))return page("flash",H+`<div class="card"><b>Flashcards are not set up yet.</b><p class="hint">Run <span class="mono">sql/18_flashcards.sql</span> once in Supabase → SQL Editor, then reload this page.</p></div>`);return toast(r.error.message,true)}
  const D=r.data||{},L=D.decks||[],due=+D.due||0;let jc="";try{jc=sessionStorage.getItem("deck")||""}catch(e){}
@@ -1632,7 +1644,7 @@ async function decks(){fcV();stopFS();fcRoute("decks",[]);const r=await SB.rpc("
 async function deckJoin(){const c=($("#dcode").value||"").trim().toUpperCase();if(!c)return toast("Enter a deck code",true);const r=await SB.rpc("join_deck",{p_code:c});if(fcErr(r))return;try{sessionStorage.removeItem("deck")}catch(e){}deckv(r.data)}
 
 // ----- one deck
-async function deckv(id){fcV();stopFS();const r=await SB.rpc("get_deck",{p_id:id});if(fcErr(r))return decks();fcRoute("deckv",[id]);FD=r.data;FD.cards=FD.cards||[];deckDraw()}
+async function deckv(id){fcV();stopFS();const tk=++RTK;if(PR&&PR.role!="student")rpcSW("deck_classes",{p_deck:id});const r=await rpcSW("get_deck",{p_id:id},()=>{if(RTK===tk&&!FS)deckv(id)});if(fcErr(r))return decks();fcRoute("deckv",[id]);FD=r.data;FD.cards=FD.cards||[];deckDraw()}
 function deckDraw(){const TV=VIEW=="t",d=FD,C=d.cards,n=C.length,k=C.filter(c=>c.box>=3).length,s=C.filter(c=>c.seen).length,st=C.filter(c=>c.starred).length,now=Date.now(),due=C.filter(c=>c.seen&&c.due_at&&new Date(c.due_at)<=now).length;
  page("flash",`<div class="hd"><div><small class="eyebrow"><a class="lk" onclick="decks()">← FLASHCARDS</a></small><h1>${esc(d.title)}</h1><div class="hint">${n} term${n==1?"":"s"} · ${d.mine?"your deck":"by "+esc(d.owner||"")}</div></div><span>${d.mine?`<button class="btn" data-role="fc-share" onclick="deckShare()">Share</button><button class="btn" data-role="fc-edit" onclick="deckEdit('${d.id}')">Edit</button><button class="btn dng" data-role="fc-del" title="Delete deck" onclick="deckDel()">🗑</button>`:`<button class="btn" data-role="fc-leave" onclick="deckLeave()">Remove from my decks</button>`}</span></div>
  ${d.description?`<p class="hint" style="margin-top:-6px">${fm(d.description)}</p>`:""}
@@ -1816,7 +1828,7 @@ const dnHtml=(p)=>`<div class="cl-dn"><label>Note for students (optional)<input 
  sel.style.display="none";sel.insertAdjacentHTML("afterend",pkHtml("nt",its,{ph:"Search tests by name or tag…",tags:true,sel:[sel.value],on:"$('#nt').value=this.value",empty:"No tests yet. Import one first."}));pkF("nt");pkShow("nt")}}
 
 // ----- class page: Flashcards tab
-async function clDecksTab(){const id=CLS.id,r=await SB.rpc("class_decks",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;
+async function clDecksTab(){const id=CLS.id,tk=RTK,r=await rpcSW("class_decks",{p_class:id},()=>{if(RTK===tk&&CTAB=="decks")clDecksTab()}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;
  const top=`<div class="acts" style="justify-content:flex-end;margin:0 0 10px"><button class="btn pri" data-role="cl-deck-assign" onclick="clDeckAssign()">+ Assign a deck</button></div>`;
  if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(clMiss(r.error)?"Run sql/20_deck_classes.sql once in Supabase (SQL Editor) to use flashcards with classes.":r.error.message)}</p></div>`;return}
  const L=r.data||[];e.innerHTML=top+(L.length?`<div class="card" style="padding:6px 8px">${L.map(d=>{const n=d.students||0,st=d.started||0,ms=d.mastered||0,ns=Math.max(0,n-st);
@@ -1839,7 +1851,7 @@ async function clDeckAssignGo(){const ids=pkVals("cld");if(!ids.length)return to
 // ----- deck page (teachers): which classes it is assigned to
 {const _d=deckDraw;deckDraw=function(){_d();if(!PR||PR.role=="student"||!FD)return;const sp=document.querySelector(".mn .hd>span");
  if(sp&&!sp.querySelector('[data-role="fc-assign"]'))sp.insertAdjacentHTML("afterbegin",`<button class="btn pri" data-role="fc-assign" onclick="deckAssign()">Assign to class</button>`);
- const m=document.querySelector(".mn .fc-try")||document.querySelector(".mn .fc-modes");deckClassProg();if(m&&!$("#fdcl")){m.insertAdjacentHTML("beforebegin",`<div class="cl-ctl fc-cls" id="fdcl"><b>Classes</b><span class="hint">…</span></div>`);deckClsLoad()}}}
+ const m=document.querySelector(".mn .fc-try")||document.querySelector(".mn .fc-modes");if(m&&!$("#fdcl")){m.insertAdjacentHTML("beforebegin",`<div class="cl-ctl fc-cls" id="fdcl"><b>Classes</b><span class="hint">…</span></div>`);deckClsLoad()}}}
 const dpAgo=d=>{if(!d)return"";const k=Math.floor((Date.now()-new Date(d))/864e5);return k<=0?"today":k==1?"yesterday":k+" days ago"};
 const dpRow=(s,dk,cl)=>`<div class="cl-dr dp-click" role="button" tabindex="0" data-role="fc-hist" title="Show study history" onclick="dpHist(this,'${dk}','${s.id}','${cl||""}')" onkeydown="if(event.key=='Enter')this.click()"><div><b>${esc(s.name)}</b><div class="hint">${s.seen?`studied ${dpAgo(s.last_at)}${s.due?` · ${s.due} due for review`:""}`:'<span class="badc">not started</span>'}</div></div>${fcMeter(s.n,s.known,Math.max(0,s.seen-s.known))}<span class="hint">${s.known}/${s.n} known ▾</span></div><div class="dp-h" hidden></div>`;
 const DPM={flip:"Flashcards",mcq:"Learn",typing:"Learn",review:"Review",match:"Match"};
@@ -1854,14 +1866,14 @@ async function dpHist(el,dk,sid,cl){const box=el.nextElementSibling;if(!box)retu
   const lab=[...new Set((x.modes||[]).map(m=>DPM[m]||m))].join(" + ");
   return`<div class="dp-s"><div><b>${esc(lab)}</b> <span class="hint">· ${when(x.started_at)} · ${dur(x.started_at,x.ended_at)}</span></div><div class="hint">${pt.join(" · ")}${x.answers?` · ${x.correct}/${x.answers} correct overall`:""}</div></div>`}).join("")}
 // Teacher view of a deck: progress of every class it is assigned to
-async function deckClassProg(){const e=$("#fccp");if(!e||!FD)return;const id=FD.id,r=await SB.rpc("deck_classes",{p_deck:id});if(!$("#fccp")||!FD||FD.id!==id)return;
+async function deckClassProg(L0){const e=$("#fccp");if(!e||!FD)return;const id=FD.id,r=L0?{data:L0}:await rpcSW("deck_classes",{p_deck:id});if(!$("#fccp")||!FD||FD.id!==id)return;
  if(r.error){$("#fccp").innerHTML=`<div class="card"><p class="hint">${esc(clMiss(r.error)?"Run sql/20_deck_classes.sql once in Supabase to follow class progress here.":r.error.message)}</p></div>`;return}
  const L=r.data||[];if(!L.length){$("#fccp").innerHTML='<div class="card empty">Not assigned to a class yet. Use “Assign to class” to give it to students and follow their progress here.</div>';return}
- const P=await Promise.all(L.map(c=>SB.rpc("class_deck_progress",{p_class:c.id,p_deck:id})));if(!$("#fccp")||!FD||FD.id!==id)return;
+ const P=await Promise.all(L.map(c=>rpcSW("class_deck_progress",{p_class:c.id,p_deck:id})));if(!$("#fccp")||!FD||FD.id!==id)return;
  $("#fccp").innerHTML=L.map((c,i)=>{const S=(P[i].data)||[],st=S.filter(x=>x.seen).length,ms=S.filter(x=>x.n&&x.known*10>=x.n*8).length,ns=S.length-st;
   return`<div class="card fc-cp"><div class="top2"><b><a class="lk" style="color:inherit" data-role="fc-cp-class" onclick="classv('${c.id}','decks')">${esc(c.name)}</a></b><span class="hint">${st}/${S.length} started · ${ms} know 80%+${ns?` · <b class="badc">${ns} not started</b>`:""}${c.due_at?" · "+asgDue(c.due_at):""}</span></div>${S.map(x=>dpRow(x,id,c.id)).join("")||'<p class="hint">No students in this class yet.</p>'}</div>`}).join("")}
-async function deckClsLoad(){const id=FD.id,r=await SB.rpc("deck_classes",{p_deck:id}),e=$("#fdcl");if(!e||!FD||FD.id!==id)return;if(r.error){e.remove();return}const L=r.data||[];
- deckClassProg();e.innerHTML=`<b>Classes</b>${L.length?L.map(c=>`<span class="cl-chip"><a class="lk" style="color:inherit" data-role="fc-cls-open" onclick="classv('${c.id}','decks')" title="See this class's progress">${esc(c.name)}</a><button class="cl-x" title="Remove from this class" onclick="deckUn('${c.id}')">×</button></span>`).join(""):'<span class="hint">Not assigned to a class yet</span>'}`}
+async function deckClsLoad(){const id=FD.id,r=await rpcSW("deck_classes",{p_deck:id}),e=$("#fdcl");if(!e||!FD||FD.id!==id)return;if(r.error){e.remove();deckClassProg();return}const L=r.data||[];
+ deckClassProg(L);e.innerHTML=`<b>Classes</b>${L.length?L.map(c=>`<span class="cl-chip"><a class="lk" style="color:inherit" data-role="fc-cls-open" onclick="classv('${c.id}','decks')" title="See this class's progress">${esc(c.name)}</a><button class="cl-x" title="Remove from this class" onclick="deckUn('${c.id}')">×</button></span>`).join(""):'<span class="hint">Not assigned to a class yet</span>'}`}
 async function deckAssign(){const r=await SB.rpc("my_classes");if(clErr(r))return;const L=((r.data&&r.data.teaching)||[]).filter(c=>!c.archived);if(!L.length)return toast("Make a class first under Classes",true);
  const d=await SB.rpc("deck_classes",{p_deck:FD.id}),have=new Set((d.data||[]).map(x=>x.id));
  modal(`<h2 style="margin:0">Assign “${esc(FD.title)}”</h2><p class="hint">Students of these classes see the deck on their home page and under Flashcards, no code needed. You can follow their progress in each class.</p>${pkHtml("dkc",L.map(c=>({id:c.id,title:c.name,sub:clS(c.students,"student")+(have.has(c.id)?" · already assigned":"")})),{multi:true,ph:"Search classes…",sel:[...have]})}${dnHtml("dka")}<div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="fc-assign-go" onclick="deckAssignGo()">Assign</button></div>`);pkF("dkc")}
