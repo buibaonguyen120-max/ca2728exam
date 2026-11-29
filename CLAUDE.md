@@ -21,7 +21,7 @@ Teacher/user speaks **Vietnamese**; UI is English with some bilingual text (pare
 ## Files
 - `index.html` — the whole app. CSS is in several `<style>` blocks; later blocks override earlier ones
   (ids: `login-css`, `mobile-fix-css`, `rpt-css`, `live-css`, `fix-gaps-css`, `fix-features-css`).
-- `sql/11…21` — migrations, run in Supabase SQL Editor **in numeric order** (01–10 are the user's original schema; not included).
+- `sql/11…22` — migrations, run in Supabase SQL Editor **in numeric order** (01–10 are the user's original schema; not included).
   - 18 flashcards: tables `decks, deck_cards, deck_members, card_progress` (RLS on, no policies → RPC only);
     RPCs `save_deck, delete_deck, join_deck, leave_deck, my_decks, get_deck, due_cards, review_card, star_card, deck_progress`.
     Leitner boxes 0–5 (waits 0/1/3/7/16/35 days); a right answer only promotes a card when it is due; wrong → box 1, due in 10 min.
@@ -47,6 +47,12 @@ Teacher/user speaks **Vietnamese**; UI is English with some bilingual text (pare
     student home lists assigned decks (`dkRow`). Class tabs are now Students · Tests · Flashcards · Grades.
   - 21 time_up_state: re-creates `class_status`, `class_assignments`, `assignment_status`, `my_assignments` with state
     `timed_out` (attempt still in_progress after its deadline or after the run ended). Reporting only, no data change.
+  - 22 study_history: `study_events` (every answer with mode flip/mcq/typing/review + session id; Match games via
+    `log_match`). `review_card(p_card,p_correct,p_mode?,p_session?)` replaces the 2-arg version (dropped; 2-arg calls still work).
+    Teacher reads `student_deck_history(deck, student, class?)`. Client: `FS.sid` per session (set in `fcShell`), `fcRev` sends
+    the mode and falls back to the 2-arg call if sql/22 is missing (`FCOLD`). Teacher clicks a student row (`dpRow`) → `dpHist`.
+- Page transitions (`go()` in ui-v2 block): no sliding ghost / staggered rise any more; one 150 ms fade when the section
+  changes, nothing within the same section (tabs, refresh). The tab highlight pill still slides.
 - Flashcards teacher view (`VIEW=="t"`): deck page shows "Class progress" (`deckClassProg`, per assigned class) and hides the
   study modes in a "Try the study modes yourself" `<details>`; deck list shows assigned classes instead of own progress.
 - Exam saving: a non-network rejection from `save_answer` calls `badAns(id,msg)` (red toast, `R.bad`), not a silent drop.

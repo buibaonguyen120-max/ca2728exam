@@ -1104,7 +1104,7 @@ function go(active,inner,sk){const m0=document.querySelector(".mn"),same=m0&&m0.
  if(!sk&&m0&&!m0._sk&&!RM){let pd=0,pt=0;
   if(oa&&oa!==active){const ids=IDS(),a=ids.indexOf(oa),b=ids.indexOf(active);if(a>-1&&b>-1&&a!==b)pd=b>a?1:-1}
   else if(oa===active&&TP&&TP.a===active){const ms=[...inner.matchAll(/class="tab( on)?\s*"/g)],ni=ms.findIndex(x=>x[1]);if(ni>-1&&ni!==TP.i&&performance.now()-TP.t<8000)pt=ni>TP.i?1:-1}
-  if(pd)ghost(m0,0,-pd*28,200);else if(pt)ghost(m0,-pt*32,0,200,c=>c.querySelectorAll(":scope > .hd,:scope > .hd2,:scope > .tabs").forEach(x=>x.style.visibility="hidden"))}
+  /* no sliding "ghost" of the old page: it made every navigation look jumpy */}
  if(m0)m0.classList.remove("loading");
  _page(active,inner);const mn=document.querySelector(".mn");if(!mn)return;
  mn.classList.remove("enter","loading");mn._h=inner;mn._a=active;
@@ -1116,13 +1116,11 @@ function go(active,inner,sk){const m0=document.querySelector(".mn"),same=m0&&m0.
   else TP=null}
  if(!tdir&&oa&&oa!==active){const ids=IDS(),a=ids.indexOf(oa),b=ids.indexOf(active);if(a>-1&&b>-1&&a!==b)dir=b>a?1:-1}
  if(!dir&&!tdir&&od)dir=od;mn._dir=dir;
- if(RM||!mn.animate||(recent&&!was&&!dir&&!tdir))return;
+ if(RM||!mn.animate)return;
  mn.getAnimations().forEach(x=>x.cancel());
- if(sk){mn.animate([{opacity:0},{opacity:1}],{duration:140,easing:ease});return}
- const els=[...mn.querySelectorAll(tdir?":scope > .card, :scope > .stats > .stat, :scope > .grid > .rcard":":scope > .hd, :scope > .hd2, :scope > .tabs, :scope > .card, :scope > .stats > .stat, :scope > .grid > .rcard")].slice(0,8);
- if(!els.length&&!tdir)mn.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:180,easing:ease});
- const sl=dir||tdir,kf=tdir?"translateX("+tdir*32+"px)":"translateY("+(dir?dir*28:8)+"px)";
- els.forEach((e,i)=>e.animate([{opacity:0,transform:kf},{opacity:1,transform:"none"}],{duration:sl?250:220,delay:i*(sl?14:24),easing:sl?SL:ease,fill:"backwards"}));
+ /* calm transitions: one short fade when moving to another section; nothing when staying in the same section (tabs, refresh) */
+ if(oa===active&&!was)return;
+ mn.animate([{opacity:.4},{opacity:1}],{duration:150,easing:"ease-out"});
  mn.querySelectorAll(".stat b").forEach(count)}
 page=function(active,inner){clearTimeout(SKT);SKT=0;const sk=inner.indexOf('class="sk"')>-1;
  if(!sk&&INF&&INF.a!==active&&Date.now()-INF.ts<15000)return;
@@ -1641,8 +1639,8 @@ function deckDraw(){const TV=VIEW=="t",d=FD,C=d.cards,n=C.length,k=C.filter(c=>c
  ${TV?'<details class="fc-try"><summary data-role="fc-try">Try the study modes yourself</summary>':""}<div class="fc-modes"><button class="fc-mode" data-role="fc-m-flip" onclick="fcFlip()" ${n?"":"disabled"}><i>🃏</i><b>Flashcards</b><span>Flip each card and sort what you know</span></button><button class="fc-mode" data-role="fc-m-learn" onclick="fcLearn()" ${n?"":"disabled"}><i>🎯</i><b>Learn</b><span>Multiple choice, then type the answer</span></button><button class="fc-mode" data-role="fc-m-match" onclick="fcMatch()" ${n<2?"disabled":""}><i>⚡</i><b>Match</b><span>Pair terms and definitions against the clock</span></button><button class="fc-mode" data-role="fc-m-review" onclick="fcReview('${d.id}')" ${due?"":"disabled"}><i>🔁</i><b>Review</b><span>${due?due+" card"+(due>1?"s":"")+" due now":"Nothing due yet"}</span></button></div>
  <div class="fc-opts"><button class="fc-chip ${FO.star?"on":""}" data-role="fc-o-star" onclick="fcOpt('star',this)">★ Starred only (<span id="fcst_n">${st}</span>)</button><button class="fc-chip ${FO.def?"on":""}" data-role="fc-o-def" onclick="fcOpt('def',this)">Definition first</button><button class="fc-chip ${FO.shuf?"on":""}" data-role="fc-o-shuf" onclick="fcOpt('shuf',this)">Shuffle</button></div>${TV?"</details>":""}
  ${TV?'<div class="hd2"><h2>Class progress</h2></div><div id="fccp"><div class="card"><p class="hint">Loading…</p></div></div>':`<div class="card"><div class="top2"><b>Your progress</b><span class="hint">${k} known · ${s-k} learning · ${n-s} new</span></div>${fcMeter(n,k,s-k)}</div>`}
- <div class="hd2"><h2>Terms (${n})</h2></div>
- <div class="card fc-list" style="padding:6px 8px">${C.map((c,i)=>`<div class="row">${TV?"":`<span class="fc-dot ${c.box>=3?"k":c.seen?"l":""}" title="${c.box>=3?"Known":c.seen?"Learning":"New"}"></span>`}<span class="t">${fm(c.term)}</span><button class="fc-ib" title="Listen" data-role="fc-say" onclick="fcSay(FD.cards[${i}].term)">🔊</button><button class="fc-ib ${c.starred?"on":""}" title="Star" data-role="fc-star" onclick="fcStar(${i},this)">${c.starred?"★":"☆"}</button><span class="d">${fm(c.definition)}${c.example?`<span class="ex">${fm(c.example)}</span>`:""}</span></div>`).join("")||'<p class="hint" style="padding:12px">No cards.</p>'}</div>
+ <details class="fc-terms" ${TV?"":"open"}><summary class="hd2" data-role="fc-terms"><h2>Terms (${n})</h2></summary>
+ <div class="card fc-list" style="padding:6px 8px">${C.map((c,i)=>`<div class="row">${TV?"":`<span class="fc-dot ${c.box>=3?"k":c.seen?"l":""}" title="${c.box>=3?"Known":c.seen?"Learning":"New"}"></span>`}<span class="t">${fm(c.term)}</span><button class="fc-ib" title="Listen" data-role="fc-say" onclick="fcSay(FD.cards[${i}].term)">🔊</button><button class="fc-ib ${c.starred?"on":""}" title="Star" data-role="fc-star" onclick="fcStar(${i},this)">${c.starred?"★":"☆"}</button><span class="d">${fm(c.definition)}${c.example?`<span class="ex">${fm(c.example)}</span>`:""}</span></div>`).join("")||'<p class="hint" style="padding:12px">No cards.</p>'}</div></details>
  ${d.mine?`<div class="hd2"><h2>${TV?"Students who added it with the code":"Students"}</h2></div><div class="card" id="fcpr" style="padding:6px 8px"><p class="hint" style="padding:12px">Loading…</p></div>`:""}`);
  if(d.mine)deckProg()}
 function fcOpt(k,b){FO[k]=!FO[k];try{localStorage.setItem("fcopt",JSON.stringify(FO))}catch(e){}b.classList.toggle("on",FO[k])}
@@ -1691,10 +1689,14 @@ function deckImpGo(){const C=deckParse().filter(c=>c.term&&c.definition);DE.card
 
 // ----- study shell
 function fcPool(){let C=FD.cards.slice();if(FO.star){const s=C.filter(c=>c.starred);if(s.length)C=s}return FO.shuf?fcShuf(C):C}
-function fcShell(title){page("flash",`<div class="fc-st"><div class="fc-hdr"><button class="btn" data-role="fc-exit" title="Stop" onclick="fcExit()">✕</button><div class="grow"><b>${esc(title)}</b><div class="fc-pbar"><i id="fcpb" style="width:0"></i></div></div><span class="hint" id="fcct"></span></div><div id="fcst"></div></div>`)}
+function fcShell(title){if(FS)FS.sid=fcId();page("flash",`<div class="fc-st"><div class="fc-hdr"><button class="btn" data-role="fc-exit" title="Stop" onclick="fcExit()">✕</button><div class="grow"><b>${esc(title)}</b><div class="fc-pbar"><i id="fcpb" style="width:0"></i></div></div><span class="hint" id="fcct"></span></div><div id="fcst"></div></div>`)}
 function fcProg(d,t,label){const b=$("#fcpb"),c=$("#fcct");if(b)b.style.width=(t?Math.min(1,d/t)*100:0)+"%";if(c)c.textContent=label!=null?label:d+" / "+t}
 function fcExit(){const id=FS&&FS.deck;stopFS();id?deckv(id):decks()}
-async function fcRev(c,ok){const r=await SB.rpc("review_card",{p_card:c.id,p_correct:ok});if(r.error){if(!fcRev.w){fcRev.w=1;fcErr(r)}return}c.box=r.data.box;c.due_at=r.data.due_at;c.seen=c.box>=1}
+const fcId=()=>crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=="x"?r:(r&3|8)).toString(16)});
+let FCOLD=0;
+async function fcRev(c,ok){const S=FS,m=!S?"flip":S.kind=="review"?"review":S.kind=="learn"?(S.mc?"mcq":"typing"):"flip";
+ let r=FCOLD?await SB.rpc("review_card",{p_card:c.id,p_correct:ok}):await SB.rpc("review_card",{p_card:c.id,p_correct:ok,p_mode:m,p_session:S&&S.sid||null});
+ if(r.error&&!FCOLD&&fcMiss(r.error)){FCOLD=1;r=await SB.rpc("review_card",{p_card:c.id,p_correct:ok})}if(r.error){if(!fcRev.w){fcRev.w=1;fcErr(r)}return}c.box=r.data.box;c.due_at=r.data.due_at;c.seen=c.box>=1}
 
 // ----- Flashcards (also used by Review)
 function fcFlip(cards,o){o=o||{};const C=cards||fcPool();if(!C.length)return toast("This deck has no cards",true);
@@ -1751,7 +1753,7 @@ function fcTile(i,b){const S=FS;if(!S||S.done)return;const t=S.T[i];if(S.sel==nu
  const a=S.T[S.sel],ab=document.querySelector(`.fc-tile[data-i="${S.sel}"]`);S.sel=null;ab.classList.remove("sel");
  if(a.id===t.id&&a.s!==t.s){ab.classList.add("gone");b.classList.add("gone");if(--S.left==0)fcMatchEnd()}
  else{S.pen+=1;[ab,b].forEach(x=>{x.classList.remove("bad");void x.offsetWidth;x.classList.add("bad")})}}
-function fcMatchEnd(){const S=FS;S.done=true;clearInterval(S.tm);const t=(performance.now()-S.t0)/1000+S.pen,b=fcBest(S.deck),rec=!b||t<b;if(rec)try{localStorage.setItem("fcbest:"+S.deck,t.toFixed(2))}catch(e){}
+function fcMatchEnd(){const S=FS;S.done=true;clearInterval(S.tm);const t=(performance.now()-S.t0)/1000+S.pen,b=fcBest(S.deck),rec=!b||t<b;SB.rpc("log_match",{p_deck:S.deck,p_session:S.sid||null,p_secs:+t.toFixed(1),p_pairs:S.T.length/2,p_wrong:S.pen}).then(()=>{},()=>{});if(rec)try{localStorage.setItem("fcbest:"+S.deck,t.toFixed(2))}catch(e){}
  fcProg(1,1,t.toFixed(1)+" s");setTimeout(()=>{if(FS!==S||!$("#fcst"))return;$("#fcst").innerHTML=`<div class="card fc-done"><div class="big">${t.toFixed(1)} s</div><h2>${rec?"New best time! 🏆":"Done!"}</h2><p class="hint">${rec&&b?"Previous best: "+b.toFixed(1)+" s":!rec?"Best: "+b.toFixed(1)+" s":"&nbsp;"}</p><div class="acts"><button class="btn pri" data-role="fc-replay" onclick="fcMatch()">Play again</button><button class="btn" onclick="fcExit()">Done</button></div></div>`},350)}
 
 // ----- Review today (spaced repetition across decks)
@@ -1785,6 +1787,8 @@ document.addEventListener("keydown",e=>{if(!FS||!$("#fcst")||e.metaKey||e.ctrlKe
 .cl-dr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(70px,1fr) auto;gap:4px 14px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
 .cl-dr:last-of-type{border-bottom:0}.cl-dr .fc-meter{margin:0}.cl-dr>.hint{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fc-cls{margin:2px 0 0;padding-top:0;border-top:0}
+.fc-terms>summary{list-style:none;cursor:pointer}.fc-terms>summary::-webkit-details-marker{display:none}.fc-terms>summary h2::after{content:" ▸";color:var(--mut);font-size:.8em}.fc-terms[open]>summary h2::after{content:" ▾"}
+.dp-click{cursor:pointer;border-radius:10px}.dp-click:hover{background:var(--tint)}.dp-h{margin:2px 0 10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.dp-s{padding:7px 0;border-bottom:1px solid var(--line)}.dp-s:last-child{border-bottom:0}.dp-sum{margin-bottom:4px}
 .fc-one{grid-template-columns:1fr}.fc-try{margin:12px 0}.fc-try>summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 0}.fc-cp{margin-bottom:12px}.fc-cp .top2{margin-bottom:6px}
 #clb>.acts:first-child{margin-top:14px!important}
 .mn:has(.fc-modes)>.hd+p.hint{margin-top:8px!important}
@@ -1821,7 +1825,7 @@ async function clDecksTab(){const id=CLS.id,r=await SB.rpc("class_decks",{p_clas
 async function clDeckWho(dk){const box=$("#dwho_"+dk);if(!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<span class="hint">Loading…</span>';
  const r=await SB.rpc("class_deck_progress",{p_class:CLS.id,p_deck:dk});if(r.error){box.innerHTML=`<span class="badc">${esc(r.error.message)}</span>`;return}
  const L=r.data||[],ns=L.filter(x=>!x.seen),ago=d=>{if(!d)return"";const k=Math.floor((Date.now()-new Date(d))/864e5);return k<=0?"today":k==1?"yesterday":k+" days ago"};box._ns=ns.map(x=>x.name);
- box.innerHTML=(L.map(dpRow).join("")||'<span class="hint">No students in this class yet.</span>')+
+ box.innerHTML=(L.map(x=>dpRow(x,dk,CLS.id)).join("")||'<span class="hint">No students in this class yet.</span>')+
  `<div class="acts" style="margin-top:12px;justify-content:flex-start"><button class="btn" data-role="cl-deck-open" onclick="deckv('${dk}')">Open deck</button><button class="btn" data-role="cl-deck-missing" onclick="clCopyMissing2('${dk}')" ${ns.length?"":"disabled"}>Copy names not started</button><button class="btn dng" data-role="cl-deck-un" onclick="clDeckUn('${dk}')">Remove from class</button></div>`}
 function clCopyMissing2(dk){const b=$("#dwho_"+dk),L=(b&&b._ns)||[];navigator.clipboard.writeText(L.join("\n")).then(()=>toast("Copied "+clS(L.length,"name")))}
 async function clDeckUn(dk){if(!confirm("Remove this deck from "+CLS.name+"? Students keep their progress."))return;const r=await SB.rpc("unassign_deck",{p_deck:dk,p_class:CLS.id});if(clErr(r))return;clDecksTab()}
@@ -1837,14 +1841,25 @@ async function clDeckAssignGo(){const ids=pkVals("cld");if(!ids.length)return to
  if(sp&&!sp.querySelector('[data-role="fc-assign"]'))sp.insertAdjacentHTML("afterbegin",`<button class="btn pri" data-role="fc-assign" onclick="deckAssign()">Assign to class</button>`);
  const m=document.querySelector(".mn .fc-try")||document.querySelector(".mn .fc-modes");deckClassProg();if(m&&!$("#fdcl")){m.insertAdjacentHTML("beforebegin",`<div class="cl-ctl fc-cls" id="fdcl"><b>Classes</b><span class="hint">…</span></div>`);deckClsLoad()}}}
 const dpAgo=d=>{if(!d)return"";const k=Math.floor((Date.now()-new Date(d))/864e5);return k<=0?"today":k==1?"yesterday":k+" days ago"};
-const dpRow=s=>`<div class="cl-dr"><div><b>${esc(s.name)}</b><div class="hint">${s.seen?`studied ${dpAgo(s.last_at)}${s.due?` · ${s.due} due for review`:""}`:'<span class="badc">not started</span>'}</div></div>${fcMeter(s.n,s.known,Math.max(0,s.seen-s.known))}<span class="hint">${s.known}/${s.n} known</span></div>`;
+const dpRow=(s,dk,cl)=>`<div class="cl-dr dp-click" role="button" tabindex="0" data-role="fc-hist" title="Show study history" onclick="dpHist(this,'${dk}','${s.id}','${cl||""}')" onkeydown="if(event.key=='Enter')this.click()"><div><b>${esc(s.name)}</b><div class="hint">${s.seen?`studied ${dpAgo(s.last_at)}${s.due?` · ${s.due} due for review`:""}`:'<span class="badc">not started</span>'}</div></div>${fcMeter(s.n,s.known,Math.max(0,s.seen-s.known))}<span class="hint">${s.known}/${s.n} known ▾</span></div><div class="dp-h" hidden></div>`;
+const DPM={flip:"Flashcards",mcq:"Learn",typing:"Learn",review:"Review",match:"Match"};
+async function dpHist(el,dk,sid,cl){const box=el.nextElementSibling;if(!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<span class="hint">Loading…</span>';
+ const r=await SB.rpc("student_deck_history",{p_deck:dk,p_student:sid,p_class:cl||null});
+ if(r.error){box.innerHTML=`<span class="hint">${esc(clMiss(r.error)?"Run sql/22_study_history.sql once in Supabase to see study history.":r.error.message)}</span>`;return}
+ const L=r.data||[];if(!L.length){box.innerHTML='<span class="hint">No study sessions recorded yet. History is kept from the day sql/22 was installed.</span>';return}
+ const when=d=>new Date(d).toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),dur=(a,b)=>{const m=Math.round((new Date(b)-new Date(a))/6e4);return m<1?"under 1 min":m+" min"};
+ box.innerHTML=`<div class="hint dp-sum">${L.length} session${L.length==1?"":"s"} · last ${when(L[0].started_at)}</div>`+L.map(x=>{const bm=x.by_mode||{},pt=[];
+  if(bm.flip)pt.push(`knew ${bm.flip.correct} of ${bm.flip.answers} cards`);if(bm.mcq)pt.push(`multiple choice ${bm.mcq.correct}/${bm.mcq.answers}`);if(bm.typing)pt.push(`typing ${bm.typing.correct}/${bm.typing.answers}`);if(bm.review)pt.push(`remembered ${bm.review.correct} of ${bm.review.answers}`);
+  (x.match||[]).forEach(g=>pt.push(`${g.pairs} pairs in ${(+g.secs).toFixed(1)} s, ${g.wrong} wrong`));
+  const lab=[...new Set((x.modes||[]).map(m=>DPM[m]||m))].join(" + ");
+  return`<div class="dp-s"><div><b>${esc(lab)}</b> <span class="hint">· ${when(x.started_at)} · ${dur(x.started_at,x.ended_at)}</span></div><div class="hint">${pt.join(" · ")}${x.answers?` · ${x.correct}/${x.answers} correct overall`:""}</div></div>`}).join("")}
 // Teacher view of a deck: progress of every class it is assigned to
 async function deckClassProg(){const e=$("#fccp");if(!e||!FD)return;const id=FD.id,r=await SB.rpc("deck_classes",{p_deck:id});if(!$("#fccp")||!FD||FD.id!==id)return;
  if(r.error){$("#fccp").innerHTML=`<div class="card"><p class="hint">${esc(clMiss(r.error)?"Run sql/20_deck_classes.sql once in Supabase to follow class progress here.":r.error.message)}</p></div>`;return}
  const L=r.data||[];if(!L.length){$("#fccp").innerHTML='<div class="card empty">Not assigned to a class yet. Use “Assign to class” to give it to students and follow their progress here.</div>';return}
  const P=await Promise.all(L.map(c=>SB.rpc("class_deck_progress",{p_class:c.id,p_deck:id})));if(!$("#fccp")||!FD||FD.id!==id)return;
  $("#fccp").innerHTML=L.map((c,i)=>{const S=(P[i].data)||[],st=S.filter(x=>x.seen).length,ms=S.filter(x=>x.n&&x.known*10>=x.n*8).length,ns=S.length-st;
-  return`<div class="card fc-cp"><div class="top2"><b><a class="lk" style="color:inherit" data-role="fc-cp-class" onclick="classv('${c.id}','decks')">${esc(c.name)}</a></b><span class="hint">${st}/${S.length} started · ${ms} know 80%+${ns?` · <b class="badc">${ns} not started</b>`:""}${c.due_at?" · "+asgDue(c.due_at):""}</span></div>${S.map(dpRow).join("")||'<p class="hint">No students in this class yet.</p>'}</div>`}).join("")}
+  return`<div class="card fc-cp"><div class="top2"><b><a class="lk" style="color:inherit" data-role="fc-cp-class" onclick="classv('${c.id}','decks')">${esc(c.name)}</a></b><span class="hint">${st}/${S.length} started · ${ms} know 80%+${ns?` · <b class="badc">${ns} not started</b>`:""}${c.due_at?" · "+asgDue(c.due_at):""}</span></div>${S.map(x=>dpRow(x,id,c.id)).join("")||'<p class="hint">No students in this class yet.</p>'}</div>`}).join("")}
 async function deckClsLoad(){const id=FD.id,r=await SB.rpc("deck_classes",{p_deck:id}),e=$("#fdcl");if(!e||!FD||FD.id!==id)return;if(r.error){e.remove();return}const L=r.data||[];
  deckClassProg();e.innerHTML=`<b>Classes</b>${L.length?L.map(c=>`<span class="cl-chip"><a class="lk" style="color:inherit" data-role="fc-cls-open" onclick="classv('${c.id}','decks')" title="See this class's progress">${esc(c.name)}</a><button class="cl-x" title="Remove from this class" onclick="deckUn('${c.id}')">×</button></span>`).join(""):'<span class="hint">Not assigned to a class yet</span>'}`}
 async function deckAssign(){const r=await SB.rpc("my_classes");if(clErr(r))return;const L=((r.data&&r.data.teaching)||[]).filter(c=>!c.archived);if(!L.length)return toast("Make a class first under Classes",true);
