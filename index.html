@@ -1429,9 +1429,9 @@ async function clNewGo(){const n=($("#cl_n").value||"").trim();if(!n)return toas
 async function classv(id,tab){VIEW="t";if(tab)CTAB=tab;clRoute("classv",[id]);const r=await SB.rpc("class_roster",{p_class:id});if(clErr(r))return classes();CLS=r.data;CLS.id=id;
  const c=CLS,t=CTAB,n=c.students.length;
  page("classes",`<div class="hd"><div><small class="eyebrow"><a class="lk" onclick="classes()">← CLASSES</a></small><h1>${esc(c.name)}${c.archived?' <span class="pill">archived</span>':""}</h1><div class="hint">${clS(n,"student")}${c.invites.length?` · ${c.invites.length} invited`:""} · class code <b class="mono">${esc(c.join_code)}</b></div></div><span><button class="btn" data-role="cl-invite" onclick="clInvite()">+ Add students</button><button class="btn pri" data-role="cl-assign" onclick="clAssign()">+ Assign a test</button><button class="btn" data-role="cl-settings" title="Class settings" onclick="clSet()">⚙ Settings</button></span></div>
- <div class="tabs">${[["students","Students"],["assign","Assignments"],["grades","Gradebook"]].map(([k,l])=>`<button class="tab ${t==k?"on":""}" data-role="cl-tab-${k}" onclick="classv('${id}','${k}')">${l}</button>`).join("")}</div>
+ <div class="tabs">${[["students","Students"],["assign","Tests"],["decks","Flashcards"],["grades","Grades"]].map(([k,l])=>`<button class="tab ${t==k?"on":""}" data-role="cl-tab-${k}" onclick="classv('${id}','${k}')">${l}</button>`).join("")}</div>
  <div id="clb">${t=="students"?clStudents():'<div class="card"><p class="hint">Loading…</p></div>'}</div>`);
- if(t=="assign")clAssignTab();else if(t=="grades")clGrades()}
+ if(t=="assign")clAssignTab();else if(t=="decks")clDecksTab();else if(t=="grades")clGrades()}
 function clStudents(){const c=CLS,S=c.students,I=c.invites;
  return `<div class="card cl-code"><div class="grow"><b>Class code</b><div class="hint">Students sign in with Google and enter this code (or open the link) to join. Students you add by email join automatically.</div></div><b class="mono cl-big">${esc(c.join_code)}</b><button class="btn" data-role="cl-copy-code" onclick="cp('${esc(c.join_code)}')">Copy code</button><button class="btn" data-role="cl-copy-link" onclick="cp(location.origin+location.pathname+'?class=${esc(c.join_code)}')">Copy link</button></div>
  <div class="card" style="padding:6px 8px;margin-top:14px">${S.map(s=>`<div class="row" style="cursor:default"><span class="cl-av">${esc(clIni(s.name))}</span><span class="grow"><b>${esc(s.name)}</b><div class="hint">${esc(s.email||"")}${s.last_seen?" · active "+new Date(s.last_seen).toLocaleDateString():""}</div></span><span class="hint">${s.done}/${c.assignments} done</span><button class="btn" title="Remove from class" data-role="cl-rm" data-n="${esc(s.name)}" onclick="clRm('${s.id}',null,this.dataset.n)">✕</button></div>`).join("")}${I.map(e=>`<div class="row" style="cursor:default"><span class="cl-av">✉</span><span class="grow"><b>${esc(e)}</b><div class="hint">Invited · joins the first time they sign in</div></span><button class="btn" title="Cancel invite" data-role="cl-uninvite" data-e="${esc(e)}" onclick="clRm(null,this.dataset.e,this.dataset.e)">✕</button></div>`).join("")}${S.length||I.length?"":'<p class="hint" style="padding:12px">No students yet. Use “+ Add students”.</p>'}</div>`}
@@ -1456,8 +1456,8 @@ async function clUnTab(run){if(!confirm("Remove this assignment from "+CLS.name+
 // ----- assign from the class page
 async function clAssign(){const id=CLS.id,[{data:rs},ca]=await Promise.all([SB.from("runs").select("id,join_code,mode,status,created_at,title:snapshot->>title").neq("status","ended").order("created_at",{ascending:false}).limit(60),SB.rpc("class_assignments",{p_class:id})]);
  const have=new Set((ca.data||[]).map(a=>a.run_id)),L=(rs||[]).filter(r=>!have.has(r.id));
- modal(`<h2 style="margin:0">Assign to ${esc(CLS.name)}</h2><p class="hint">Pick challenges that are still running, or make a new one. Students of this class can open them without a code.</p><div class="card cl-runs" style="padding:6px 8px">${L.map(r=>`<label class="row" style="cursor:pointer"><input type="checkbox" class="clr" value="${r.id}"><span class="grow"><b>${esc(r.title)}</b><div class="hint">${new Date(r.created_at).toLocaleDateString()} · <span class="mono">${esc(r.join_code)}</span></div></span><span class="pill st-${r.status}">${stl(r)}</span></label>`).join("")||'<p class="hint" style="padding:12px">No running challenges. Make a new one.</p>'}</div><input id="clnote2" type="text" maxlength="200" placeholder="Note for students (optional)" style="width:100%;margin-top:10px"><div class="acts"><button class="btn" data-role="cl-newch" onclick="CLPRE='${id}';newch()">+ New challenge</button><button class="btn pri" data-role="cl-assign-go" onclick="clAssignGo()">Assign</button></div>`)}
-async function clAssignGo(){const ids=[...document.querySelectorAll("#modal .clr:checked")].map(x=>x.value),note=$("#clnote2").value;if(!ids.length)return toast("Pick at least one challenge",true);
+ modal(`<h2 style="margin:0">Assign to ${esc(CLS.name)}</h2><p class="hint">Pick challenges that are still running, or make a new one. Students of this class can open them without a code.</p>${pkHtml("clr",L.map(r=>({id:r.id,title:r.title||"",s:r.join_code,sub:`${new Date(r.created_at).toLocaleDateString()} · <span class="mono">${esc(r.join_code)}</span>`,right:`<span class="pill st-${r.status}">${stl(r)}</span>`})),{multi:true,ph:"Search challenges by name or code…",empty:"No running challenges. Make a new one."})}<input id="clnote2" type="text" maxlength="200" placeholder="Note for students (optional)" style="width:100%;margin-top:10px"><div class="acts"><button class="btn" data-role="cl-newch" onclick="CLPRE='${id}';newch()">+ New challenge</button><button class="btn pri" data-role="cl-assign-go" onclick="clAssignGo()">Assign</button></div>`);pkF("clr")}
+async function clAssignGo(){const ids=pkVals("clr"),note=$("#clnote2").value;if(!ids.length)return toast("Pick at least one challenge",true);
  for(const r of ids){const x=await SB.rpc("assign_run",{p_run:r,p_classes:[CLS.id],p_note:note});if(clErr(x))return}mclose();toast("Assigned "+clS(ids.length,"challenge"));classv(CLS.id,"assign")}
 
 // ----- gradebook
@@ -1498,16 +1498,18 @@ function asgDue(d){if(!d)return"";const t=new Date(d),ms=t-Date.now(),h=ms/36e5,
 function asgRow(a){const st=a.state,open=a.open,go=st=="in_progress"?`<button class="btn pri" data-role="asg-continue" onclick="window.open('${a.attempt_id}')">Continue</button>`:st=="submitted"?`<button class="btn" data-role="asg-result" onclick="result('${a.attempt_id}')">Result</button>`:open?`<button class="btn pri" data-role="asg-start" onclick="asgStart('${esc(a.join_code)}',this)">${a.mode=="live"?"Join":"Start"}</button>`:"";
  const pill=st=="submitted"?'<span class="pill hi">Submitted</span>':st=="in_progress"?'<span class="pill st-live">In progress</span>':open?(a.mode=="live"?`<span class="pill st-${a.status}">${a.status=="live"?"Live now":"Waiting room"}</span>`:'<span class="pill">To do</span>'):'<span class="pill lo">Missed</span>';
  return`<div class="row asg" style="cursor:default"><span class="grow"><b>${esc(a.title)}</b><div class="hint">${esc(a.class)}${a.due_at&&st!="submitted"?" · "+asgDue(a.due_at):""}${a.note?`<span class="asg-note">${esc(a.note)}</span>`:""}</div></span>${pill}${go}</div>`}
+function dkRow(d){const done=d.n>0&&d.known>=d.n,st=!d.seen?'<span class="pill">To do</span>':done?'<span class="pill hi">Learned ✓</span>':d.due?`<span class="pill st-live">${d.due} to review</span>`:'<span class="pill md">Learning</span>';
+ return`<div class="row asg" style="cursor:default"><span class="grow"><b>🃏 ${esc(d.title)}</b><div class="hint">${esc(d.class)} · ${d.known}/${d.n} known${d.due_at&&!done?" · "+asgDue(d.due_at):""}${d.note?`<span class="asg-note">${esc(d.note)}</span>`:""}</div></span>${st}<button class="btn ${done?"":"pri"}" data-role="asg-study" onclick="deckv('${d.deck_id}')">${done?"Review":"Study"}</button></div>`}
 async function asgStart(code,b){if(b)b.disabled=true;const{data,error}=await SB.rpc("join_run",{p_code:code});if(error){if(b)b.disabled=false;return toast(error.message,true)}
  let aid=data.attempt_id;if(data.mode!="live"){const r=await SB.rpc("start_attempt",{p_run:data.run_id});if(r.error){if(b)b.disabled=false;return toast(r.error.message,true)}aid=r.data}open(aid)}
 async function asgFill(){const h=[...document.querySelectorAll(".mn .hd2 h2")].find(x=>x.textContent.trim()=="Assigned to you");if(!h)return;const hd=h.parentElement,box=hd.nextElementSibling;if(!box)return;
  if(!hd.querySelector('[data-role="cls-join"]')){hd.insertAdjacentHTML("beforeend",`<button class="btn" data-role="cls-join" onclick="clsJoin()">+ Join a class</button>`)}
- const[a,c]=await Promise.all([SB.rpc("my_assignments"),SB.rpc("my_classes")]);if(a.error){if(clMiss(a.error)){const j=hd.querySelector('[data-role="cls-join"]');if(j)j.remove()}return}
- const L=a.data||[],now=L.filter(x=>x.open&&x.state!="submitted"),past=L.filter(x=>!(x.open&&x.state!="submitted")),C=((c.data&&c.data.joined)||[]);if(!box.isConnected)return;
+ const[a,c,dk]=await Promise.all([SB.rpc("my_assignments"),SB.rpc("my_classes"),SB.rpc("my_deck_tasks")]);if(a.error){if(clMiss(a.error)){const j=hd.querySelector('[data-role="cls-join"]');if(j)j.remove()}return}
+ const L=a.data||[],K=dk.error?[]:(dk.data||[]),kd=d=>d.n>0&&d.known>=d.n,now=L.filter(x=>x.open&&x.state!="submitted").map(asgRow).concat(K.filter(d=>!kd(d)).map(dkRow)),past=L.filter(x=>!(x.open&&x.state!="submitted")).map(asgRow).concat(K.filter(kd).map(dkRow)),C=((c.data&&c.data.joined)||[]);if(!box.isConnected)return;
  box.className="card asg-box";box.style.padding="6px 8px";
  box.innerHTML=(C.length?`<div class="hint asg-cls">${C.length==1?"Class":"Classes"}: ${C.map(x=>`<b>${esc(x.name)}</b>`).join(", ")}</div>`:"")+
-  (now.length?now.map(asgRow).join(""):`<p class="hint" style="padding:12px">${C.length?"Nothing to do right now. 🎉":"You are not in a class yet. Use “+ Join a class” with the code your teacher gives you."}</p>`)+
-  (past.length?`<details class="asg-past"><summary class="hint">Done and closed (${past.length})</summary>${past.map(asgRow).join("")}</details>`:"")}
+  (now.length?now.join(""):`<p class="hint" style="padding:12px">${C.length?"Nothing to do right now. 🎉":"You are not in a class yet. Use “+ Join a class” with the code your teacher gives you."}</p>`)+
+  (past.length?`<details class="asg-past"><summary class="hint">Done and closed (${past.length})</summary>${past.join("")}</details>`:"")}
 function clsJoin(pre){modal(`<h2 style="margin:0">Join a class</h2><p class="hint">Enter the class code from your teacher.</p><input id="clsc" type="text" maxlength="6" placeholder="ABC123" autocapitalize="characters" value="${esc(pre||"")}" style="width:100%;text-transform:uppercase;letter-spacing:.2em;font-size:20px" onkeydown="if(event.key=='Enter')clsJoinGo()"><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cls-join-go" onclick="clsJoinGo()">Join</button></div>`);setTimeout(()=>{const i=$("#clsc");if(i)i.focus()},50)}
 async function clsJoinGo(code){const c=(code||($("#clsc")||{}).value||"").trim().toUpperCase();if(!c)return toast("Enter the class code",true);const r=await SB.rpc("join_class",{p_code:c});if(clErr(r))return;mclose();toast("You joined "+r.data.name);asgFill()}
 {const _home=home;home=async function(...a){const r=await _home.apply(this,a);let c="";try{c=sessionStorage.getItem("class")||""}catch(e){}
@@ -1762,5 +1764,82 @@ document.addEventListener("keydown",e=>{if(!FS||!$("#fcst")||e.metaKey||e.ctrlKe
 ["home","teacher"].forEach(n=>{const f=window[n];if(typeof f!="function")return;window[n]=async function(...a){let c="";try{c=sessionStorage.getItem("deck")||""}catch(e){}
  if(c&&U){try{sessionStorage.removeItem("deck");history.replaceState(null,"",location.pathname)}catch(e){}const r=await SB.rpc("join_deck",{p_code:c});if(!r.error){VIEW=n=="home"?"s":"t";return deckv(r.data)}toast(fcMiss(r.error)?"Flashcards are not set up yet.":r.error.message,true)}
  return f.apply(this,a)}});
+</script>
+<style id="picker-css">
+.pk{border:1.5px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin:10px 0}
+.pk-q{display:block;width:100%;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:12px 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);outline:none}
+.pk-tags{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);max-height:76px;overflow:auto}
+.pk-tag{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.pk-tag.on{background:var(--tint);border-color:var(--pri);color:var(--pri)}
+.pk-n{padding:6px 14px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+.pk-l{max-height:min(40vh,340px);overflow:auto;overscroll-behavior:contain}
+.pk-r{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;margin:0}
+.pk-r[hidden]{display:none}.pk-r:last-child{border-bottom:0}
+.pk-r:has(input:checked){background:var(--tint)}
+.pk-r .grow{flex:1 1 0;min-width:0}.pk-r b{display:block;overflow-wrap:break-word;font-size:15px}.pk-r .hint{display:block}
+.pk-r input{margin-top:3px;flex:none}
+.pk-empty{padding:14px;margin:0}
+.cl-dn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cl-dn label{font-size:14px}.cl-dn input{width:100%;margin-top:4px}
+.cl-dr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(70px,1fr) auto;gap:4px 14px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.cl-dr:last-of-type{border-bottom:0}.cl-dr .fc-meter{margin:0}.cl-dr>.hint{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fc-cls{margin:2px 0 0;padding-top:0;border-top:0}
+#clb>.acts:first-child{margin-top:14px!important}
+.mn:has(.fc-modes)>.hd+p.hint{margin-top:8px!important}
+@media(max-width:860px){.cl-dn{grid-template-columns:1fr}}
+</style>
+<script id="picker-js">
+// ===== Searchable picker (replaces long dropdowns), flashcards ↔ classes. Needs sql/20_deck_classes.sql =====
+let PKS={};
+const vn=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d").toLowerCase();
+function pkHtml(id,items,o){o=o||{};const tags=o.tags?[...new Set(items.flatMap(x=>x.tags||[]))].sort():[];PKS[id]={tag:null};
+ return`<div class="pk" id="pk_${id}"><input class="pk-q" type="search" placeholder="${esc(o.ph||"Search…")}" oninput="pkF('${id}')" autocomplete="off" data-role="pk-search">${tags.length?`<div class="pk-tags">${tags.map(t=>`<button type="button" class="pk-tag" data-t="${esc(t)}" onclick="pkT('${id}',this)">${esc(t)}</button>`).join("")}</div>`:""}<div class="pk-n"></div><div class="pk-l">${items.map(x=>`<label class="pk-r" data-s="${esc(vn(x.title+" "+(x.s||"")+" "+(x.tags||[]).join(" ")))}" data-t="${esc("|"+(x.tags||[]).join("|")+"|")}"><input type="${o.multi?"checkbox":"radio"}" name="pk_${id}" class="pk-i" value="${x.id}" ${o.sel&&o.sel.includes(x.id)?"checked":""} ${o.on?`onchange="${o.on}"`:""}><span class="grow"><b>${esc(x.title)}</b>${x.sub?`<span class="hint">${x.sub}</span>`:""}</span>${x.right||""}</label>`).join("")||`<p class="hint pk-empty">${esc(o.empty||"Nothing here yet.")}</p>`}</div></div>`}
+function pkF(id){const b=$("#pk_"+id);if(!b)return;const q=vn(b.querySelector(".pk-q").value).trim().split(/\s+/).filter(Boolean),t=PKS[id]&&PKS[id].tag;let n=0,all=0;
+ b.querySelectorAll(".pk-r").forEach(r=>{all++;const ok=q.every(w=>r.dataset.s.includes(w))&&(!t||r.dataset.t.includes("|"+t+"|"));r.hidden=!ok;if(ok)n++});
+ const c=b.querySelector(".pk-n");if(c)c.textContent=!all?"":n==all?all+(all==1?" item":" items"):n?"Showing "+n+" of "+all:"No match in "+all+" items"}
+function pkT(id,btn){const s=PKS[id];s.tag=s.tag===btn.dataset.t?null:btn.dataset.t;$("#pk_"+id).querySelectorAll(".pk-tag").forEach(x=>x.classList.toggle("on",x.dataset.t===s.tag));pkF(id)}
+const pkVals=id=>[...document.querySelectorAll(`#pk_${id} .pk-i:checked`)].map(x=>x.value);
+function pkShow(id){const r=document.querySelector(`#pk_${id} .pk-i:checked`);if(r){const l=r.closest(".pk-r"),box=l.parentElement;box.scrollTop=l.offsetTop-box.offsetTop-40}}
+const dueIso=v=>v?new Date(v+"T23:59").toISOString():null;
+const dnHtml=(p)=>`<div class="cl-dn"><label>Note for students (optional)<input id="${p}_note" type="text" maxlength="200" placeholder="e.g. 10 new words a day"></label><label>Finish by (optional)<input id="${p}_due" type="date"></label></div>`;
+
+// ----- "Create challenge": searchable test list instead of the dropdown
+{const _n=newch;newch=async function(tid){await _n(tid);const sel=$("#nt");if(!sel||sel.dataset.pk)return;sel.dataset.pk=1;
+ const{data,error}=await SB.from("tests").select("id,title,tags,created_at,tc:test_questions(count)").is("deleted_at",null).order("created_at",{ascending:false});if(error||!$("#nt"))return;
+ const its=(data||[]).map(t=>({id:t.id,title:t.title||"",tags:t.tags||[],sub:`${(t.tc&&t.tc[0]&&t.tc[0].count)||0} questions · added ${new Date(t.created_at).toLocaleDateString()}`}));
+ sel.style.display="none";sel.insertAdjacentHTML("afterend",pkHtml("nt",its,{ph:"Search tests by name or tag…",tags:true,sel:[sel.value],on:"$('#nt').value=this.value",empty:"No tests yet. Import one first."}));pkF("nt");pkShow("nt")}}
+
+// ----- class page: Flashcards tab
+async function clDecksTab(){const id=CLS.id,r=await SB.rpc("class_decks",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;
+ const top=`<div class="acts" style="justify-content:flex-end;margin:0 0 10px"><button class="btn pri" data-role="cl-deck-assign" onclick="clDeckAssign()">+ Assign a deck</button></div>`;
+ if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(clMiss(r.error)?"Run sql/20_deck_classes.sql once in Supabase (SQL Editor) to use flashcards with classes.":r.error.message)}</p></div>`;return}
+ const L=r.data||[];e.innerHTML=top+(L.length?`<div class="card" style="padding:6px 8px">${L.map(d=>{const n=d.students||0,st=d.started||0,ms=d.mastered||0,ns=Math.max(0,n-st);
+  return`<div class="cl-as"><div class="row" style="cursor:pointer" data-role="cl-deck-who" onclick="clDeckWho('${d.deck_id}')"><span class="grow"><b>🃏 ${esc(d.title)}</b><div class="hint">${d.n} cards${d.due_at?" · "+asgDue(d.due_at):""}${d.note?" · "+esc(d.note):""}</div></span>${d.avg_known!=null?`<span title="Average share of cards known">${clPct(d.avg_known)}</span>`:""}</div><div class="cl-bar"><i class="s" style="width:${n?ms/n*100:0}%"></i><i class="p" style="width:${n?(st-ms)/n*100:0}%"></i></div><div class="hint cl-cnt">${ms}/${n} know 80%+ · ${Math.max(0,st-ms)} learning · <b class="${ns?"badc":""}">${ns} not started</b> · ${d.active_week} studied this week</div><div class="cl-who" id="dwho_${d.deck_id}" hidden></div></div>`}).join("")}</div>`
+  :`<div class="card empty">No flashcard decks assigned yet. Use “+ Assign a deck”, or open a deck under Flashcards and choose “Assign to class”.</div>`)}
+async function clDeckWho(dk){const box=$("#dwho_"+dk);if(!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<span class="hint">Loading…</span>';
+ const r=await SB.rpc("class_deck_progress",{p_class:CLS.id,p_deck:dk});if(r.error){box.innerHTML=`<span class="badc">${esc(r.error.message)}</span>`;return}
+ const L=r.data||[],ns=L.filter(x=>!x.seen),ago=d=>{if(!d)return"";const k=Math.floor((Date.now()-new Date(d))/864e5);return k<=0?"today":k==1?"yesterday":k+" days ago"};box._ns=ns.map(x=>x.name);
+ box.innerHTML=(L.map(s=>`<div class="cl-dr"><div><b>${esc(s.name)}</b><div class="hint">${s.seen?`studied ${ago(s.last_at)}${s.due?` · ${s.due} due for review`:""}`:'<span class="badc">not started</span>'}</div></div>${fcMeter(s.n,s.known,Math.max(0,s.seen-s.known))}<span class="hint">${s.known}/${s.n} known</span></div>`).join("")||'<span class="hint">No students in this class yet.</span>')+
+ `<div class="acts" style="margin-top:12px;justify-content:flex-start"><button class="btn" data-role="cl-deck-open" onclick="deckv('${dk}')">Open deck</button><button class="btn" data-role="cl-deck-missing" onclick="clCopyMissing2('${dk}')" ${ns.length?"":"disabled"}>Copy names not started</button><button class="btn dng" data-role="cl-deck-un" onclick="clDeckUn('${dk}')">Remove from class</button></div>`}
+function clCopyMissing2(dk){const b=$("#dwho_"+dk),L=(b&&b._ns)||[];navigator.clipboard.writeText(L.join("\n")).then(()=>toast("Copied "+clS(L.length,"name")))}
+async function clDeckUn(dk){if(!confirm("Remove this deck from "+CLS.name+"? Students keep their progress."))return;const r=await SB.rpc("unassign_deck",{p_deck:dk,p_class:CLS.id});if(clErr(r))return;clDecksTab()}
+async function clDeckAssign(){const[r,c]=await Promise.all([SB.rpc("my_decks"),SB.rpc("class_decks",{p_class:CLS.id})]);if(clErr(r))return;
+ const have=new Set((c.data||[]).map(x=>x.deck_id)),L=((r.data&&r.data.decks)||[]).filter(d=>!have.has(d.id)).sort((a,b)=>(b.mine?1:0)-(a.mine?1:0));
+ modal(`<h2 style="margin:0">Assign flashcards to ${esc(CLS.name)}</h2><p class="hint">Students of this class see these decks on their home page and under Flashcards, no code needed.</p>${pkHtml("cld",L.map(d=>({id:d.id,title:d.title||"",s:d.owner||"",sub:`${d.n} cards · ${d.mine?"your deck":"by "+esc(d.owner||"")}`})),{multi:true,ph:"Search decks…",empty:"No decks yet. Make one under Flashcards."})}${dnHtml("dk")}<div class="acts"><button class="btn" onclick="mclose();deckEdit()">+ New deck</button><button class="btn pri" data-role="cl-deck-assign-go" onclick="clDeckAssignGo()">Assign</button></div>`);pkF("cld")}
+async function clDeckAssignGo(){const ids=pkVals("cld");if(!ids.length)return toast("Pick at least one deck",true);
+ for(const d of ids){const r=await SB.rpc("assign_deck",{p_deck:d,p_classes:[CLS.id],p_note:$("#dk_note").value,p_due_at:dueIso($("#dk_due").value)});if(clErr(r))return}
+ mclose();toast("Assigned "+clS(ids.length,"deck"));classv(CLS.id,"decks")}
+
+// ----- deck page (teachers): which classes it is assigned to
+{const _d=deckDraw;deckDraw=function(){_d();if(!PR||PR.role=="student"||!FD)return;const sp=document.querySelector(".mn .hd>span");
+ if(sp&&!sp.querySelector('[data-role="fc-assign"]'))sp.insertAdjacentHTML("afterbegin",`<button class="btn pri" data-role="fc-assign" onclick="deckAssign()">Assign to class</button>`);
+ const m=document.querySelector(".mn .fc-modes");if(m&&!$("#fdcl")){m.insertAdjacentHTML("beforebegin",`<div class="cl-ctl fc-cls" id="fdcl"><b>Classes</b><span class="hint">…</span></div>`);deckClsLoad()}}}
+async function deckClsLoad(){const id=FD.id,r=await SB.rpc("deck_classes",{p_deck:id}),e=$("#fdcl");if(!e||!FD||FD.id!==id)return;if(r.error){e.remove();return}const L=r.data||[];
+ e.innerHTML=`<b>Classes</b>${L.length?L.map(c=>`<span class="cl-chip"><a class="lk" style="color:inherit" data-role="fc-cls-open" onclick="classv('${c.id}','decks')" title="See this class's progress">${esc(c.name)}</a><button class="cl-x" title="Remove from this class" onclick="deckUn('${c.id}')">×</button></span>`).join(""):'<span class="hint">Not assigned to a class yet</span>'}`}
+async function deckAssign(){const r=await SB.rpc("my_classes");if(clErr(r))return;const L=((r.data&&r.data.teaching)||[]).filter(c=>!c.archived);if(!L.length)return toast("Make a class first under Classes",true);
+ const d=await SB.rpc("deck_classes",{p_deck:FD.id}),have=new Set((d.data||[]).map(x=>x.id));
+ modal(`<h2 style="margin:0">Assign “${esc(FD.title)}”</h2><p class="hint">Students of these classes see the deck on their home page and under Flashcards, no code needed. You can follow their progress in each class.</p>${pkHtml("dkc",L.map(c=>({id:c.id,title:c.name,sub:clS(c.students,"student")+(have.has(c.id)?" · already assigned":"")})),{multi:true,ph:"Search classes…",sel:[...have]})}${dnHtml("dka")}<div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="fc-assign-go" onclick="deckAssignGo()">Assign</button></div>`);pkF("dkc")}
+async function deckAssignGo(){const ids=pkVals("dkc");if(!ids.length)return toast("Pick at least one class",true);
+ const r=await SB.rpc("assign_deck",{p_deck:FD.id,p_classes:ids,p_note:$("#dka_note").value,p_due_at:dueIso($("#dka_due").value)});if(clErr(r))return;mclose();toast("Assigned to "+clS(ids.length,"class"));deckClsLoad()}
+async function deckUn(k){if(!confirm("Remove this deck from the class? Students keep their progress."))return;const r=await SB.rpc("unassign_deck",{p_deck:FD.id,p_class:k});if(clErr(r))return;deckClsLoad()}
 </script>
 </body></html>
