@@ -546,13 +546,14 @@ document.addEventListener("paste",e=>{if(R&&R.on&&e.target.closest("input,textar
 // ===== App shell =====
 let VIEW=null,RT="student",RD=null,CF="all",QP=null,EX=null;
 const IC={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',book:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',sparkles:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',radio:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',swap:'<path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 4h3v2a3 3 0 0 1-3 3M7 4H4v2a3 3 0 0 0 3 3"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15v3M12 9v9M17 5v13"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',leaf:'<path d="M20 4C9 4 4 9 4 15a5 5 0 0 0 5 5c6 0 11-5 11-16z"/><path d="M4 20c3-6 7-9 12-11"/>',chev:'<path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/>',refresh:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
+IC.cards='<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"/>';
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const hi=()=>{const t=new Date().getHours();return t<12?"Good morning":t<18?"Good afternoon":"Good evening"};
 const ini=()=>(PR.full_name||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
 const first=()=>esc((PR.full_name||"").split(" ").pop()||"");
 function modal(h){let m=$("#modal");if(!m){m=document.createElement("div");m.id="modal";document.body.appendChild(m)}m.className="modal";m.innerHTML=`<div class="mbox"><button class="x" onclick="mclose()">×</button>${h}</div>`}
 function mclose(){const m=$("#modal");if(m)m.remove()}
-function page(active,inner){clearInterval(poll);mclose();const t=VIEW=="t",nav=t?[["overview","grid","Overview","teacher()"],["library","book","Library","lib()"],["import","sparkles","Import","imp()"],["challenges","radio","Challenges","chl()"]]:[["overview","grid","Overview","home()"]];
+function page(active,inner){clearInterval(poll);mclose();const t=VIEW=="t",nav=t?[["overview","grid","Overview","teacher()"],["library","book","Library","lib()"],["challenges","radio","Challenges","chl()"],["classes","cap","Classes","classes()"],["flash","cards","Flashcards","decks()"]]:[["overview","grid","Overview","home()"],["flash","cards","Flashcards","decks()"]];
  document.body.dataset.role=VIEW;const rl=PR.role=="admin"?"Admin":PR.role=="mentor"?"Teacher":"Student",isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
  const fresh=A.dataset.v!=VIEW||!A.classList.contains("shellapp")||!A.querySelector(".side");
  if(fresh){A.className="shellapp"+(MINI?" mini":"");A.dataset.v=VIEW;A.innerHTML=`<aside class="side"><div class="sbh"><span class="logo">${ic("leaf")}</span><div class="sbt"><b>CA 2027-2028 Teaching</b><small>${t?"Teacher":"Student"}</small></div></div><button class="col" onclick="sbtog()" title="Collapse menu">${ic("chev")}</button><nav>${nav.map(n=>`<button class="ni ${n[0]==active?"on":""}" onclick="${n[3]}" title="${n[2]}"><i>${ic(n[1])}</i><span>${n[2]}</span></button>`).join("")}</nav><div class="sbu">${PR.role!="student"?`<button class="ni" onclick="${t?"home()":"teacher()"}" title="Switch view"><i>${ic("swap")}</i><span>${t?"Student view":"Teacher view"}</span></button>`:""}<button class="ni" onclick="out()" title="Sign out"><i>${ic("logout")}</i><span>Sign out</span></button><div class="who"><span class="av">${ini()}</span><div><b>${esc(PR.full_name||"")}</b><small>${rl}</small></div></div></div></aside><div class="mw"><div class="tb"><button class="ib" onclick="location.reload()" title="Reload">${ic("refresh")}</button><button class="ib" id="thb" onclick="themetog()" title="Light / dark">${ic(isDark()?"sun":"moon")}</button></div><section class="mn">${inner}</section></div>`}
@@ -567,7 +568,7 @@ const cp=t=>navigator.clipboard.writeText(t).then(()=>alert("Copied"));
 
 // ----- Student overview
 async function home(){VIEW="s";const G=!!(U&&U.is_anonymous);const{data:ms}=await SB.rpc("my_attempts");let u="";try{u=sessionStorage.getItem("join")||""}catch(e){}
- page("overview",`<div class="hd"><div><small class="eyebrow">STUDENT</small><h1>${hi()}, ${first()}</h1></div></div>${G?"":`<div class="card jn"><div class="ic">${ic("trophy")}</div><div class="grow"><b>Join a challenge</b><div class="hint">Enter the code your teacher gives you.</div></div><input id="code" type="text" maxlength="6" value="${esc(u.toUpperCase())}" placeholder="ABC123" autocapitalize="characters" style="text-transform:uppercase;font-size:20px;letter-spacing:.2em;width:9em"><button class="btn pri" onclick="join()">Join</button></div><p id="msg" class="badc"></p><div class="hd2"><h2>Assigned to you</h2></div><div class="card empty">Nothing assigned yet — your teacher will share a code or link when there is something to do.</div>`}<div class="hd2"><h2>Recent scores</h2></div><div class="card" style="padding:6px 8px">${(ms||[]).map(m=>`<div class="row" onclick="${m.status=="in_progress"?`open('${m.attempt_id}')`:`result('${m.attempt_id}')`}"><span class="grow"><b>${esc(m.title)}</b><div class="hint">${new Date(m.started_at).toLocaleDateString()} · ${m.mode}</div></span>${m.status=="in_progress"?'<span class="pill st-live">In progress · Continue</span>':m.released?`<span class="pill ${(m.possible?m.points/m.possible*100:0)>=80?"hi":(m.possible?m.points/m.possible*100:0)>=50?"md":"lo"}">${m.possible?Math.round(m.points/m.possible*100):0}%${m.provisional?" *":""}</span>`:'<span class="hint">Score not released</span>'}</div>`).join("")||'<p class="hint" style="padding:12px">Nothing yet.</p>'}</div>`)}
+ page("overview",`<div class="hd"><div><small class="eyebrow">STUDENT</small><h1>${hi()}, ${first()}</h1></div></div>${G?"":`<div class="card jn"><div class="ic">${ic("trophy")}</div><div class="grow"><b>Join a challenge</b><div class="hint">Enter the code your teacher gives you.</div></div><input id="code" type="text" maxlength="6" value="${esc(u.toUpperCase())}" placeholder="ABC123" autocapitalize="characters" style="text-transform:uppercase;font-size:20px;letter-spacing:.2em;width:9em"><button class="btn pri" onclick="join()">Join</button></div><p id="msg" class="badc"></p><div class="hd2"><h2>Assigned to you</h2></div><div class="card empty">Nothing assigned yet — your teacher will share a code or link when there is something to do.</div>`}<div class="hd2"><h2>Recent scores</h2></div><div class="card" style="padding:6px 8px">${(ms||[]).map(m=>`<div class="row" onclick="${m.status=="in_progress"?`window.open('${m.attempt_id}')`:`result('${m.attempt_id}')`}"><span class="grow"><b>${esc(m.title)}</b><div class="hint">${new Date(m.started_at).toLocaleDateString()} · ${m.mode}</div></span>${m.status=="in_progress"?'<span class="pill st-live">In progress · Continue</span>':m.released?`<span class="pill ${(m.possible?m.points/m.possible*100:0)>=80?"hi":(m.possible?m.points/m.possible*100:0)>=50?"md":"lo"}">${m.possible?Math.round(m.points/m.possible*100):0}%${m.provisional?" *":""}</span>`:'<span class="hint">Score not released</span>'}</div>`).join("")||'<p class="hint" style="padding:12px">Nothing yet.</p>'}</div>`)}
 
 // ----- Teacher: overview
 async function teacher(){VIEW="t";const{data:rs}=await SB.from("runs").select("id,join_code,mode,status,created_at,title:snapshot->>title").order("created_at",{ascending:false}).limit(60),L=rs||[];
@@ -709,7 +710,7 @@ async function stab(id){const{data:rs}=await SB.from("runs").select("id,join_cod
 // ----- Teacher: import
 const IMP_UP='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
 IMP_FILE='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
-function imp(){VIEW="t";EX=null;page("import",`<div class="hd"><div><small class="eyebrow">STEP 1 · SOURCE</small><h1>Import exam</h1></div></div><div class="card impc"><p class="hint">Choose the .json file prepared from your Word exam. It is checked here before anything is saved.</p><label class="drop" id="dz" for="jf"><span class="di">${IMP_UP}</span><b id="dzt">Drop your .json file here</b><small id="dzs">or click to browse · .json only</small><input type="file" id="jf" accept=".json,application/json" onchange="impFile(this)"></label><ol class="isteps"><li>Prepare the .json file from your Word exam</li><li>Drop it here. It is checked instantly</li><li>Set a time limit, then import</li></ol></div><div id="imp"></div>`)}
+function imp(){VIEW="t";EX=null;page("library",`<div class="hd"><div><small class="eyebrow">STEP 1 · SOURCE</small><h1>Import exam</h1></div></div><div class="card impc"><p class="hint">Choose the .json file prepared from your Word exam. It is checked here before anything is saved.</p><label class="drop" id="dz" for="jf"><span class="di">${IMP_UP}</span><b id="dzt">Drop your .json file here</b><small id="dzs">or click to browse · .json only</small><input type="file" id="jf" accept=".json,application/json" onchange="impFile(this)"></label><ol class="isteps"><li>Prepare the .json file from your Word exam</li><li>Drop it here. It is checked instantly</li><li>Set a time limit, then import</li></ol></div><div id="imp"></div>`)}
 function impErr(m){const o=$("#imp");if(o)o.innerHTML='<div class="card impr"><p class="badc" style="margin:0">'+esc(m)+'</p></div>';const z=$("#dz");if(z)z.classList.remove("done")}
 function impFile(inp){const f=inp.files[0];if(f)impRead(f)}
 function impRead(f){if(!f)return;if(!/\.json$/i.test(f.name)&&f.type!=="application/json"){impErr("Please choose a .json file.");return}
@@ -1072,8 +1073,8 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;
  document.querySelectorAll(".hero h2").forEach(h=>h.closest(".hero").classList.toggle("wait",/Waiting|Submitting/.test(h.textContent)))})}).observe(A,{childList:true,subtree:true});
 
 /* 5) Điều hướng: không nháy skeleton, không vẽ trùng, bỏ kết quả "đến muộn" khi bấm qua lại nhanh */
-const IDS=()=>VIEW=="t"?["overview","library","import","challenges"]:["overview"];
-const RT_={teacher:"overview",home:"overview",lib:"library",testv:"library",chl:"challenges",runv:"challenges",attv:"challenges",imp:"import",aud:"library",qed:"library"};
+const IDS=()=>VIEW=="t"?["overview","library","challenges","classes","flash"]:["overview","flash"];
+const RT_={teacher:"overview",home:"overview",lib:"library",testv:"library",chl:"challenges",runv:"challenges",attv:"challenges",imp:"library",aud:"library",qed:"library"};
 let INF=null,NT=0,SKT=0,LDT=0;
 Object.keys(RT_).forEach(n=>{const o=window[n];if(typeof o!="function")return;
  window[n]=function(...a){const t=++NT;INF={a:RT_[n],t,ts:Date.now()};const done=()=>{if(INF&&INF.t===t)INF=null};let r;
@@ -1368,5 +1369,398 @@ async function delRunGo(){const ids=DELQ.slice(),g=$("#delgo");if(g){g.disabled=
  if(err)toast(err=="off"?"Delete is not enabled in the database yet. Run delete_run.sql once in Supabase (SQL Editor).":err,true);
  if(ok)toast("Deleted "+ok+" challenge"+(ok>1?"s":""));
  chl()}
+</script>
+<style id="classes-css">
+.cl-meta{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.cl-arc{margin-top:18px}.cl-arc summary{cursor:pointer}
+.cl-code{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cl-code .grow{flex:1 1 240px;min-width:0}
+.cl-big{font-size:26px;letter-spacing:.12em;color:var(--pri)}
+.cl-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pri);font-weight:700;font-size:13px;flex:none}
+.cl-as{padding:4px 0 12px;border-bottom:1px solid var(--line)}.cl-as:last-child{border-bottom:0}
+.cl-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin:2px 12px 0}
+.cl-bar i{display:block;height:100%}.cl-bar .s{background:var(--sf,#4cc57a)}.cl-bar .p{background:var(--y)}
+.cl-cnt{padding:6px 12px 0}
+.cl-who{margin:10px 12px 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.cl-who h4{margin:10px 0 6px;font-size:12px;letter-spacing:.08em;color:var(--mut)}.cl-who h4:first-child{margin-top:0}
+.cl-names{display:flex;flex-wrap:wrap;gap:6px}.cl-names span{padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.cl-gb{overflow:auto;padding:0}
+.cl-gb table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.cl-gb th,.cl-gb td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.cl-gb th{font-size:12px;color:var(--mut);font-weight:700;max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.cl-gb th:first-child,.cl-gb td:first-child{position:sticky;left:0;background:var(--card);text-align:left;z-index:1;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.cl-gb tr:last-child td{border-bottom:0}
+.cl-late{display:block;font-size:10.5px;color:var(--sw,#e5484d)}
+.cl-pick{margin:14px 0 4px}.cl-chks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}.cl-chks label{display:flex;align-items:center;gap:6px;font-size:14.5px}
+.cl-pick input[type=text]{width:100%}
+.cl-ctl{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cl-chip{display:inline-flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:99px;background:var(--tint);color:var(--pri);font-size:13.5px;font-weight:600}
+.cl-x{border:0;background:none;color:inherit;cursor:pointer;font-size:17px;line-height:1;padding:0 6px}
+.cl-runs{max-height:46vh;overflow:auto}
+.cl-set label{display:block;margin-bottom:12px}.cl-set input{width:100%}
+.asg{gap:10px}.asg .grow{min-width:0}.asg-note{display:block;margin-top:3px;color:var(--ink);font-style:italic}
+.asg-cls{padding:8px 12px 6px;border-bottom:1px solid var(--line)}.asg-past summary{cursor:pointer;padding:10px 12px}
+.hd2 [data-role="cls-join"]{margin-left:auto}
+.tabs [data-role^="cl-tab"]{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:860px){.asg .btn{margin-left:auto}.cl-code .btn{flex:1 1 auto}#clb .row>.grow{flex:1 1 0}.tabs [data-role^="cl-tab"]{padding-left:10px;padding-right:10px;flex:1 1 auto}.cl-bar,.cl-cnt{margin-left:8px;margin-right:8px;padding-left:0}.cl-who{margin:10px 4px 0}}
+</style>
+<script id="classes-js">
+// ===== Classes: rosters, assignments, who has not started, gradebook. Needs sql/19_classes.sql =====
+let CLS=null,CTAB="students",CLG=null,CLPRE=null,RCL={},RCLADD=null,CLLIST=null;
+TRN.push("classes","classv");
+const clMiss=e=>/could not find the function|PGRST202|does not exist/i.test(String(e&&e.message||"")+String(e&&e.code||""));
+function clErr(r){if(!r.error)return false;toast(clMiss(r.error)?"Classes are not set up yet: run sql/19_classes.sql once in Supabase (SQL Editor).":r.error.message,true);return true}
+function clRoute(n,a){try{if(U&&PR&&PR.role!="student")localStorage.setItem("route:"+U.id,JSON.stringify({n,a}))}catch(e){}}
+const clWhen=d=>d?new Date(d).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):"";
+const clPct=p=>p==null?"":`<span class="pill ${p>=80?"hi":p>=50?"md":"lo"}">${Math.round(p)}%</span>`;
+const clIni=n=>String(n||"?").trim().split(/\s+/).slice(-2).map(w=>w[0]).join("").toUpperCase();
+const clS=(n,w)=>n+" "+w+(n==1?"":w.endsWith("s")?"es":"s");
+
+// ----- list
+async function classes(){VIEW="t";clRoute("classes",[]);const r=await SB.rpc("my_classes");
+ const H=`<div class="hd"><div><small class="eyebrow">YOUR STUDENTS</small><h1>Classes</h1></div><span><button class="btn pri" data-role="cl-new" onclick="clNew()">+ New class</button></span></div>`;
+ if(r.error){if(clMiss(r.error))return page("classes",H+`<div class="card"><b>Classes are not set up yet.</b><p class="hint">Run <span class="mono">sql/19_classes.sql</span> once in Supabase → SQL Editor, then reload this page.</p></div>`);return toast(r.error.message,true)}
+ const L=(r.data&&r.data.teaching)||[],act=L.filter(c=>!c.archived),arc=L.filter(c=>c.archived);CLLIST=L;
+ const card=c=>`<div class="rcard" data-role="cl-open" onclick="classv('${c.id}')"><div class="top2"><b>${esc(c.name)}</b><b class="mono">${esc(c.join_code)}</b></div><div class="hint">${clS(c.students,"student")}${c.invited?` · ${c.invited} invited`:""}</div><div class="cl-meta">${c.open?`<span class="pill st-open">${c.open} open</span>`:""}<span class="hint">${clS(c.assignments,"assignment")}</span></div></div>`;
+ page("classes",H+(act.length?`<div class="grid">${act.map(card).join("")}</div>`:`<div class="card empty">No classes yet. Create one, then add students by email or share its class code.</div>`)+(arc.length?`<details class="cl-arc"><summary class="hint">Archived classes (${arc.length})</summary><div class="grid" style="margin-top:10px">${arc.map(card).join("")}</div></details>`:""))}
+function clNew(){modal(`<h2 style="margin:0">New class</h2><p class="hint">For example “10A1 chuyên Anh 2027–2028”.</p><input id="cl_n" type="text" maxlength="120" style="width:100%" placeholder="Class name" onkeydown="if(event.key=='Enter')clNewGo()"><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cl-new-go" onclick="clNewGo()">Create class</button></div>`);setTimeout(()=>{const i=$("#cl_n");if(i)i.focus()},50)}
+async function clNewGo(){const n=($("#cl_n").value||"").trim();if(!n)return toast("Give the class a name",true);const r=await SB.rpc("create_class",{p_name:n});if(clErr(r))return;mclose();CTAB="students";classv(r.data)}
+
+// ----- one class
+async function classv(id,tab){VIEW="t";if(tab)CTAB=tab;clRoute("classv",[id]);const r=await SB.rpc("class_roster",{p_class:id});if(clErr(r))return classes();CLS=r.data;CLS.id=id;
+ const c=CLS,t=CTAB,n=c.students.length;
+ page("classes",`<div class="hd"><div><small class="eyebrow"><a class="lk" onclick="classes()">← CLASSES</a></small><h1>${esc(c.name)}${c.archived?' <span class="pill">archived</span>':""}</h1><div class="hint">${clS(n,"student")}${c.invites.length?` · ${c.invites.length} invited`:""} · class code <b class="mono">${esc(c.join_code)}</b></div></div><span><button class="btn" data-role="cl-invite" onclick="clInvite()">+ Add students</button><button class="btn pri" data-role="cl-assign" onclick="clAssign()">+ Assign a test</button><button class="btn" data-role="cl-settings" title="Class settings" onclick="clSet()">⚙ Settings</button></span></div>
+ <div class="tabs">${[["students","Students"],["assign","Assignments"],["grades","Gradebook"]].map(([k,l])=>`<button class="tab ${t==k?"on":""}" data-role="cl-tab-${k}" onclick="classv('${id}','${k}')">${l}</button>`).join("")}</div>
+ <div id="clb">${t=="students"?clStudents():'<div class="card"><p class="hint">Loading…</p></div>'}</div>`);
+ if(t=="assign")clAssignTab();else if(t=="grades")clGrades()}
+function clStudents(){const c=CLS,S=c.students,I=c.invites;
+ return `<div class="card cl-code"><div class="grow"><b>Class code</b><div class="hint">Students sign in with Google and enter this code (or open the link) to join. Students you add by email join automatically.</div></div><b class="mono cl-big">${esc(c.join_code)}</b><button class="btn" data-role="cl-copy-code" onclick="cp('${esc(c.join_code)}')">Copy code</button><button class="btn" data-role="cl-copy-link" onclick="cp(location.origin+location.pathname+'?class=${esc(c.join_code)}')">Copy link</button></div>
+ <div class="card" style="padding:6px 8px;margin-top:14px">${S.map(s=>`<div class="row" style="cursor:default"><span class="cl-av">${esc(clIni(s.name))}</span><span class="grow"><b>${esc(s.name)}</b><div class="hint">${esc(s.email||"")}${s.last_seen?" · active "+new Date(s.last_seen).toLocaleDateString():""}</div></span><span class="hint">${s.done}/${c.assignments} done</span><button class="btn" title="Remove from class" data-role="cl-rm" data-n="${esc(s.name)}" onclick="clRm('${s.id}',null,this.dataset.n)">✕</button></div>`).join("")}${I.map(e=>`<div class="row" style="cursor:default"><span class="cl-av">✉</span><span class="grow"><b>${esc(e)}</b><div class="hint">Invited · joins the first time they sign in</div></span><button class="btn" title="Cancel invite" data-role="cl-uninvite" data-e="${esc(e)}" onclick="clRm(null,this.dataset.e,this.dataset.e)">✕</button></div>`).join("")}${S.length||I.length?"":'<p class="hint" style="padding:12px">No students yet. Use “+ Add students”.</p>'}</div>`}
+async function clRm(pid,email,label){if(!confirm("Remove "+label+" from "+CLS.name+"? Their past work and scores are kept."))return;const r=await SB.rpc("remove_student",{p_class:CLS.id,p_profile:pid,p_email:email});if(clErr(r))return;classv(CLS.id)}
+function clInvite(){modal(`<h2 style="margin:0">Add students</h2><p class="hint">Paste the students’ Google emails, separated by commas, spaces or new lines. Students who have signed in before are added now; the others join the first time they sign in.</p><textarea id="cl_em" rows="7" style="width:100%" placeholder="anh.nguyen@gmail.com&#10;khoi.tran@gmail.com"></textarea><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cl-invite-go" onclick="clInviteGo()">Add</button></div>`);setTimeout(()=>{const i=$("#cl_em");if(i)i.focus()},50)}
+async function clInviteGo(){const v=$("#cl_em").value;if(!v.trim())return toast("Paste at least one email",true);const r=await SB.rpc("invite_students",{p_class:CLS.id,p_emails:v});if(clErr(r))return;const d=r.data||{};mclose();toast(`${d.added||0} added · ${d.invited||0} invited${d.skipped?` · ${d.skipped} not an email`:""}`,!!d.skipped&&!d.added&&!d.invited);classv(CLS.id,"students")}
+function clSet(){const c=CLS;modal(`<h2 style="margin:0 0 12px">Class settings</h2><div class="cl-set"><label>Name<input id="cl_rn" type="text" maxlength="120" value="${esc(c.name)}"></label></div><div class="acts" style="justify-content:flex-start"><button class="btn pri" data-role="cl-rename" onclick="clUpd({p_name:$('#cl_rn').value})">Save name</button></div><p class="hint" style="margin-top:18px"><b>Class code ${esc(c.join_code)}</b> · make a new one if the old code was shared too widely. Students already in the class stay.</p><div class="acts" style="justify-content:flex-start"><button class="btn" data-role="cl-newcode" onclick="clUpd({p_new_code:true})">New class code</button></div><p class="hint" style="margin-top:18px">${c.archived?"This class is archived: students no longer see it or its assignments.":"Archive a class at the end of the year. Students stop seeing it; results are kept."}</p><div class="acts" style="justify-content:flex-start"><button class="btn ${c.archived?"":"dng"}" data-role="cl-archive" onclick="clUpd({p_archived:${!c.archived}})">${c.archived?"Restore class":"Archive class"}</button></div>`)}
+async function clUpd(o){if(o.p_name!=null&&!o.p_name.trim())return toast("Give the class a name",true);const r=await SB.rpc("update_class",Object.assign({p_class:CLS.id},o));if(clErr(r))return;mclose();toast("Saved");classv(CLS.id)}
+
+// ----- assignments tab
+async function clAssignTab(){const id=CLS.id,r=await SB.rpc("class_assignments",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}const L=r.data||[];
+ e.innerHTML=L.length?`<div class="card" style="padding:6px 8px">${L.map(a=>{const n=a.students||0,s=a.submitted||0,p=a.in_progress||0,ns=Math.max(0,n-s-p),over=a.due_at&&new Date(a.due_at)<new Date();
+  return `<div class="cl-as"><div class="row" style="cursor:pointer" data-role="cl-who" onclick="clWho('${a.run_id}')"><span class="grow"><b>${esc(a.title)}</b><div class="hint"><span class="pill st-${a.status}">${stl(a)}</span> ${a.due_at?(over?"was due ":"due ")+clWhen(a.due_at):"no due date"}${a.note?" · "+esc(a.note):""}</div></span>${clPct(a.avg)}</div><div class="cl-bar"><i class="s" style="width:${n?s/n*100:0}%"></i><i class="p" style="width:${n?p/n*100:0}%"></i></div><div class="hint cl-cnt">${s}/${n} submitted · ${p} in progress · <b class="${ns?"badc":""}">${ns} not started</b>${a.late?` · ${a.late} late`:""}</div><div class="cl-who" id="who_${a.run_id}" hidden></div></div>`}).join("")}</div>`:`<div class="card empty">Nothing assigned yet. Use “+ Assign a test”.</div>`}
+async function clWho(run){const box=$("#who_"+run);if(!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<span class="hint">Loading…</span>';
+ const r=await SB.rpc("assignment_status",{p_class:CLS.id,p_run:run});if(r.error){box.innerHTML=`<span class="badc">${esc(r.error.message)}</span>`;return}
+ const L=r.data||[],g=k=>L.filter(x=>x.state==k),ns=g("not_started"),ip=g("in_progress"),sb=g("submitted"),nm=x=>`<span>${esc(x.name)}</span>`;box._ns=ns.map(x=>x.name);
+ box.innerHTML=`${ns.length?`<h4>NOT STARTED (${ns.length})</h4><div class="cl-names">${ns.map(nm).join("")}</div>`:""}${ip.length?`<h4>IN PROGRESS (${ip.length})</h4><div class="cl-names">${ip.map(nm).join("")}</div>`:""}${sb.length?`<h4>SUBMITTED (${sb.length})</h4><div class="cl-names">${sb.map(x=>`<span>${esc(x.name)}${x.pct!=null?" · "+Math.round(x.pct)+"%":""}${x.late?' <b class="badc">late</b>':""}</span>`).join("")}</div>`:""}${L.length?"":'<span class="hint">No students in this class yet.</span>'}
+ <div class="acts" style="margin-top:12px;justify-content:flex-start"><button class="btn" data-role="cl-results" onclick="runv('${run}')">Open results</button><button class="btn" data-role="cl-copy-missing" onclick="clCopyMissing('${run}')" ${ns.length?"":"disabled"}>Copy names not started</button><button class="btn dng" data-role="cl-unassign" onclick="clUnTab('${run}')">Remove from class</button></div>`}
+function clCopyMissing(run){const b=$("#who_"+run),L=(b&&b._ns)||[];navigator.clipboard.writeText(L.join("\n")).then(()=>toast("Copied "+clS(L.length,"name")))}
+async function clUnTab(run){if(!confirm("Remove this assignment from "+CLS.name+"? The challenge and its results are kept."))return;const r=await SB.rpc("unassign_run",{p_run:run,p_class:CLS.id});if(clErr(r))return;clAssignTab()}
+
+// ----- assign from the class page
+async function clAssign(){const id=CLS.id,[{data:rs},ca]=await Promise.all([SB.from("runs").select("id,join_code,mode,status,created_at,title:snapshot->>title").neq("status","ended").order("created_at",{ascending:false}).limit(60),SB.rpc("class_assignments",{p_class:id})]);
+ const have=new Set((ca.data||[]).map(a=>a.run_id)),L=(rs||[]).filter(r=>!have.has(r.id));
+ modal(`<h2 style="margin:0">Assign to ${esc(CLS.name)}</h2><p class="hint">Pick challenges that are still running, or make a new one. Students of this class can open them without a code.</p><div class="card cl-runs" style="padding:6px 8px">${L.map(r=>`<label class="row" style="cursor:pointer"><input type="checkbox" class="clr" value="${r.id}"><span class="grow"><b>${esc(r.title)}</b><div class="hint">${new Date(r.created_at).toLocaleDateString()} · <span class="mono">${esc(r.join_code)}</span></div></span><span class="pill st-${r.status}">${stl(r)}</span></label>`).join("")||'<p class="hint" style="padding:12px">No running challenges. Make a new one.</p>'}</div><input id="clnote2" type="text" maxlength="200" placeholder="Note for students (optional)" style="width:100%;margin-top:10px"><div class="acts"><button class="btn" data-role="cl-newch" onclick="CLPRE='${id}';newch()">+ New challenge</button><button class="btn pri" data-role="cl-assign-go" onclick="clAssignGo()">Assign</button></div>`)}
+async function clAssignGo(){const ids=[...document.querySelectorAll("#modal .clr:checked")].map(x=>x.value),note=$("#clnote2").value;if(!ids.length)return toast("Pick at least one challenge",true);
+ for(const r of ids){const x=await SB.rpc("assign_run",{p_run:r,p_classes:[CLS.id],p_note:note});if(clErr(x))return}mclose();toast("Assigned "+clS(ids.length,"challenge"));classv(CLS.id,"assign")}
+
+// ----- gradebook
+async function clGrades(){const id=CLS.id,r=await SB.rpc("class_gradebook",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}
+ const G=CLG=r.data,As=G.assignments||[],Ss=G.students||[];
+ if(!As.length||!Ss.length){e.innerHTML=`<div class="card empty">${!Ss.length?"No students yet.":"Nothing assigned yet."} The gradebook fills in as students submit.</div>`;return}
+ const cell=c=>!c||c.state=="not_started"?'<span class="hint">—</span>':c.state=="in_progress"?'<span class="hint" title="In progress">…</span>':`${c.pct==null?'<span class="hint">✓</span>':clPct(c.pct)}${c.late?'<span class="cl-late">late</span>':""}`;
+ const avg=s=>{const v=As.map(a=>(s.cells[a.run_id]||{}).pct).filter(x=>x!=null).map(Number);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+ e.innerHTML=`<div class="acts" style="justify-content:flex-end;margin:0 0 10px"><button class="btn" data-role="cl-csv" onclick="clCsv()">⇩ Export CSV</button></div><div class="card cl-gb"><table><thead><tr><th>Student</th>${As.map(a=>`<th title="${esc(a.title)}">${esc(a.title)}</th>`).join("")}<th>Average</th></tr></thead><tbody>${Ss.map(s=>`<tr><td><b>${esc(s.name)}</b></td>${As.map(a=>`<td>${cell(s.cells[a.run_id])}</td>`).join("")}<td>${clPct(avg(s))||'<span class="hint">—</span>'}</td></tr>`).join("")}</tbody></table></div><p class="hint">Best submitted attempt per test · — not started · … in progress</p>`}
+function clCsv(){const G=CLG;if(!G)return;const As=G.assignments,q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const rows=[["Student",...As.map(a=>a.title)],...G.students.map(s=>[s.name,...As.map(a=>{const c=s.cells[a.run_id];return !c||c.state=="not_started"?"":c.state=="in_progress"?"in progress":(c.pct==null?"submitted":c.pct)+(c.late?" (late)":"")})])];
+ const b=new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(CLS.name||"class").replace(/[\\/:*?"<>|]+/g," ")+" - gradebook.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+// ----- "Create challenge": optional classes to assign to
+{const _newch=newch;newch=async function(tid){const pre=CLPRE;CLPRE=null;await _newch(tid);if(!$("#nt"))return;const r=await SB.rpc("my_classes");const acts=document.querySelector("#modal .acts");if(r.error||!acts||!$("#nt"))return;
+ const L=((r.data&&r.data.teaching)||[]).filter(c=>!c.archived);if(!L.length)return;const d=document.createElement("div");d.className="cl-pick";
+ d.innerHTML=`<b>Assign to classes</b> <span class="hint">(optional · students of these classes see it without a code)</span><div class="cl-chks">${L.map(c=>`<label><input type="checkbox" class="clk" value="${c.id}" ${pre==c.id?"checked":""}> ${esc(c.name)} <span class="hint">(${c.students})</span></label>`).join("")}</div><input id="clnote" type="text" maxlength="200" placeholder="Note for students (optional)">`;acts.before(d)}}
+{const _mk=mk;mk=async function(id,mode){const cls=[...document.querySelectorAll("#modal .clk:checked")].map(x=>x.value),note=($("#clnote")||{}).value||"";if(!cls.length)return _mk(id,mode);
+ const{data,error}=await SB.rpc("create_run",{p_test:id,p_mode:mode});if(error)return alert(error.message);const a=await SB.rpc("assign_run",{p_run:data.id,p_classes:cls,p_note:note});
+ if(a.error)toast(a.error.message,true);else toast("Assigned to "+clS(cls.length,"class"));mclose();runv(data.id,true)}}
+
+// ----- challenge controls: which classes it is assigned to
+{const _h=ctlHtml;ctlHtml=function(){const h=_h(),id=RD&&RD.r&&RD.r.id,L=id&&RCL[id];if(!id||L===false)return h;
+ const add=RCLADD===id&&CLLIST?CLLIST.filter(c=>!c.archived&&!(L||[]).some(x=>x.id===c.id)):null;
+ return h+`<div class="cl-ctl"><b>Classes</b>${L==null?'<span class="hint">…</span>':L.length?L.map(c=>`<span class="cl-chip">${esc(c.name)}<button class="cl-x" title="Remove from this class" data-role="cl-ctl-un" onclick="clCtlUn('${id}','${c.id}')">×</button></span>`).join(""):'<span class="hint">Not assigned to a class</span>'}
+ ${add?(add.length?`<select id="clsel" class="lopt">${add.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><button class="btn pri" data-role="cl-ctl-go" onclick="clCtlGo('${id}')">Assign</button><button class="btn" onclick="RCLADD=null;rmod()">Cancel</button>`:'<span class="hint">Already in every class.</span>'):`<button class="btn" data-role="cl-ctl-add" onclick="clCtlAdd('${id}')">+ Assign to class</button>`}</div>`}}
+{const _c=ctlm;ctlm=async function(id){RCLADD=null;await _c(id);clCtlLoad(id)}}
+async function clCtlLoad(id){const r=await SB.rpc("run_classes",{p_run:id});RCL[id]=r.error?(clMiss(r.error)?false:[]):(r.data||[]);rmod()}
+async function clCtlAdd(id){const r=await SB.rpc("my_classes");if(clErr(r))return;CLLIST=(r.data&&r.data.teaching)||[];if(!CLLIST.some(c=>!c.archived))return toast("Make a class first under Classes",true);RCLADD=id;rmod()}
+async function clCtlGo(id){const k=$("#clsel")&&$("#clsel").value;if(!k)return;const r=await SB.rpc("assign_run",{p_run:id,p_classes:[k]});if(clErr(r))return;RCLADD=null;toast("Assigned");clCtlLoad(id)}
+async function clCtlUn(id,k){const r=await SB.rpc("unassign_run",{p_run:id,p_class:k});if(clErr(r))return;clCtlLoad(id)}
+
+// ===== Student: "Assigned to you", join a class, ?class=CODE links =====
+{const p=new URLSearchParams(location.search).get("class");if(p)try{sessionStorage.setItem("class",p.toUpperCase().slice(0,6))}catch(e){}}
+function asgDue(d){if(!d)return"";const t=new Date(d),ms=t-Date.now(),h=ms/36e5,tm=t.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ if(ms<0)return`<b class="badc">overdue</b>`;if(h<24&&t.getDate()===new Date().getDate())return`<b class="badc">due today ${tm}</b>`;if(h<48)return`<b class="badc">due tomorrow ${tm}</b>`;
+ return"due "+t.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"})+" "+tm}
+function asgRow(a){const st=a.state,open=a.open,go=st=="in_progress"?`<button class="btn pri" data-role="asg-continue" onclick="window.open('${a.attempt_id}')">Continue</button>`:st=="submitted"?`<button class="btn" data-role="asg-result" onclick="result('${a.attempt_id}')">Result</button>`:open?`<button class="btn pri" data-role="asg-start" onclick="asgStart('${esc(a.join_code)}',this)">${a.mode=="live"?"Join":"Start"}</button>`:"";
+ const pill=st=="submitted"?'<span class="pill hi">Submitted</span>':st=="in_progress"?'<span class="pill st-live">In progress</span>':open?(a.mode=="live"?`<span class="pill st-${a.status}">${a.status=="live"?"Live now":"Waiting room"}</span>`:'<span class="pill">To do</span>'):'<span class="pill lo">Missed</span>';
+ return`<div class="row asg" style="cursor:default"><span class="grow"><b>${esc(a.title)}</b><div class="hint">${esc(a.class)}${a.due_at&&st!="submitted"?" · "+asgDue(a.due_at):""}${a.note?`<span class="asg-note">${esc(a.note)}</span>`:""}</div></span>${pill}${go}</div>`}
+async function asgStart(code,b){if(b)b.disabled=true;const{data,error}=await SB.rpc("join_run",{p_code:code});if(error){if(b)b.disabled=false;return toast(error.message,true)}
+ let aid=data.attempt_id;if(data.mode!="live"){const r=await SB.rpc("start_attempt",{p_run:data.run_id});if(r.error){if(b)b.disabled=false;return toast(r.error.message,true)}aid=r.data}open(aid)}
+async function asgFill(){const h=[...document.querySelectorAll(".mn .hd2 h2")].find(x=>x.textContent.trim()=="Assigned to you");if(!h)return;const hd=h.parentElement,box=hd.nextElementSibling;if(!box)return;
+ if(!hd.querySelector('[data-role="cls-join"]')){hd.insertAdjacentHTML("beforeend",`<button class="btn" data-role="cls-join" onclick="clsJoin()">+ Join a class</button>`)}
+ const[a,c]=await Promise.all([SB.rpc("my_assignments"),SB.rpc("my_classes")]);if(a.error){if(clMiss(a.error)){const j=hd.querySelector('[data-role="cls-join"]');if(j)j.remove()}return}
+ const L=a.data||[],now=L.filter(x=>x.open&&x.state!="submitted"),past=L.filter(x=>!(x.open&&x.state!="submitted")),C=((c.data&&c.data.joined)||[]);if(!box.isConnected)return;
+ box.className="card asg-box";box.style.padding="6px 8px";
+ box.innerHTML=(C.length?`<div class="hint asg-cls">${C.length==1?"Class":"Classes"}: ${C.map(x=>`<b>${esc(x.name)}</b>`).join(", ")}</div>`:"")+
+  (now.length?now.map(asgRow).join(""):`<p class="hint" style="padding:12px">${C.length?"Nothing to do right now. 🎉":"You are not in a class yet. Use “+ Join a class” with the code your teacher gives you."}</p>`)+
+  (past.length?`<details class="asg-past"><summary class="hint">Done and closed (${past.length})</summary>${past.map(asgRow).join("")}</details>`:"")}
+function clsJoin(pre){modal(`<h2 style="margin:0">Join a class</h2><p class="hint">Enter the class code from your teacher.</p><input id="clsc" type="text" maxlength="6" placeholder="ABC123" autocapitalize="characters" value="${esc(pre||"")}" style="width:100%;text-transform:uppercase;letter-spacing:.2em;font-size:20px" onkeydown="if(event.key=='Enter')clsJoinGo()"><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cls-join-go" onclick="clsJoinGo()">Join</button></div>`);setTimeout(()=>{const i=$("#clsc");if(i)i.focus()},50)}
+async function clsJoinGo(code){const c=(code||($("#clsc")||{}).value||"").trim().toUpperCase();if(!c)return toast("Enter the class code",true);const r=await SB.rpc("join_class",{p_code:c});if(clErr(r))return;mclose();toast("You joined "+r.data.name);asgFill()}
+{const _home=home;home=async function(...a){const r=await _home.apply(this,a);let c="";try{c=sessionStorage.getItem("class")||""}catch(e){}
+ if(c&&U&&!U.is_anonymous){try{sessionStorage.removeItem("class");history.replaceState(null,"",location.pathname)}catch(e){}const j=await SB.rpc("join_class",{p_code:c});if(j.error)toast(clMiss(j.error)?"Classes are not set up yet.":j.error.message,true);else toast("You joined "+j.data.name)}
+ asgFill();return r}}
+</script>
+<style id="flash-css">
+.fc-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.fc-due{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.fc-due .grow{flex:1 1 55%;min-width:0}
+.fc-due b.n{font-size:34px;line-height:1;color:var(--pri)}
+.fc-join{display:flex;gap:8px;align-items:center}
+.fc-join input{flex:1 1 8em;min-width:0;text-transform:uppercase;letter-spacing:.2em;font-size:18px}
+.fc-meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin-top:10px}
+.fc-meter i{display:block;height:100%;transition:width .3s}
+.fc-meter .k{background:var(--sf,#4cc57a)}.fc-meter .l{background:var(--y)}
+.fc-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.fc-mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.fc-mode:hover:not(:disabled){border-color:var(--pri)}
+.fc-mode i{font-style:normal;font-size:22px}.fc-mode b{font-size:16px}.fc-mode span{font-size:12.5px;color:var(--mut);line-height:1.4}
+.fc-mode:disabled{opacity:.5;cursor:not-allowed}
+.fc-opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.fc-chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.fc-chip.on{border-color:var(--pri);background:var(--tint);color:var(--pri)}.fc-chip:disabled{opacity:.5;cursor:not-allowed}
+.fc-list .row{align-items:flex-start;gap:12px;cursor:default}
+.fc-list .t{flex:0 0 32%;min-width:0;font-weight:700}
+.fc-list .d{flex:1 1 0;min-width:0}
+.fc-list .ex{display:block;color:var(--mut);font-size:13px;font-style:italic;margin-top:3px}
+.fc-ib{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px;padding:2px 4px;line-height:1;flex:none}
+.fc-ib.on{color:#e0a400}.fc-list .fc-ib{order:2}
+.fc-dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px;background:var(--line)}
+.fc-dot.l{background:var(--y)}.fc-dot.k{background:var(--sf,#4cc57a)}
+.fc-st{max-width:760px;margin:0 auto}
+.fc-hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fc-hdr .grow{flex:1 1 0;min-width:0}
+.fc-hdr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-hdr .hint{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.fc-pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.fc-pbar i{display:block;height:100%;background:var(--pri);transition:width .25s}
+.fc-card{perspective:1400px;height:min(56vh,420px);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .15s}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc-card.on .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 22px 24px;border-radius:22px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh);overflow:auto;font-size:clamp(20px,4.6vw,32px);font-weight:600;line-height:1.35;overflow-wrap:break-word}
+.fc-face.b{transform:rotateY(180deg);font-size:clamp(17px,3.8vw,24px);font-weight:500}
+.fc-face .ex{font-size:15px;color:var(--mut);font-style:italic;margin-top:14px;font-weight:400}
+.fc-face small{position:absolute;top:14px;left:18px;right:18px;text-align:left;font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-card.sw-l .fc-face{border-color:var(--sw,#e5484d)}.fc-card.sw-r .fc-face{border-color:var(--sf,#2f9e5b)}
+.fc-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.fc-acts .btn{justify-content:center;padding:14px;font-size:16px}
+.fc-acts .fc-no{border-color:var(--sw,#e5484d);color:var(--sw,#e5484d)}
+.fc-acts .fc-yes{border-color:var(--sf,#2f9e5b);color:var(--sf,#2f9e5b)}
+.fc-tools{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px;text-align:center}
+.fc-q{font-size:clamp(19px,4.2vw,26px);font-weight:600;line-height:1.4;margin:6px 0 18px;overflow-wrap:break-word}
+.fc-opts4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc-opt{text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer;min-width:0;overflow-wrap:break-word}
+.fc-opt:hover:not(:disabled){border-color:var(--pri)}.fc-opt:disabled{cursor:default}
+.fc-opt.ok{border-color:var(--sf,#2f9e5b);background:color-mix(in srgb,var(--sf,#2f9e5b) 14%,var(--card))}
+.fc-opt.bad{border-color:var(--sw,#e5484d);background:color-mix(in srgb,var(--sw,#e5484d) 14%,var(--card))}
+.fc-type{display:flex;gap:10px}.fc-type input{flex:1;min-width:0;font-size:17px}
+.fc-fb{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);overflow-wrap:break-word}
+.fc-fb.ok{border-color:var(--sf,#2f9e5b)}.fc-fb.bad{border-color:var(--sw,#e5484d)}
+.fc-tag{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:6px}
+.fc-skip{margin-top:10px;background:none;border:0;cursor:pointer;color:var(--mut);font:inherit;font-size:14px;text-decoration:underline}
+.fc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fc-tile{min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;overflow-wrap:break-word;transition:opacity .25s,transform .25s;min-width:0}
+.fc-tile span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.fc-tile.sel{border-color:var(--pri);background:var(--tint)}
+.fc-tile.bad{border-color:var(--sw,#e5484d);animation:fcshake .3s}
+.fc-tile.gone{opacity:0;transform:scale(.85);pointer-events:none}
+@keyframes fcshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fc-done{text-align:center;padding:30px 20px}
+.fc-done .big{font-size:48px;font-weight:800;color:var(--pri);line-height:1.1;overflow-wrap:break-word}
+.fc-done .acts{justify-content:center}
+.fc-ed .row{align-items:flex-start;gap:10px;cursor:default}
+.fc-ed .num{flex:none;width:26px;color:var(--mut);font-weight:700;padding-top:10px}
+.fc-ed .flds{flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc-ed .flds input,.fc-ed .flds textarea{width:100%;min-width:0}
+.fc-ed .flds .exi{grid-column:1/-1}
+.fc-ed textarea{resize:vertical;min-height:42px}
+.fc-sep{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}.fc-sep label{display:flex;align-items:center;gap:5px;font-size:14px}
+@media(max-width:860px){
+ .fc-top{grid-template-columns:1fr}
+ .fc-due .btn{flex:1 1 100%}
+ .fc-modes{grid-template-columns:1fr 1fr;gap:10px}.fc-mode{padding:14px}
+ .fc-list .row{flex-wrap:wrap;gap:4px 8px}.fc-list .fc-ib{order:0}.fc-list .t{flex:1 1 0}.fc-list .d{flex:1 1 100%;padding-left:18px}
+ .hd>span>[data-role="fc-del"]{flex:0 0 auto}
+ .fc-opts4{grid-template-columns:1fr}
+ .fc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .fc-tile{min-height:84px;font-size:13.5px;padding:8px}
+ .fc-ed .flds{grid-template-columns:1fr}
+ .fc-card{height:min(50dvh,380px)}
+ .side nav{flex:1 1 auto;min-width:min-content}.sbu{flex:0 1 auto;min-width:min-content}
+ .side nav .ni,.sbu .ni{flex:1 1 auto;min-width:min-content;padding-left:2px;padding-right:2px}
+ .side .ni span{font-size:10.5px;line-height:1.2;text-align:center;overflow-wrap:normal}
+}
+</style>
+<script id="flash-js">
+// ===== Flashcards: decks, Flashcards / Learn / Match / Review (spaced repetition). Needs sql/18_flashcards.sql =====
+let FD=null,FS=null,DE=null,FO={star:false,def:false,shuf:true};
+try{Object.assign(FO,JSON.parse(localStorage.getItem("fcopt")||"{}"))}catch(e){}
+TRN.push("decks","deckv");
+const fcMiss=e=>/could not find the function|PGRST202|does not exist/i.test(String(e&&e.message||"")+String(e&&e.code||""));
+function fcErr(r){if(!r.error)return false;toast(fcMiss(r.error)?"Flashcards are not set up yet: run sql/18_flashcards.sql once in Supabase (SQL Editor).":r.error.message,true);return true}
+const fcShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fcPlain=s=>String(s||"").replace(/\*\*|\[\[|\]\]/g,"");
+function fcSay(t){try{const u=new SpeechSynthesisUtterance(fcPlain(t));u.lang="en-US";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const fcG=()=>!!(U&&U.is_anonymous),fcV=()=>{if(!VIEW)VIEW=PR&&PR.role!="student"?"t":"s"};
+function fcRoute(n,a){try{if(U&&PR&&PR.role!="student")localStorage.setItem("route:"+U.id,JSON.stringify({n,a}))}catch(e){}}
+function stopFS(){if(FS){clearInterval(FS.tm);clearTimeout(FS.to)}FS=null}
+const fcF=c=>FO.def?c.definition:c.term,fcB=c=>FO.def?c.term:c.definition;
+const fcMeter=(n,k,l)=>`<div class="fc-meter" title="${k} known · ${l} learning · ${n-k-l} new"><i class="k" style="width:${n?k/n*100:0}%"></i><i class="l" style="width:${n?l/n*100:0}%"></i></div>`;
+
+// ----- deck list
+async function decks(){fcV();stopFS();fcRoute("decks",[]);const r=await SB.rpc("my_decks");
+ const H=`<div class="hd"><div><small class="eyebrow">STUDY SETS</small><h1>Flashcards</h1></div>${fcG()?"":`<span><button class="btn pri" data-role="fc-new" onclick="deckEdit()">+ New deck</button></span>`}</div>`;
+ if(r.error){if(fcMiss(r.error))return page("flash",H+`<div class="card"><b>Flashcards are not set up yet.</b><p class="hint">Run <span class="mono">sql/18_flashcards.sql</span> once in Supabase → SQL Editor, then reload this page.</p></div>`);return toast(r.error.message,true)}
+ const D=r.data||{},L=D.decks||[],due=+D.due||0;let jc="";try{jc=sessionStorage.getItem("deck")||""}catch(e){}
+ page("flash",H+`<div class="fc-top"><div class="card fc-due"><b class="n">${due}</b><div class="grow"><b>Review today</b><div class="hint">${due?`card${due>1?"s are":" is"} due. A short review every day makes words stick.`:"Nothing is due. Study a deck and its cards come back here when it is time to review."}</div></div><button class="btn pri" data-role="fc-review" onclick="fcReview()" ${due?"":"disabled"}>Review now</button></div>
+ <div class="card"><b>Add a deck</b><div class="hint">Enter the code your teacher or a classmate shares.</div><div class="fc-join" style="margin-top:10px"><input id="dcode" type="text" maxlength="6" placeholder="ABC123" autocapitalize="characters" value="${esc(jc)}" onkeydown="if(event.key=='Enter')deckJoin()"><button class="btn" data-role="fc-join" onclick="deckJoin()">Add</button></div></div></div>
+ <div class="hd2"><h2>Your decks</h2></div>${L.length?`<div class="grid">${L.map(d=>{const n=+d.n||0,k=+d.known||0,l=Math.max(0,(+d.seen||0)-k);return `<div class="rcard" onclick="deckv('${d.id}')"><div class="top2"><b>${esc(d.title)}</b>${d.due?`<span class="pill st-live">${d.due} due</span>`:""}</div><div class="hint">${n} term${n==1?"":"s"} · ${d.mine?`code <b class="mono">${esc(d.share_code||"")}</b>`:"by "+esc(d.owner||"teacher")}</div>${fcMeter(n,k,l)}</div>`}).join("")}</div>`:`<div class="card empty">No decks yet. ${fcG()?"Ask your teacher for a deck code.":"Make one with “+ New deck”, or add one with a code."}</div>`}`)}
+async function deckJoin(){const c=($("#dcode").value||"").trim().toUpperCase();if(!c)return toast("Enter a deck code",true);const r=await SB.rpc("join_deck",{p_code:c});if(fcErr(r))return;try{sessionStorage.removeItem("deck")}catch(e){}deckv(r.data)}
+
+// ----- one deck
+async function deckv(id){fcV();stopFS();const r=await SB.rpc("get_deck",{p_id:id});if(fcErr(r))return decks();fcRoute("deckv",[id]);FD=r.data;FD.cards=FD.cards||[];deckDraw()}
+function deckDraw(){const d=FD,C=d.cards,n=C.length,k=C.filter(c=>c.box>=3).length,s=C.filter(c=>c.seen).length,st=C.filter(c=>c.starred).length,now=Date.now(),due=C.filter(c=>c.seen&&c.due_at&&new Date(c.due_at)<=now).length;
+ page("flash",`<div class="hd"><div><small class="eyebrow"><a class="lk" onclick="decks()">← FLASHCARDS</a></small><h1>${esc(d.title)}</h1><div class="hint">${n} term${n==1?"":"s"} · ${d.mine?"your deck":"by "+esc(d.owner||"")}</div></div><span>${d.mine?`<button class="btn" data-role="fc-share" onclick="deckShare()">Share</button><button class="btn" data-role="fc-edit" onclick="deckEdit('${d.id}')">Edit</button><button class="btn dng" data-role="fc-del" title="Delete deck" onclick="deckDel()">🗑</button>`:`<button class="btn" data-role="fc-leave" onclick="deckLeave()">Remove from my decks</button>`}</span></div>
+ ${d.description?`<p class="hint" style="margin-top:-6px">${fm(d.description)}</p>`:""}
+ <div class="fc-modes"><button class="fc-mode" data-role="fc-m-flip" onclick="fcFlip()" ${n?"":"disabled"}><i>🃏</i><b>Flashcards</b><span>Flip each card and sort what you know</span></button><button class="fc-mode" data-role="fc-m-learn" onclick="fcLearn()" ${n?"":"disabled"}><i>🎯</i><b>Learn</b><span>Multiple choice, then type the answer</span></button><button class="fc-mode" data-role="fc-m-match" onclick="fcMatch()" ${n<2?"disabled":""}><i>⚡</i><b>Match</b><span>Pair terms and definitions against the clock</span></button><button class="fc-mode" data-role="fc-m-review" onclick="fcReview('${d.id}')" ${due?"":"disabled"}><i>🔁</i><b>Review</b><span>${due?due+" card"+(due>1?"s":"")+" due now":"Nothing due yet"}</span></button></div>
+ <div class="fc-opts"><button class="fc-chip ${FO.star?"on":""}" data-role="fc-o-star" onclick="fcOpt('star',this)">★ Starred only (<span id="fcst_n">${st}</span>)</button><button class="fc-chip ${FO.def?"on":""}" data-role="fc-o-def" onclick="fcOpt('def',this)">Definition first</button><button class="fc-chip ${FO.shuf?"on":""}" data-role="fc-o-shuf" onclick="fcOpt('shuf',this)">Shuffle</button></div>
+ <div class="card"><div class="top2"><b>Your progress</b><span class="hint">${k} known · ${s-k} learning · ${n-s} new</span></div>${fcMeter(n,k,s-k)}</div>
+ <div class="hd2"><h2>Terms (${n})</h2></div>
+ <div class="card fc-list" style="padding:6px 8px">${C.map((c,i)=>`<div class="row"><span class="fc-dot ${c.box>=3?"k":c.seen?"l":""}" title="${c.box>=3?"Known":c.seen?"Learning":"New"}"></span><span class="t">${fm(c.term)}</span><button class="fc-ib" title="Listen" data-role="fc-say" onclick="fcSay(FD.cards[${i}].term)">🔊</button><button class="fc-ib ${c.starred?"on":""}" title="Star" data-role="fc-star" onclick="fcStar(${i},this)">${c.starred?"★":"☆"}</button><span class="d">${fm(c.definition)}${c.example?`<span class="ex">${fm(c.example)}</span>`:""}</span></div>`).join("")||'<p class="hint" style="padding:12px">No cards.</p>'}</div>
+ ${d.mine?`<div class="hd2"><h2>Students</h2></div><div class="card" id="fcpr" style="padding:6px 8px"><p class="hint" style="padding:12px">Loading…</p></div>`:""}`);
+ if(d.mine)deckProg()}
+function fcOpt(k,b){FO[k]=!FO[k];try{localStorage.setItem("fcopt",JSON.stringify(FO))}catch(e){}b.classList.toggle("on",FO[k])}
+async function fcStar(i,b){const c=FD.cards[i];c.starred=!c.starred;b.classList.toggle("on",c.starred);b.textContent=c.starred?"★":"☆";const n=$("#fcst_n");if(n)n.textContent=FD.cards.filter(x=>x.starred).length;const r=await SB.rpc("star_card",{p_card:c.id,p_on:c.starred});fcErr(r)}
+async function deckProg(){const id=FD.id,r=await SB.rpc("deck_progress",{p_id:id}),e=$("#fcpr");if(!e||!FD||FD.id!==id)return;if(r.error){e.innerHTML=`<p class="hint" style="padding:12px">${esc(r.error.message)}</p>`;return}const L=r.data||[],n=FD.cards.length;
+ e.innerHTML=L.length?L.map(s=>`<div class="row" style="cursor:default"><span class="grow"><b>${esc(s.name)}</b><div class="hint">${s.last_at?"last studied "+new Date(s.last_at).toLocaleDateString():"not started yet"}</div></span><span class="hint">${s.known}/${n} known</span><span style="flex:0 0 80px">${fcMeter(n,+s.known,Math.max(0,s.seen-s.known))}</span></div>`).join(""):`<p class="hint" style="padding:12px">No students yet. Use “Share” to give them the code.</p>`}
+function deckShare(){const c=FD.share_code,l=location.origin+location.pathname+"?deck="+c;modal(`<h2 style="margin:0">Share this deck</h2><p class="hint">Students open the link, or enter the code under Flashcards → Add a deck.</p><div class="fc-done" style="padding:10px 0"><div class="big mono">${esc(c)}</div></div><div class="cbox" style="word-break:break-all">${esc(l)}</div><div class="acts"><button class="btn" data-role="fc-copy-code" onclick="cp('${esc(c)}')">Copy code</button><button class="btn pri" data-role="fc-copy-link" onclick="cp('${esc(l)}')">Copy link</button></div>`)}
+function deckDel(){modal(`<h2 style="margin:0">Delete “${esc(FD.title)}”?</h2><p class="hint">Students who added it will no longer see it. This cannot be undone from the app.</p><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri dng" data-role="fc-del-go" onclick="deckDelGo()">Delete deck</button></div>`)}
+async function deckDelGo(){const r=await SB.rpc("delete_deck",{p_id:FD.id});mclose();if(fcErr(r))return;toast("Deck deleted");FD=null;decks()}
+function deckLeave(){modal(`<h2 style="margin:0">Remove “${esc(FD.title)}”?</h2><p class="hint">It disappears from your decks. Your progress is kept if you add it again with the code.</p><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="fc-leave-go" onclick="deckLeaveGo()">Remove</button></div>`)}
+async function deckLeaveGo(){const r=await SB.rpc("leave_deck",{p_id:FD.id});mclose();if(fcErr(r))return;FD=null;decks()}
+
+// ----- editor + import
+async function deckEdit(id){fcV();stopFS();if(id&&!(FD&&FD.id===id)){const r=await SB.rpc("get_deck",{p_id:id});if(fcErr(r))return;FD=r.data}
+ const blank=()=>({term:"",definition:"",example:""});
+ DE=id?{id,title:FD.title,desc:FD.description||"",cards:(FD.cards||[]).map(c=>({id:c.id,term:c.term,definition:c.definition,example:c.example||""}))}:{id:null,title:"",desc:"",cards:[blank(),blank(),blank()]};
+ page("flash",`<div class="hd"><div><small class="eyebrow"><a class="lk" onclick="${id?`deckv('${id}')`:"decks()"}">← ${id?"BACK TO DECK":"FLASHCARDS"}</a></small><h1>${id?"Edit deck":"New deck"}</h1></div><span><button class="btn" data-role="fc-import" onclick="deckImp()">⇪ Import</button><button class="btn pri" data-role="fc-save" onclick="deckSave()">Save</button></span></div>
+ <div class="card form"><label>Title<input id="de_t" type="text" maxlength="200" value="${esc(DE.title)}" placeholder="e.g. Unit 5 – Environment vocabulary"></label><label>Description (optional)<textarea id="de_d" rows="2" placeholder="What is this deck for?">${esc(DE.desc)}</textarea></label></div>
+ <div class="hd2"><h2 id="de_n"></h2><span><button class="btn" data-role="fc-swap" onclick="deckSwap()" title="Swap terms and definitions">⇄ Swap sides</button></span></div>
+ <div class="card fc-ed" id="de_l" style="padding:6px 8px"></div>
+ <div class="acts" style="margin-top:12px"><button class="btn" data-role="fc-add" onclick="deckAdd()">+ Add card</button><button class="btn pri" data-role="fc-save2" onclick="deckSave()">Save</button></div>`);deckRows()}
+function deckRows(){const l=$("#de_l");if(!l)return;l.innerHTML=DE.cards.map((c,i)=>`<div class="row"><span class="num">${i+1}</span><div class="flds"><input type="text" class="de-t" placeholder="Term" value="${esc(c.term)}"><textarea class="de-d" rows="1" placeholder="Definition">${esc(c.definition)}</textarea><input type="text" class="de-x exi" placeholder="Example sentence (optional)" value="${esc(c.example)}"></div><button class="fc-ib" title="Delete card" data-role="fc-rm" onclick="deckRm(${i})">🗑</button></div>`).join("");$("#de_n").textContent=DE.cards.length+" card"+(DE.cards.length==1?"":"s")}
+function deckGrab(){const ts=document.querySelectorAll("#de_l .de-t"),ds=document.querySelectorAll("#de_l .de-d"),xs=document.querySelectorAll("#de_l .de-x");DE.cards.forEach((c,i)=>{if(ts[i]){c.term=ts[i].value;c.definition=ds[i].value;c.example=xs[i].value}});const t=$("#de_t"),d=$("#de_d");if(t)DE.title=t.value;if(d)DE.desc=d.value}
+function deckAdd(){deckGrab();DE.cards.push({term:"",definition:"",example:""});deckRows();const t=document.querySelectorAll("#de_l .de-t");t[t.length-1].focus()}
+function deckRm(i){deckGrab();DE.cards.splice(i,1);if(!DE.cards.length)DE.cards.push({term:"",definition:"",example:""});deckRows()}
+function deckSwap(){deckGrab();DE.cards.forEach(c=>{const t=c.term;c.term=c.definition;c.definition=t});deckRows()}
+async function deckSave(){deckGrab();const cards=DE.cards.filter(c=>c.term.trim()&&c.definition.trim()),half=DE.cards.filter(c=>!!c.term.trim()!==!!c.definition.trim()).length;
+ if(!DE.title.trim())return toast("Give the deck a title",true);if(!cards.length)return toast("Add at least one card with a term and a definition",true);
+ if(half&&!confirm(half+" card(s) have only a term or only a definition and will be skipped. Save anyway?"))return;
+ document.querySelectorAll('[data-role^="fc-save"]').forEach(b=>b.disabled=true);
+ const r=await SB.rpc("save_deck",{p_id:DE.id,p_title:DE.title,p_description:DE.desc,p_cards:cards.map(c=>({id:c.id||null,term:c.term,definition:c.definition,example:c.example}))});
+ document.querySelectorAll('[data-role^="fc-save"]').forEach(b=>b.disabled=false);if(fcErr(r))return;toast("Saved");FD=null;deckv(r.data)}
+function deckImp(){deckGrab();const rb=(n,v,l,on)=>`<label><input type="radio" name="${n}" value="${v}" ${on?"checked":""} onchange="deckImpPv()"> ${l}</label>`;
+ modal(`<h2 style="margin:0 0 6px">Import cards</h2><p class="hint">Paste a list from Word, Excel, Google Docs or another flashcard app. One card per line: term, separator, definition (an optional 3rd column after a Tab becomes the example).</p><textarea id="im_t" rows="8" style="width:100%" placeholder="abundant - plentiful; more than enough&#10;scarce - in short supply" oninput="deckImpPv()"></textarea>
+ <b style="font-size:14px">Between term and definition</b><div class="fc-sep">${rb("im_s","auto","Auto",1)}${rb("im_s","tab","Tab")}${rb("im_s","dash","Dash ( - )")}${rb("im_s","colon","Colon")}${rb("im_s","comma","Comma")}${rb("im_s","custom","Other:")}<input id="im_c" type="text" maxlength="5" style="width:4em" oninput="deckImpPv()"></div>
+ <b style="font-size:14px">Between cards</b><div class="fc-sep">${rb("im_r","nl","New line",1)}${rb("im_r","semi","Semicolon")}</div>
+ <div class="cbox" id="im_pv"></div><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" id="im_go" data-role="fc-import-go" onclick="deckImpGo()">Add cards</button></div>`);deckImpPv()}
+function deckParse(){const t=($("#im_t")||{}).value||"",pick=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value,s=pick("im_s")||"auto",rs=pick("im_r")||"nl";
+ const rows=t.split(rs=="semi"?/;|\r?\n/:/\r?\n/).map(x=>x.trim()).filter(Boolean),DASH=/\s+[-–—]\s+/;
+ const sep=r=>s=="tab"?"\t":s=="comma"?",":s=="dash"?DASH:s=="colon"?":":s=="custom"?(($("#im_c")||{}).value||"\t"):r.includes("\t")?"\t":DASH.test(r)?DASH:r.includes(":")?":":r.includes(",")?",":"\t";
+ return rows.map(r=>{const p=sep(r);let a=[r];if(typeof p=="string"){const i=r.indexOf(p);if(i>=0)a=[r.slice(0,i),r.slice(i+p.length)]}else{const m=r.match(p);if(m)a=[r.slice(0,m.index),r.slice(m.index+m[0].length)]}
+  let term=a[0].trim(),def=(a[1]||"").trim(),ex="";if(p==="\t"&&def.includes("\t")){const q=def.split("\t");def=q[0].trim();ex=q.slice(1).join(" ").trim()}return{term,definition:def,example:ex}})}
+function deckImpPv(){const C=deckParse(),ok=C.filter(c=>c.term&&c.definition),bad=C.length-ok.length,e=$("#im_pv"),g=$("#im_go");if(!e)return;
+ e.innerHTML=C.length?`<b>${ok.length} card${ok.length==1?"":"s"}</b>${bad?` · <span class="badc">${bad} line${bad>1?"s":""} without a definition will be skipped</span>`:""}${ok.slice(0,4).map(c=>`<div class="hint" style="margin-top:4px;overflow-wrap:break-word"><b>${esc(c.term)}</b> → ${esc(c.definition)}${c.example?` <i>(${esc(c.example)})</i>`:""}</div>`).join("")}${ok.length>4?'<div class="hint">…</div>':""}`:'<span class="hint">A preview appears here.</span>';if(g)g.disabled=!ok.length}
+function deckImpGo(){const C=deckParse().filter(c=>c.term&&c.definition);DE.cards=DE.cards.filter(c=>c.term.trim()||c.definition.trim()).concat(C);mclose();deckRows();toast("Added "+C.length+" card"+(C.length==1?"":"s"))}
+
+// ----- study shell
+function fcPool(){let C=FD.cards.slice();if(FO.star){const s=C.filter(c=>c.starred);if(s.length)C=s}return FO.shuf?fcShuf(C):C}
+function fcShell(title){page("flash",`<div class="fc-st"><div class="fc-hdr"><button class="btn" data-role="fc-exit" title="Stop" onclick="fcExit()">✕</button><div class="grow"><b>${esc(title)}</b><div class="fc-pbar"><i id="fcpb" style="width:0"></i></div></div><span class="hint" id="fcct"></span></div><div id="fcst"></div></div>`)}
+function fcProg(d,t,label){const b=$("#fcpb"),c=$("#fcct");if(b)b.style.width=(t?Math.min(1,d/t)*100:0)+"%";if(c)c.textContent=label!=null?label:d+" / "+t}
+function fcExit(){const id=FS&&FS.deck;stopFS();id?deckv(id):decks()}
+async function fcRev(c,ok){const r=await SB.rpc("review_card",{p_card:c.id,p_correct:ok});if(r.error){if(!fcRev.w){fcRev.w=1;fcErr(r)}return}c.box=r.data.box;c.due_at=r.data.due_at;c.seen=c.box>=1}
+
+// ----- Flashcards (also used by Review)
+function fcFlip(cards,o){o=o||{};const C=cards||fcPool();if(!C.length)return toast("This deck has no cards",true);
+ FS={kind:o.kind||"flip",deck:"deck" in o?o.deck:FD&&FD.id,title:o.title||FD.title,q:C,i:0,yes:[],no:[]};fcShell(FS.title);fcFlipDraw()}
+function fcFlipDraw(){const S=FS;if(!S||!$("#fcst"))return;const n=S.q.length;fcProg(S.i,n,Math.min(S.i+1,n)+" / "+n);if(S.i>=n)return fcFlipEnd();
+ const c=S.q[S.i],rv=S.kind=="review",hov=matchMedia("(hover:hover)").matches;
+ $("#fcst").innerHTML=`<div class="fc-card" id="fcc" onclick="fcTurn()"><div class="fc-in"><div class="fc-face f"><small>${rv&&c.deck?esc(c.deck):FO.def?"DEFINITION":"TERM"}</small>${fm(fcF(c))}</div><div class="fc-face b"><small>${FO.def?"TERM":"DEFINITION"}</small>${fm(fcB(c))}${c.example?`<div class="ex">${fm(c.example)}</div>`:""}</div></div></div>
+ <div class="fc-acts"><button class="btn fc-no" data-role="fc-no" onclick="fcMark(false)">${rv?"✗ Forgot":"✗ Still learning"}&nbsp;<b>${S.no.length}</b></button><button class="btn fc-yes" data-role="fc-yes" onclick="fcMark(true)">${rv?"✓ Got it":"✓ Know it"}&nbsp;<b>${S.yes.length}</b></button></div>
+ <div class="fc-tools"><button class="fc-ib" title="Listen" data-role="fc-say" onclick="fcSay(FS.q[FS.i].term)">🔊</button><span class="hint">Tap the card to flip · ${hov?"Space flips, ← / → sorts":"swipe left or right to sort"}</span></div>`;fcSwipe($("#fcc"))}
+function fcTurn(){const e=$("#fcc");if(!e)return;if(e._sw){e._sw=0;return}e.classList.toggle("on")}
+function fcMark(ok){const S=FS;if(!S||!S.q||S.i>=S.q.length)return;const c=S.q[S.i];(ok?S.yes:S.no).push(c);S.i++;fcRev(c,ok);fcFlipDraw()}
+function fcSwipe(el){if(!el)return;let x0=null,dx=0;
+ el.onpointerdown=e=>{x0=e.clientX;dx=0};
+ el.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>8){el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`;el.classList.toggle("sw-l",dx<-60);el.classList.toggle("sw-r",dx>60)}};
+ const reset=()=>{x0=null;el.style.transform="";el.classList.remove("sw-l","sw-r")};
+ el.onpointerup=()=>{if(x0==null)return;const d=dx;reset();if(Math.abs(d)>8)el._sw=1;if(d>90)fcMark(true);else if(d<-90)fcMark(false)};
+ el.onpointercancel=el.onpointerleave=reset}
+function fcFlipEnd(){const S=FS,n=S.q.length,y=S.yes.length,m=S.no.length,rv=S.kind=="review";fcProg(1,1,"Done");
+ $("#fcst").innerHTML=`<div class="card fc-done"><div class="big">${y} / ${n}</div><h2>${y==n?"You know them all! 🎉":rv?"Review finished":"Nice work"}</h2><p class="hint">${rv?"Cards you got right come back later; the ones you forgot come back in 10 minutes.":m?m+" card"+(m>1?"s":"")+" still to learn.":"Try Learn mode to make them stick."}</p><div class="acts">${m?`<button class="btn pri" data-role="fc-again" onclick="fcFlip(FS.no,{kind:FS.kind,title:FS.title,deck:FS.deck})">Study the ${m} again</button>`:""}${!rv&&FD?`<button class="btn" data-role="fc-to-learn" onclick="fcLearn()">Learn mode</button>`:""}<button class="btn" onclick="fcExit()">Done</button></div></div>`}
+
+// ----- Learn: each card needs multiple choice right, then typed right
+function fcLearn(){const C=fcPool();if(!C.length)return;FS={kind:"learn",deck:FD.id,title:FD.title,all:C.map(c=>({c,lv:0})),round:[],qi:0,rn:0};fcShell(FD.title+" · Learn");fcRound()}
+function fcRound(){const S=FS,left=S.all.filter(x=>x.lv<2);if(!left.length)return fcLearnEnd();S.rn++;S.round=left.slice(0,7);S.qi=0;fcAsk()}
+function fcLearnProg(){const S=FS,t=S.all.length*2,d=S.all.reduce((a,x)=>a+x.lv,0);fcProg(d,t,Math.round(d/t*100)+"%")}
+function fcAsk(){const S=FS;if(!S||!$("#fcst"))return;fcLearnProg();if(S.qi>=S.round.length)return fcRoundEnd();
+ const it=S.round[S.qi],c=it.c;S.wait=false;S.cur=it;S.pend=null;
+ if(it.lv==0){S.mc=true;const pool=FD.cards.filter(x=>x.id!==c.id&&fcB(x)!==fcB(c));S.opts=fcShuf([c,...fcShuf(pool).slice(0,3)]);
+  $("#fcst").innerHTML=`<div class="card"><div class="fc-tag">${FO.def?"DEFINITION":"TERM"}<button class="fc-ib" title="Listen" onclick="fcSay(FS.cur.c.term)">🔊</button></div><div class="fc-q">${fm(fcF(c))}</div><div class="fc-tag" style="margin-bottom:8px">CHOOSE THE MATCHING ${FO.def?"TERM":"DEFINITION"}</div><div class="fc-opts4">${S.opts.map((o,i)=>`<button class="fc-opt" data-role="fc-opt" onclick="fcPick(${i},this)">${fm(fcB(o))}</button>`).join("")}</div><div id="fcfb"></div></div>`}
+ else{S.mc=false;
+  $("#fcst").innerHTML=`<div class="card"><div class="fc-tag">DEFINITION</div><div class="fc-q">${fm(c.definition)}</div><div class="fc-tag" style="margin-bottom:8px">TYPE THE TERM</div><form class="fc-type" onsubmit="fcType();return false"><input id="fcin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your answer"><button class="btn pri" data-role="fc-check">Check</button></form><button class="fc-skip" data-role="fc-dunno" onclick="fcType(true)">I don't know</button><div id="fcfb"></div></div>`;
+  setTimeout(()=>{const i=$("#fcin");if(i)i.focus()},60)}}
+function fcPick(i,b){const S=FS;if(S.wait)return;const id=S.cur.c.id,ok=S.opts[i].id===id;document.querySelectorAll(".fc-opt").forEach((x,j)=>{x.disabled=true;if(S.opts[j].id===id)x.classList.add("ok")});if(!ok)b.classList.add("bad");fcAnswered(ok)}
+const fcNorm=s=>fcPlain(s).normalize("NFC").toLowerCase().replace(/[‘’`]/g,"'").replace(/[.,!?;:"“”()]/g," ").replace(/\s+/g," ").trim();
+function fcType(skip){const S=FS;if(!S||S.wait)return;const i=$("#fcin"),v=skip?"":(i&&i.value||"");if(!skip&&!v.trim())return;const t=S.cur.c.term,alts=[t,...t.split(/[\/;]/)].map(fcNorm).filter(Boolean),ok=!skip&&alts.includes(fcNorm(v));if(i)i.disabled=true;fcAnswered(ok,skip?"":v)}
+function fcAnswered(ok,typed){const S=FS,it=S.cur;S.wait=true;
+ if(ok){it.lv++;fcRev(it.c,true);fcLearnProg();$("#fcfb").innerHTML=`<div class="fc-fb ok"><b>✓ ${["Great!","Nice!","Correct!","You got it!"][Math.floor(Math.random()*4)]}</b></div>`;S.to=setTimeout(fcNext,850);return}
+ S.round.push(it);S.pend=it;
+ $("#fcfb").innerHTML=`<div class="fc-fb bad"><b>✗ Not quite.</b>${typed!=null?`<div class="hint" style="margin-top:6px">You wrote: <b>${esc(typed||"—")}</b></div>`:""}<div style="margin-top:6px">Correct answer: <b>${fm(it.lv==0?fcB(it.c):it.c.term)}</b></div><div class="acts" style="margin-top:10px"><button class="btn pri" data-role="fc-next" onclick="fcNext()">Continue</button>${typed?`<button class="btn" data-role="fc-override" onclick="fcOverride()">I was right</button>`:""}</div></div>`;
+ const n=document.querySelector('[data-role="fc-next"]');if(n)n.focus()}
+function fcNext(){const S=FS;if(!S||S.kind!="learn")return;clearTimeout(S.to);if(S.pend){fcRev(S.pend.c,false);S.pend=null}S.qi++;fcAsk()}
+function fcOverride(){const S=FS,it=S.cur;S.pend=null;S.round.pop();it.lv++;fcRev(it.c,true);fcNext()}
+function fcRoundEnd(){const S=FS,dn=S.all.filter(x=>x.lv>=2).length,n=S.all.length;if(dn>=n)return fcLearnEnd();
+ $("#fcst").innerHTML=`<div class="card fc-done"><div class="fc-tag" style="justify-content:center">ROUND ${S.rn} DONE</div><div class="big">${dn} / ${n}</div><p class="hint">terms learned so far</p><div class="acts"><button class="btn pri" data-role="fc-continue" onclick="fcRound()">Continue</button><button class="btn" onclick="fcExit()">Stop here</button></div></div>`}
+function fcLearnEnd(){fcProg(1,1,"100%");$("#fcst").innerHTML=`<div class="card fc-done"><div class="big">🎉</div><h2>You learned all ${FS.all.length} terms</h2><p class="hint">They will come back in “Review today” when it is time to refresh them.</p><div class="acts"><button class="btn pri" data-role="fc-to-match" onclick="fcMatch()">Play Match</button><button class="btn" onclick="fcExit()">Done</button></div></div>`}
+
+// ----- Match: 6 pairs, wrong pair = +1 s
+const fcBest=d=>{try{return +localStorage.getItem("fcbest:"+d)||0}catch(e){return 0}};
+function fcMatch(){const C=fcShuf(fcPool()).slice(0,6);if(C.length<2)return toast("Match needs at least 2 cards",true);
+ FS={kind:"match",deck:FD.id,title:FD.title,T:fcShuf(C.flatMap(c=>[{id:c.id,s:"t",x:c.term},{id:c.id,s:"d",x:c.definition}])),sel:null,left:C.length,pen:0};fcShell(FD.title+" · Match");fcProg(0,1,"");const b=fcBest(FD.id);
+ $("#fcst").innerHTML=`<div class="card fc-done"><div class="big">⚡</div><h2>Match</h2><p class="hint">Tap a term, then its definition. Each wrong pair adds 1 second.</p><p class="hint">Best time: <b>${b?b.toFixed(1)+" s":"—"}</b></p><div class="acts"><button class="btn pri" data-role="fc-start" onclick="fcMatchGo()">Start</button></div></div>`}
+function fcMatchGo(){const S=FS;S.t0=performance.now();$("#fcst").innerHTML=`<div class="fc-grid">${S.T.map((t,i)=>`<button class="fc-tile" data-i="${i}" data-role="fc-tile" onclick="fcTile(${i},this)"><span>${fm(t.x)}</span></button>`).join("")}</div>`;
+ S.tm=setInterval(()=>{if(FS!==S||!$("#fcst"))return clearInterval(S.tm);const n=S.T.length/2;fcProg(n-S.left,n,((performance.now()-S.t0)/1000+S.pen).toFixed(1)+" s")},100)}
+function fcTile(i,b){const S=FS;if(!S||S.done)return;const t=S.T[i];if(S.sel==null){S.sel=i;b.classList.add("sel");return}if(S.sel===i){S.sel=null;b.classList.remove("sel");return}
+ const a=S.T[S.sel],ab=document.querySelector(`.fc-tile[data-i="${S.sel}"]`);S.sel=null;ab.classList.remove("sel");
+ if(a.id===t.id&&a.s!==t.s){ab.classList.add("gone");b.classList.add("gone");if(--S.left==0)fcMatchEnd()}
+ else{S.pen+=1;[ab,b].forEach(x=>{x.classList.remove("bad");void x.offsetWidth;x.classList.add("bad")})}}
+function fcMatchEnd(){const S=FS;S.done=true;clearInterval(S.tm);const t=(performance.now()-S.t0)/1000+S.pen,b=fcBest(S.deck),rec=!b||t<b;if(rec)try{localStorage.setItem("fcbest:"+S.deck,t.toFixed(2))}catch(e){}
+ fcProg(1,1,t.toFixed(1)+" s");setTimeout(()=>{if(FS!==S||!$("#fcst"))return;$("#fcst").innerHTML=`<div class="card fc-done"><div class="big">${t.toFixed(1)} s</div><h2>${rec?"New best time! 🏆":"Done!"}</h2><p class="hint">${rec&&b?"Previous best: "+b.toFixed(1)+" s":!rec?"Best: "+b.toFixed(1)+" s":"&nbsp;"}</p><div class="acts"><button class="btn pri" data-role="fc-replay" onclick="fcMatch()">Play again</button><button class="btn" onclick="fcExit()">Done</button></div></div>`},350)}
+
+// ----- Review today (spaced repetition across decks)
+async function fcReview(deck){fcV();const r=await SB.rpc("due_cards",{p_limit:80});if(fcErr(r))return;let C=r.data||[];if(deck)C=C.filter(c=>c.deck_id===deck);
+ if(!C.length){toast("Nothing to review right now");return deck?deckv(deck):decks()}fcFlip(C,{kind:"review",title:"Review today",deck:deck||null})}
+
+// ----- keyboard (computer) and ?deck=CODE links
+document.addEventListener("keydown",e=>{if(!FS||!$("#fcst")||e.metaKey||e.ctrlKey||e.altKey)return;const tg=e.target.tagName;
+ if(FS.kind=="flip"||FS.kind=="review"){if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(tg)&&e.key==" ")return;if(e.key==" "){e.preventDefault();fcTurn()}else if(e.key=="ArrowRight")fcMark(true);else if(e.key=="ArrowLeft")fcMark(false)}
+ else if(FS.kind=="learn"&&FS.mc&&!FS.wait&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll(".fc-opt")[+e.key-1];if(b)b.click()}});
+{const p=new URLSearchParams(location.search).get("deck");if(p)try{sessionStorage.setItem("deck",p.toUpperCase().slice(0,6))}catch(e){}}
+["home","teacher"].forEach(n=>{const f=window[n];if(typeof f!="function")return;window[n]=async function(...a){let c="";try{c=sessionStorage.getItem("deck")||""}catch(e){}
+ if(c&&U){try{sessionStorage.removeItem("deck");history.replaceState(null,"",location.pathname)}catch(e){}const r=await SB.rpc("join_deck",{p_code:c});if(!r.error){VIEW=n=="home"?"s":"t";return deckv(r.data)}toast(fcMiss(r.error)?"Flashcards are not set up yet.":r.error.message,true)}
+ return f.apply(this,a)}});
 </script>
 </body></html>
