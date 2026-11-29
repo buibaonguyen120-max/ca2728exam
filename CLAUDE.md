@@ -21,7 +21,12 @@ Teacher/user speaks **Vietnamese**; UI is English with some bilingual text (pare
 ## Files
 - `index.html` — the whole app. CSS is in several `<style>` blocks; later blocks override earlier ones
   (ids: `login-css`, `mobile-fix-css`, `rpt-css`, `live-css`, `fix-gaps-css`, `fix-features-css`).
-- `sql/11…17` — migrations, run in Supabase SQL Editor **in numeric order** (01–10 are the user's original schema; not included).
+- `sql/11…18` — migrations, run in Supabase SQL Editor **in numeric order** (01–10 are the user's original schema; not included).
+  - 18 flashcards: tables `decks, deck_cards, deck_members, card_progress` (RLS on, no policies → RPC only);
+    RPCs `save_deck, delete_deck, join_deck, leave_deck, my_decks, get_deck, due_cards, review_card, star_card, deck_progress`.
+    Leitner boxes 0–5 (waits 0/1/3/7/16/35 days); a right answer only promotes a card when it is due; wrong → box 1, due in 10 min.
+    UI lives in `<style id="flash-css">` + `<script id="flash-js">` at the end of index.html (nav id `flash`, routes `decks/deckv`,
+    modes Flashcards / Learn / Match / Review, import by Tab/dash/colon/comma, share link `?deck=CODE`).
   - 11 import_exam keeps passages/word bank; audio bucket + policies.
   - 12 audio bucket hardening; imported tests default `reveal_policy='after_submit'`.
   - 13 recording replays: `recordings.max_plays`, `attempt_recording_plays.plays`, RPCs `set_recording_max_plays`, `list_recording_limits`, `my_recording_plays`, `replay_recording`, safer `finish_play`.
