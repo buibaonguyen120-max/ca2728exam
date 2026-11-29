@@ -553,7 +553,7 @@ const ini=()=>(PR.full_name||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").
 const first=()=>esc((PR.full_name||"").split(" ").pop()||"");
 function modal(h){let m=$("#modal");if(!m){m=document.createElement("div");m.id="modal";document.body.appendChild(m)}m.className="modal";m.innerHTML=`<div class="mbox"><button class="x" onclick="mclose()">×</button>${h}</div>`}
 function mclose(){const m=$("#modal");if(m)m.remove()}
-function page(active,inner){clearInterval(poll);mclose();const t=VIEW=="t",nav=t?[["overview","grid","Overview","teacher()"],["library","book","Library","lib()"],["import","sparkles","Import","imp()"],["challenges","radio","Challenges","chl()"],["flash","cards","Flashcards","decks()"]]:[["overview","grid","Overview","home()"],["flash","cards","Flashcards","decks()"]];
+function page(active,inner){clearInterval(poll);mclose();const t=VIEW=="t",nav=t?[["overview","grid","Overview","teacher()"],["library","book","Library","lib()"],["challenges","radio","Challenges","chl()"],["classes","cap","Classes","classes()"],["flash","cards","Flashcards","decks()"]]:[["overview","grid","Overview","home()"],["flash","cards","Flashcards","decks()"]];
  document.body.dataset.role=VIEW;const rl=PR.role=="admin"?"Admin":PR.role=="mentor"?"Teacher":"Student",isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
  const fresh=A.dataset.v!=VIEW||!A.classList.contains("shellapp")||!A.querySelector(".side");
  if(fresh){A.className="shellapp"+(MINI?" mini":"");A.dataset.v=VIEW;A.innerHTML=`<aside class="side"><div class="sbh"><span class="logo">${ic("leaf")}</span><div class="sbt"><b>CA 2027-2028 Teaching</b><small>${t?"Teacher":"Student"}</small></div></div><button class="col" onclick="sbtog()" title="Collapse menu">${ic("chev")}</button><nav>${nav.map(n=>`<button class="ni ${n[0]==active?"on":""}" onclick="${n[3]}" title="${n[2]}"><i>${ic(n[1])}</i><span>${n[2]}</span></button>`).join("")}</nav><div class="sbu">${PR.role!="student"?`<button class="ni" onclick="${t?"home()":"teacher()"}" title="Switch view"><i>${ic("swap")}</i><span>${t?"Student view":"Teacher view"}</span></button>`:""}<button class="ni" onclick="out()" title="Sign out"><i>${ic("logout")}</i><span>Sign out</span></button><div class="who"><span class="av">${ini()}</span><div><b>${esc(PR.full_name||"")}</b><small>${rl}</small></div></div></div></aside><div class="mw"><div class="tb"><button class="ib" onclick="location.reload()" title="Reload">${ic("refresh")}</button><button class="ib" id="thb" onclick="themetog()" title="Light / dark">${ic(isDark()?"sun":"moon")}</button></div><section class="mn">${inner}</section></div>`}
@@ -568,7 +568,7 @@ const cp=t=>navigator.clipboard.writeText(t).then(()=>alert("Copied"));
 
 // ----- Student overview
 async function home(){VIEW="s";const G=!!(U&&U.is_anonymous);const{data:ms}=await SB.rpc("my_attempts");let u="";try{u=sessionStorage.getItem("join")||""}catch(e){}
- page("overview",`<div class="hd"><div><small class="eyebrow">STUDENT</small><h1>${hi()}, ${first()}</h1></div></div>${G?"":`<div class="card jn"><div class="ic">${ic("trophy")}</div><div class="grow"><b>Join a challenge</b><div class="hint">Enter the code your teacher gives you.</div></div><input id="code" type="text" maxlength="6" value="${esc(u.toUpperCase())}" placeholder="ABC123" autocapitalize="characters" style="text-transform:uppercase;font-size:20px;letter-spacing:.2em;width:9em"><button class="btn pri" onclick="join()">Join</button></div><p id="msg" class="badc"></p><div class="hd2"><h2>Assigned to you</h2></div><div class="card empty">Nothing assigned yet — your teacher will share a code or link when there is something to do.</div>`}<div class="hd2"><h2>Recent scores</h2></div><div class="card" style="padding:6px 8px">${(ms||[]).map(m=>`<div class="row" onclick="${m.status=="in_progress"?`open('${m.attempt_id}')`:`result('${m.attempt_id}')`}"><span class="grow"><b>${esc(m.title)}</b><div class="hint">${new Date(m.started_at).toLocaleDateString()} · ${m.mode}</div></span>${m.status=="in_progress"?'<span class="pill st-live">In progress · Continue</span>':m.released?`<span class="pill ${(m.possible?m.points/m.possible*100:0)>=80?"hi":(m.possible?m.points/m.possible*100:0)>=50?"md":"lo"}">${m.possible?Math.round(m.points/m.possible*100):0}%${m.provisional?" *":""}</span>`:'<span class="hint">Score not released</span>'}</div>`).join("")||'<p class="hint" style="padding:12px">Nothing yet.</p>'}</div>`)}
+ page("overview",`<div class="hd"><div><small class="eyebrow">STUDENT</small><h1>${hi()}, ${first()}</h1></div></div>${G?"":`<div class="card jn"><div class="ic">${ic("trophy")}</div><div class="grow"><b>Join a challenge</b><div class="hint">Enter the code your teacher gives you.</div></div><input id="code" type="text" maxlength="6" value="${esc(u.toUpperCase())}" placeholder="ABC123" autocapitalize="characters" style="text-transform:uppercase;font-size:20px;letter-spacing:.2em;width:9em"><button class="btn pri" onclick="join()">Join</button></div><p id="msg" class="badc"></p><div class="hd2"><h2>Assigned to you</h2></div><div class="card empty">Nothing assigned yet — your teacher will share a code or link when there is something to do.</div>`}<div class="hd2"><h2>Recent scores</h2></div><div class="card" style="padding:6px 8px">${(ms||[]).map(m=>`<div class="row" onclick="${m.status=="in_progress"?`window.open('${m.attempt_id}')`:`result('${m.attempt_id}')`}"><span class="grow"><b>${esc(m.title)}</b><div class="hint">${new Date(m.started_at).toLocaleDateString()} · ${m.mode}</div></span>${m.status=="in_progress"?'<span class="pill st-live">In progress · Continue</span>':m.released?`<span class="pill ${(m.possible?m.points/m.possible*100:0)>=80?"hi":(m.possible?m.points/m.possible*100:0)>=50?"md":"lo"}">${m.possible?Math.round(m.points/m.possible*100):0}%${m.provisional?" *":""}</span>`:'<span class="hint">Score not released</span>'}</div>`).join("")||'<p class="hint" style="padding:12px">Nothing yet.</p>'}</div>`)}
 
 // ----- Teacher: overview
 async function teacher(){VIEW="t";const{data:rs}=await SB.from("runs").select("id,join_code,mode,status,created_at,title:snapshot->>title").order("created_at",{ascending:false}).limit(60),L=rs||[];
@@ -710,7 +710,7 @@ async function stab(id){const{data:rs}=await SB.from("runs").select("id,join_cod
 // ----- Teacher: import
 const IMP_UP='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
 IMP_FILE='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
-function imp(){VIEW="t";EX=null;page("import",`<div class="hd"><div><small class="eyebrow">STEP 1 · SOURCE</small><h1>Import exam</h1></div></div><div class="card impc"><p class="hint">Choose the .json file prepared from your Word exam. It is checked here before anything is saved.</p><label class="drop" id="dz" for="jf"><span class="di">${IMP_UP}</span><b id="dzt">Drop your .json file here</b><small id="dzs">or click to browse · .json only</small><input type="file" id="jf" accept=".json,application/json" onchange="impFile(this)"></label><ol class="isteps"><li>Prepare the .json file from your Word exam</li><li>Drop it here. It is checked instantly</li><li>Set a time limit, then import</li></ol></div><div id="imp"></div>`)}
+function imp(){VIEW="t";EX=null;page("library",`<div class="hd"><div><small class="eyebrow">STEP 1 · SOURCE</small><h1>Import exam</h1></div></div><div class="card impc"><p class="hint">Choose the .json file prepared from your Word exam. It is checked here before anything is saved.</p><label class="drop" id="dz" for="jf"><span class="di">${IMP_UP}</span><b id="dzt">Drop your .json file here</b><small id="dzs">or click to browse · .json only</small><input type="file" id="jf" accept=".json,application/json" onchange="impFile(this)"></label><ol class="isteps"><li>Prepare the .json file from your Word exam</li><li>Drop it here. It is checked instantly</li><li>Set a time limit, then import</li></ol></div><div id="imp"></div>`)}
 function impErr(m){const o=$("#imp");if(o)o.innerHTML='<div class="card impr"><p class="badc" style="margin:0">'+esc(m)+'</p></div>';const z=$("#dz");if(z)z.classList.remove("done")}
 function impFile(inp){const f=inp.files[0];if(f)impRead(f)}
 function impRead(f){if(!f)return;if(!/\.json$/i.test(f.name)&&f.type!=="application/json"){impErr("Please choose a .json file.");return}
@@ -1073,8 +1073,8 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;
  document.querySelectorAll(".hero h2").forEach(h=>h.closest(".hero").classList.toggle("wait",/Waiting|Submitting/.test(h.textContent)))})}).observe(A,{childList:true,subtree:true});
 
 /* 5) Điều hướng: không nháy skeleton, không vẽ trùng, bỏ kết quả "đến muộn" khi bấm qua lại nhanh */
-const IDS=()=>VIEW=="t"?["overview","library","import","challenges","flash"]:["overview","flash"];
-const RT_={teacher:"overview",home:"overview",lib:"library",testv:"library",chl:"challenges",runv:"challenges",attv:"challenges",imp:"import",aud:"library",qed:"library"};
+const IDS=()=>VIEW=="t"?["overview","library","challenges","classes","flash"]:["overview","flash"];
+const RT_={teacher:"overview",home:"overview",lib:"library",testv:"library",chl:"challenges",runv:"challenges",attv:"challenges",imp:"library",aud:"library",qed:"library"};
 let INF=null,NT=0,SKT=0,LDT=0;
 Object.keys(RT_).forEach(n=>{const o=window[n];if(typeof o!="function")return;
  window[n]=function(...a){const t=++NT;INF={a:RT_[n],t,ts:Date.now()};const done=()=>{if(INF&&INF.t===t)INF=null};let r;
@@ -1369,6 +1369,150 @@ async function delRunGo(){const ids=DELQ.slice(),g=$("#delgo");if(g){g.disabled=
  if(err)toast(err=="off"?"Delete is not enabled in the database yet. Run delete_run.sql once in Supabase (SQL Editor).":err,true);
  if(ok)toast("Deleted "+ok+" challenge"+(ok>1?"s":""));
  chl()}
+</script>
+<style id="classes-css">
+.cl-meta{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.cl-arc{margin-top:18px}.cl-arc summary{cursor:pointer}
+.cl-code{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cl-code .grow{flex:1 1 240px;min-width:0}
+.cl-big{font-size:26px;letter-spacing:.12em;color:var(--pri)}
+.cl-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--pri);font-weight:700;font-size:13px;flex:none}
+.cl-as{padding:4px 0 12px;border-bottom:1px solid var(--line)}.cl-as:last-child{border-bottom:0}
+.cl-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin:2px 12px 0}
+.cl-bar i{display:block;height:100%}.cl-bar .s{background:var(--sf,#4cc57a)}.cl-bar .p{background:var(--y)}
+.cl-cnt{padding:6px 12px 0}
+.cl-who{margin:10px 12px 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.cl-who h4{margin:10px 0 6px;font-size:12px;letter-spacing:.08em;color:var(--mut)}.cl-who h4:first-child{margin-top:0}
+.cl-names{display:flex;flex-wrap:wrap;gap:6px}.cl-names span{padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.cl-gb{overflow:auto;padding:0}
+.cl-gb table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.cl-gb th,.cl-gb td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.cl-gb th{font-size:12px;color:var(--mut);font-weight:700;max-width:150px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.cl-gb th:first-child,.cl-gb td:first-child{position:sticky;left:0;background:var(--card);text-align:left;z-index:1;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.cl-gb tr:last-child td{border-bottom:0}
+.cl-late{display:block;font-size:10.5px;color:var(--sw,#e5484d)}
+.cl-pick{margin:14px 0 4px}.cl-chks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}.cl-chks label{display:flex;align-items:center;gap:6px;font-size:14.5px}
+.cl-pick input[type=text]{width:100%}
+.cl-ctl{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cl-chip{display:inline-flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:99px;background:var(--tint);color:var(--pri);font-size:13.5px;font-weight:600}
+.cl-x{border:0;background:none;color:inherit;cursor:pointer;font-size:17px;line-height:1;padding:0 6px}
+.cl-runs{max-height:46vh;overflow:auto}
+.cl-set label{display:block;margin-bottom:12px}.cl-set input{width:100%}
+.asg{gap:10px}.asg .grow{min-width:0}.asg-note{display:block;margin-top:3px;color:var(--ink);font-style:italic}
+.asg-cls{padding:8px 12px 6px;border-bottom:1px solid var(--line)}.asg-past summary{cursor:pointer;padding:10px 12px}
+.hd2 [data-role="cls-join"]{margin-left:auto}
+.tabs [data-role^="cl-tab"]{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:860px){.asg .btn{margin-left:auto}.cl-code .btn{flex:1 1 auto}#clb .row>.grow{flex:1 1 0}.tabs [data-role^="cl-tab"]{padding-left:10px;padding-right:10px;flex:1 1 auto}.cl-bar,.cl-cnt{margin-left:8px;margin-right:8px;padding-left:0}.cl-who{margin:10px 4px 0}}
+</style>
+<script id="classes-js">
+// ===== Classes: rosters, assignments, who has not started, gradebook. Needs sql/19_classes.sql =====
+let CLS=null,CTAB="students",CLG=null,CLPRE=null,RCL={},RCLADD=null,CLLIST=null;
+TRN.push("classes","classv");
+const clMiss=e=>/could not find the function|PGRST202|does not exist/i.test(String(e&&e.message||"")+String(e&&e.code||""));
+function clErr(r){if(!r.error)return false;toast(clMiss(r.error)?"Classes are not set up yet: run sql/19_classes.sql once in Supabase (SQL Editor).":r.error.message,true);return true}
+function clRoute(n,a){try{if(U&&PR&&PR.role!="student")localStorage.setItem("route:"+U.id,JSON.stringify({n,a}))}catch(e){}}
+const clWhen=d=>d?new Date(d).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):"";
+const clPct=p=>p==null?"":`<span class="pill ${p>=80?"hi":p>=50?"md":"lo"}">${Math.round(p)}%</span>`;
+const clIni=n=>String(n||"?").trim().split(/\s+/).slice(-2).map(w=>w[0]).join("").toUpperCase();
+const clS=(n,w)=>n+" "+w+(n==1?"":w.endsWith("s")?"es":"s");
+
+// ----- list
+async function classes(){VIEW="t";clRoute("classes",[]);const r=await SB.rpc("my_classes");
+ const H=`<div class="hd"><div><small class="eyebrow">YOUR STUDENTS</small><h1>Classes</h1></div><span><button class="btn pri" data-role="cl-new" onclick="clNew()">+ New class</button></span></div>`;
+ if(r.error){if(clMiss(r.error))return page("classes",H+`<div class="card"><b>Classes are not set up yet.</b><p class="hint">Run <span class="mono">sql/19_classes.sql</span> once in Supabase → SQL Editor, then reload this page.</p></div>`);return toast(r.error.message,true)}
+ const L=(r.data&&r.data.teaching)||[],act=L.filter(c=>!c.archived),arc=L.filter(c=>c.archived);CLLIST=L;
+ const card=c=>`<div class="rcard" data-role="cl-open" onclick="classv('${c.id}')"><div class="top2"><b>${esc(c.name)}</b><b class="mono">${esc(c.join_code)}</b></div><div class="hint">${clS(c.students,"student")}${c.invited?` · ${c.invited} invited`:""}</div><div class="cl-meta">${c.open?`<span class="pill st-open">${c.open} open</span>`:""}<span class="hint">${clS(c.assignments,"assignment")}</span></div></div>`;
+ page("classes",H+(act.length?`<div class="grid">${act.map(card).join("")}</div>`:`<div class="card empty">No classes yet. Create one, then add students by email or share its class code.</div>`)+(arc.length?`<details class="cl-arc"><summary class="hint">Archived classes (${arc.length})</summary><div class="grid" style="margin-top:10px">${arc.map(card).join("")}</div></details>`:""))}
+function clNew(){modal(`<h2 style="margin:0">New class</h2><p class="hint">For example “10A1 chuyên Anh 2027–2028”.</p><input id="cl_n" type="text" maxlength="120" style="width:100%" placeholder="Class name" onkeydown="if(event.key=='Enter')clNewGo()"><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cl-new-go" onclick="clNewGo()">Create class</button></div>`);setTimeout(()=>{const i=$("#cl_n");if(i)i.focus()},50)}
+async function clNewGo(){const n=($("#cl_n").value||"").trim();if(!n)return toast("Give the class a name",true);const r=await SB.rpc("create_class",{p_name:n});if(clErr(r))return;mclose();CTAB="students";classv(r.data)}
+
+// ----- one class
+async function classv(id,tab){VIEW="t";if(tab)CTAB=tab;clRoute("classv",[id]);const r=await SB.rpc("class_roster",{p_class:id});if(clErr(r))return classes();CLS=r.data;CLS.id=id;
+ const c=CLS,t=CTAB,n=c.students.length;
+ page("classes",`<div class="hd"><div><small class="eyebrow"><a class="lk" onclick="classes()">← CLASSES</a></small><h1>${esc(c.name)}${c.archived?' <span class="pill">archived</span>':""}</h1><div class="hint">${clS(n,"student")}${c.invites.length?` · ${c.invites.length} invited`:""} · class code <b class="mono">${esc(c.join_code)}</b></div></div><span><button class="btn" data-role="cl-invite" onclick="clInvite()">+ Add students</button><button class="btn pri" data-role="cl-assign" onclick="clAssign()">+ Assign a test</button><button class="btn" data-role="cl-settings" title="Class settings" onclick="clSet()">⚙ Settings</button></span></div>
+ <div class="tabs">${[["students","Students"],["assign","Assignments"],["grades","Gradebook"]].map(([k,l])=>`<button class="tab ${t==k?"on":""}" data-role="cl-tab-${k}" onclick="classv('${id}','${k}')">${l}</button>`).join("")}</div>
+ <div id="clb">${t=="students"?clStudents():'<div class="card"><p class="hint">Loading…</p></div>'}</div>`);
+ if(t=="assign")clAssignTab();else if(t=="grades")clGrades()}
+function clStudents(){const c=CLS,S=c.students,I=c.invites;
+ return `<div class="card cl-code"><div class="grow"><b>Class code</b><div class="hint">Students sign in with Google and enter this code (or open the link) to join. Students you add by email join automatically.</div></div><b class="mono cl-big">${esc(c.join_code)}</b><button class="btn" data-role="cl-copy-code" onclick="cp('${esc(c.join_code)}')">Copy code</button><button class="btn" data-role="cl-copy-link" onclick="cp(location.origin+location.pathname+'?class=${esc(c.join_code)}')">Copy link</button></div>
+ <div class="card" style="padding:6px 8px;margin-top:14px">${S.map(s=>`<div class="row" style="cursor:default"><span class="cl-av">${esc(clIni(s.name))}</span><span class="grow"><b>${esc(s.name)}</b><div class="hint">${esc(s.email||"")}${s.last_seen?" · active "+new Date(s.last_seen).toLocaleDateString():""}</div></span><span class="hint">${s.done}/${c.assignments} done</span><button class="btn" title="Remove from class" data-role="cl-rm" data-n="${esc(s.name)}" onclick="clRm('${s.id}',null,this.dataset.n)">✕</button></div>`).join("")}${I.map(e=>`<div class="row" style="cursor:default"><span class="cl-av">✉</span><span class="grow"><b>${esc(e)}</b><div class="hint">Invited · joins the first time they sign in</div></span><button class="btn" title="Cancel invite" data-role="cl-uninvite" data-e="${esc(e)}" onclick="clRm(null,this.dataset.e,this.dataset.e)">✕</button></div>`).join("")}${S.length||I.length?"":'<p class="hint" style="padding:12px">No students yet. Use “+ Add students”.</p>'}</div>`}
+async function clRm(pid,email,label){if(!confirm("Remove "+label+" from "+CLS.name+"? Their past work and scores are kept."))return;const r=await SB.rpc("remove_student",{p_class:CLS.id,p_profile:pid,p_email:email});if(clErr(r))return;classv(CLS.id)}
+function clInvite(){modal(`<h2 style="margin:0">Add students</h2><p class="hint">Paste the students’ Google emails, separated by commas, spaces or new lines. Students who have signed in before are added now; the others join the first time they sign in.</p><textarea id="cl_em" rows="7" style="width:100%" placeholder="anh.nguyen@gmail.com&#10;khoi.tran@gmail.com"></textarea><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cl-invite-go" onclick="clInviteGo()">Add</button></div>`);setTimeout(()=>{const i=$("#cl_em");if(i)i.focus()},50)}
+async function clInviteGo(){const v=$("#cl_em").value;if(!v.trim())return toast("Paste at least one email",true);const r=await SB.rpc("invite_students",{p_class:CLS.id,p_emails:v});if(clErr(r))return;const d=r.data||{};mclose();toast(`${d.added||0} added · ${d.invited||0} invited${d.skipped?` · ${d.skipped} not an email`:""}`,!!d.skipped&&!d.added&&!d.invited);classv(CLS.id,"students")}
+function clSet(){const c=CLS;modal(`<h2 style="margin:0 0 12px">Class settings</h2><div class="cl-set"><label>Name<input id="cl_rn" type="text" maxlength="120" value="${esc(c.name)}"></label></div><div class="acts" style="justify-content:flex-start"><button class="btn pri" data-role="cl-rename" onclick="clUpd({p_name:$('#cl_rn').value})">Save name</button></div><p class="hint" style="margin-top:18px"><b>Class code ${esc(c.join_code)}</b> · make a new one if the old code was shared too widely. Students already in the class stay.</p><div class="acts" style="justify-content:flex-start"><button class="btn" data-role="cl-newcode" onclick="clUpd({p_new_code:true})">New class code</button></div><p class="hint" style="margin-top:18px">${c.archived?"This class is archived: students no longer see it or its assignments.":"Archive a class at the end of the year. Students stop seeing it; results are kept."}</p><div class="acts" style="justify-content:flex-start"><button class="btn ${c.archived?"":"dng"}" data-role="cl-archive" onclick="clUpd({p_archived:${!c.archived}})">${c.archived?"Restore class":"Archive class"}</button></div>`)}
+async function clUpd(o){if(o.p_name!=null&&!o.p_name.trim())return toast("Give the class a name",true);const r=await SB.rpc("update_class",Object.assign({p_class:CLS.id},o));if(clErr(r))return;mclose();toast("Saved");classv(CLS.id)}
+
+// ----- assignments tab
+async function clAssignTab(){const id=CLS.id,r=await SB.rpc("class_assignments",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}const L=r.data||[];
+ e.innerHTML=L.length?`<div class="card" style="padding:6px 8px">${L.map(a=>{const n=a.students||0,s=a.submitted||0,p=a.in_progress||0,ns=Math.max(0,n-s-p),over=a.due_at&&new Date(a.due_at)<new Date();
+  return `<div class="cl-as"><div class="row" style="cursor:pointer" data-role="cl-who" onclick="clWho('${a.run_id}')"><span class="grow"><b>${esc(a.title)}</b><div class="hint"><span class="pill st-${a.status}">${stl(a)}</span> ${a.due_at?(over?"was due ":"due ")+clWhen(a.due_at):"no due date"}${a.note?" · "+esc(a.note):""}</div></span>${clPct(a.avg)}</div><div class="cl-bar"><i class="s" style="width:${n?s/n*100:0}%"></i><i class="p" style="width:${n?p/n*100:0}%"></i></div><div class="hint cl-cnt">${s}/${n} submitted · ${p} in progress · <b class="${ns?"badc":""}">${ns} not started</b>${a.late?` · ${a.late} late`:""}</div><div class="cl-who" id="who_${a.run_id}" hidden></div></div>`}).join("")}</div>`:`<div class="card empty">Nothing assigned yet. Use “+ Assign a test”.</div>`}
+async function clWho(run){const box=$("#who_"+run);if(!box)return;if(!box.hidden){box.hidden=true;return}box.hidden=false;box.innerHTML='<span class="hint">Loading…</span>';
+ const r=await SB.rpc("assignment_status",{p_class:CLS.id,p_run:run});if(r.error){box.innerHTML=`<span class="badc">${esc(r.error.message)}</span>`;return}
+ const L=r.data||[],g=k=>L.filter(x=>x.state==k),ns=g("not_started"),ip=g("in_progress"),sb=g("submitted"),nm=x=>`<span>${esc(x.name)}</span>`;box._ns=ns.map(x=>x.name);
+ box.innerHTML=`${ns.length?`<h4>NOT STARTED (${ns.length})</h4><div class="cl-names">${ns.map(nm).join("")}</div>`:""}${ip.length?`<h4>IN PROGRESS (${ip.length})</h4><div class="cl-names">${ip.map(nm).join("")}</div>`:""}${sb.length?`<h4>SUBMITTED (${sb.length})</h4><div class="cl-names">${sb.map(x=>`<span>${esc(x.name)}${x.pct!=null?" · "+Math.round(x.pct)+"%":""}${x.late?' <b class="badc">late</b>':""}</span>`).join("")}</div>`:""}${L.length?"":'<span class="hint">No students in this class yet.</span>'}
+ <div class="acts" style="margin-top:12px;justify-content:flex-start"><button class="btn" data-role="cl-results" onclick="runv('${run}')">Open results</button><button class="btn" data-role="cl-copy-missing" onclick="clCopyMissing('${run}')" ${ns.length?"":"disabled"}>Copy names not started</button><button class="btn dng" data-role="cl-unassign" onclick="clUnTab('${run}')">Remove from class</button></div>`}
+function clCopyMissing(run){const b=$("#who_"+run),L=(b&&b._ns)||[];navigator.clipboard.writeText(L.join("\n")).then(()=>toast("Copied "+clS(L.length,"name")))}
+async function clUnTab(run){if(!confirm("Remove this assignment from "+CLS.name+"? The challenge and its results are kept."))return;const r=await SB.rpc("unassign_run",{p_run:run,p_class:CLS.id});if(clErr(r))return;clAssignTab()}
+
+// ----- assign from the class page
+async function clAssign(){const id=CLS.id,[{data:rs},ca]=await Promise.all([SB.from("runs").select("id,join_code,mode,status,created_at,title:snapshot->>title").neq("status","ended").order("created_at",{ascending:false}).limit(60),SB.rpc("class_assignments",{p_class:id})]);
+ const have=new Set((ca.data||[]).map(a=>a.run_id)),L=(rs||[]).filter(r=>!have.has(r.id));
+ modal(`<h2 style="margin:0">Assign to ${esc(CLS.name)}</h2><p class="hint">Pick challenges that are still running, or make a new one. Students of this class can open them without a code.</p><div class="card cl-runs" style="padding:6px 8px">${L.map(r=>`<label class="row" style="cursor:pointer"><input type="checkbox" class="clr" value="${r.id}"><span class="grow"><b>${esc(r.title)}</b><div class="hint">${new Date(r.created_at).toLocaleDateString()} · <span class="mono">${esc(r.join_code)}</span></div></span><span class="pill st-${r.status}">${stl(r)}</span></label>`).join("")||'<p class="hint" style="padding:12px">No running challenges. Make a new one.</p>'}</div><input id="clnote2" type="text" maxlength="200" placeholder="Note for students (optional)" style="width:100%;margin-top:10px"><div class="acts"><button class="btn" data-role="cl-newch" onclick="CLPRE='${id}';newch()">+ New challenge</button><button class="btn pri" data-role="cl-assign-go" onclick="clAssignGo()">Assign</button></div>`)}
+async function clAssignGo(){const ids=[...document.querySelectorAll("#modal .clr:checked")].map(x=>x.value),note=$("#clnote2").value;if(!ids.length)return toast("Pick at least one challenge",true);
+ for(const r of ids){const x=await SB.rpc("assign_run",{p_run:r,p_classes:[CLS.id],p_note:note});if(clErr(x))return}mclose();toast("Assigned "+clS(ids.length,"challenge"));classv(CLS.id,"assign")}
+
+// ----- gradebook
+async function clGrades(){const id=CLS.id,r=await SB.rpc("class_gradebook",{p_class:id}),e=$("#clb");if(!e||!CLS||CLS.id!==id)return;if(r.error){e.innerHTML=`<div class="card"><p class="badc">${esc(r.error.message)}</p></div>`;return}
+ const G=CLG=r.data,As=G.assignments||[],Ss=G.students||[];
+ if(!As.length||!Ss.length){e.innerHTML=`<div class="card empty">${!Ss.length?"No students yet.":"Nothing assigned yet."} The gradebook fills in as students submit.</div>`;return}
+ const cell=c=>!c||c.state=="not_started"?'<span class="hint">—</span>':c.state=="in_progress"?'<span class="hint" title="In progress">…</span>':`${c.pct==null?'<span class="hint">✓</span>':clPct(c.pct)}${c.late?'<span class="cl-late">late</span>':""}`;
+ const avg=s=>{const v=As.map(a=>(s.cells[a.run_id]||{}).pct).filter(x=>x!=null).map(Number);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+ e.innerHTML=`<div class="acts" style="justify-content:flex-end;margin:0 0 10px"><button class="btn" data-role="cl-csv" onclick="clCsv()">⇩ Export CSV</button></div><div class="card cl-gb"><table><thead><tr><th>Student</th>${As.map(a=>`<th title="${esc(a.title)}">${esc(a.title)}</th>`).join("")}<th>Average</th></tr></thead><tbody>${Ss.map(s=>`<tr><td><b>${esc(s.name)}</b></td>${As.map(a=>`<td>${cell(s.cells[a.run_id])}</td>`).join("")}<td>${clPct(avg(s))||'<span class="hint">—</span>'}</td></tr>`).join("")}</tbody></table></div><p class="hint">Best submitted attempt per test · — not started · … in progress</p>`}
+function clCsv(){const G=CLG;if(!G)return;const As=G.assignments,q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const rows=[["Student",...As.map(a=>a.title)],...G.students.map(s=>[s.name,...As.map(a=>{const c=s.cells[a.run_id];return !c||c.state=="not_started"?"":c.state=="in_progress"?"in progress":(c.pct==null?"submitted":c.pct)+(c.late?" (late)":"")})])];
+ const b=new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(CLS.name||"class").replace(/[\\/:*?"<>|]+/g," ")+" - gradebook.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+// ----- "Create challenge": optional classes to assign to
+{const _newch=newch;newch=async function(tid){const pre=CLPRE;CLPRE=null;await _newch(tid);if(!$("#nt"))return;const r=await SB.rpc("my_classes");const acts=document.querySelector("#modal .acts");if(r.error||!acts||!$("#nt"))return;
+ const L=((r.data&&r.data.teaching)||[]).filter(c=>!c.archived);if(!L.length)return;const d=document.createElement("div");d.className="cl-pick";
+ d.innerHTML=`<b>Assign to classes</b> <span class="hint">(optional · students of these classes see it without a code)</span><div class="cl-chks">${L.map(c=>`<label><input type="checkbox" class="clk" value="${c.id}" ${pre==c.id?"checked":""}> ${esc(c.name)} <span class="hint">(${c.students})</span></label>`).join("")}</div><input id="clnote" type="text" maxlength="200" placeholder="Note for students (optional)">`;acts.before(d)}}
+{const _mk=mk;mk=async function(id,mode){const cls=[...document.querySelectorAll("#modal .clk:checked")].map(x=>x.value),note=($("#clnote")||{}).value||"";if(!cls.length)return _mk(id,mode);
+ const{data,error}=await SB.rpc("create_run",{p_test:id,p_mode:mode});if(error)return alert(error.message);const a=await SB.rpc("assign_run",{p_run:data.id,p_classes:cls,p_note:note});
+ if(a.error)toast(a.error.message,true);else toast("Assigned to "+clS(cls.length,"class"));mclose();runv(data.id,true)}}
+
+// ----- challenge controls: which classes it is assigned to
+{const _h=ctlHtml;ctlHtml=function(){const h=_h(),id=RD&&RD.r&&RD.r.id,L=id&&RCL[id];if(!id||L===false)return h;
+ const add=RCLADD===id&&CLLIST?CLLIST.filter(c=>!c.archived&&!(L||[]).some(x=>x.id===c.id)):null;
+ return h+`<div class="cl-ctl"><b>Classes</b>${L==null?'<span class="hint">…</span>':L.length?L.map(c=>`<span class="cl-chip">${esc(c.name)}<button class="cl-x" title="Remove from this class" data-role="cl-ctl-un" onclick="clCtlUn('${id}','${c.id}')">×</button></span>`).join(""):'<span class="hint">Not assigned to a class</span>'}
+ ${add?(add.length?`<select id="clsel" class="lopt">${add.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><button class="btn pri" data-role="cl-ctl-go" onclick="clCtlGo('${id}')">Assign</button><button class="btn" onclick="RCLADD=null;rmod()">Cancel</button>`:'<span class="hint">Already in every class.</span>'):`<button class="btn" data-role="cl-ctl-add" onclick="clCtlAdd('${id}')">+ Assign to class</button>`}</div>`}}
+{const _c=ctlm;ctlm=async function(id){RCLADD=null;await _c(id);clCtlLoad(id)}}
+async function clCtlLoad(id){const r=await SB.rpc("run_classes",{p_run:id});RCL[id]=r.error?(clMiss(r.error)?false:[]):(r.data||[]);rmod()}
+async function clCtlAdd(id){const r=await SB.rpc("my_classes");if(clErr(r))return;CLLIST=(r.data&&r.data.teaching)||[];if(!CLLIST.some(c=>!c.archived))return toast("Make a class first under Classes",true);RCLADD=id;rmod()}
+async function clCtlGo(id){const k=$("#clsel")&&$("#clsel").value;if(!k)return;const r=await SB.rpc("assign_run",{p_run:id,p_classes:[k]});if(clErr(r))return;RCLADD=null;toast("Assigned");clCtlLoad(id)}
+async function clCtlUn(id,k){const r=await SB.rpc("unassign_run",{p_run:id,p_class:k});if(clErr(r))return;clCtlLoad(id)}
+
+// ===== Student: "Assigned to you", join a class, ?class=CODE links =====
+{const p=new URLSearchParams(location.search).get("class");if(p)try{sessionStorage.setItem("class",p.toUpperCase().slice(0,6))}catch(e){}}
+function asgDue(d){if(!d)return"";const t=new Date(d),ms=t-Date.now(),h=ms/36e5,tm=t.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ if(ms<0)return`<b class="badc">overdue</b>`;if(h<24&&t.getDate()===new Date().getDate())return`<b class="badc">due today ${tm}</b>`;if(h<48)return`<b class="badc">due tomorrow ${tm}</b>`;
+ return"due "+t.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"})+" "+tm}
+function asgRow(a){const st=a.state,open=a.open,go=st=="in_progress"?`<button class="btn pri" data-role="asg-continue" onclick="window.open('${a.attempt_id}')">Continue</button>`:st=="submitted"?`<button class="btn" data-role="asg-result" onclick="result('${a.attempt_id}')">Result</button>`:open?`<button class="btn pri" data-role="asg-start" onclick="asgStart('${esc(a.join_code)}',this)">${a.mode=="live"?"Join":"Start"}</button>`:"";
+ const pill=st=="submitted"?'<span class="pill hi">Submitted</span>':st=="in_progress"?'<span class="pill st-live">In progress</span>':open?(a.mode=="live"?`<span class="pill st-${a.status}">${a.status=="live"?"Live now":"Waiting room"}</span>`:'<span class="pill">To do</span>'):'<span class="pill lo">Missed</span>';
+ return`<div class="row asg" style="cursor:default"><span class="grow"><b>${esc(a.title)}</b><div class="hint">${esc(a.class)}${a.due_at&&st!="submitted"?" · "+asgDue(a.due_at):""}${a.note?`<span class="asg-note">${esc(a.note)}</span>`:""}</div></span>${pill}${go}</div>`}
+async function asgStart(code,b){if(b)b.disabled=true;const{data,error}=await SB.rpc("join_run",{p_code:code});if(error){if(b)b.disabled=false;return toast(error.message,true)}
+ let aid=data.attempt_id;if(data.mode!="live"){const r=await SB.rpc("start_attempt",{p_run:data.run_id});if(r.error){if(b)b.disabled=false;return toast(r.error.message,true)}aid=r.data}open(aid)}
+async function asgFill(){const h=[...document.querySelectorAll(".mn .hd2 h2")].find(x=>x.textContent.trim()=="Assigned to you");if(!h)return;const hd=h.parentElement,box=hd.nextElementSibling;if(!box)return;
+ if(!hd.querySelector('[data-role="cls-join"]')){hd.insertAdjacentHTML("beforeend",`<button class="btn" data-role="cls-join" onclick="clsJoin()">+ Join a class</button>`)}
+ const[a,c]=await Promise.all([SB.rpc("my_assignments"),SB.rpc("my_classes")]);if(a.error){if(clMiss(a.error)){const j=hd.querySelector('[data-role="cls-join"]');if(j)j.remove()}return}
+ const L=a.data||[],now=L.filter(x=>x.open&&x.state!="submitted"),past=L.filter(x=>!(x.open&&x.state!="submitted")),C=((c.data&&c.data.joined)||[]);if(!box.isConnected)return;
+ box.className="card asg-box";box.style.padding="6px 8px";
+ box.innerHTML=(C.length?`<div class="hint asg-cls">${C.length==1?"Class":"Classes"}: ${C.map(x=>`<b>${esc(x.name)}</b>`).join(", ")}</div>`:"")+
+  (now.length?now.map(asgRow).join(""):`<p class="hint" style="padding:12px">${C.length?"Nothing to do right now. 🎉":"You are not in a class yet. Use “+ Join a class” with the code your teacher gives you."}</p>`)+
+  (past.length?`<details class="asg-past"><summary class="hint">Done and closed (${past.length})</summary>${past.map(asgRow).join("")}</details>`:"")}
+function clsJoin(pre){modal(`<h2 style="margin:0">Join a class</h2><p class="hint">Enter the class code from your teacher.</p><input id="clsc" type="text" maxlength="6" placeholder="ABC123" autocapitalize="characters" value="${esc(pre||"")}" style="width:100%;text-transform:uppercase;letter-spacing:.2em;font-size:20px" onkeydown="if(event.key=='Enter')clsJoinGo()"><div class="acts"><button class="btn" onclick="mclose()">Cancel</button><button class="btn pri" data-role="cls-join-go" onclick="clsJoinGo()">Join</button></div>`);setTimeout(()=>{const i=$("#clsc");if(i)i.focus()},50)}
+async function clsJoinGo(code){const c=(code||($("#clsc")||{}).value||"").trim().toUpperCase();if(!c)return toast("Enter the class code",true);const r=await SB.rpc("join_class",{p_code:c});if(clErr(r))return;mclose();toast("You joined "+r.data.name);asgFill()}
+{const _home=home;home=async function(...a){const r=await _home.apply(this,a);let c="";try{c=sessionStorage.getItem("class")||""}catch(e){}
+ if(c&&U&&!U.is_anonymous){try{sessionStorage.removeItem("class");history.replaceState(null,"",location.pathname)}catch(e){}const j=await SB.rpc("join_class",{p_code:c});if(j.error)toast(clMiss(j.error)?"Classes are not set up yet.":j.error.message,true);else toast("You joined "+j.data.name)}
+ asgFill();return r}}
 </script>
 <style id="flash-css">
 .fc-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
