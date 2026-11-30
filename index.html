@@ -1993,7 +1993,7 @@ const DX = (() => {
     }
     function pushTable(rs) {
       // Answer-key grids: a row "Câu/Question | 1 | 2 …" followed by "Chọn/Answer | A | B …"
-      const plain = c => strip(c.join(' ')).trim();
+      const plain = c => strip(c.join(' ')).trim(), tbl = (pushTable.n = (pushTable.n || 0) + 1);
       for (let i = 0; i < rs.length; i++) {
         const h = rs[i].map(plain), a = rs[i + 1] && rs[i + 1].map(plain);
         const hn = h.slice(1).filter(x => x);
@@ -2001,13 +2001,13 @@ const DX = (() => {
           let ans = a.slice(1).filter(x => x && !/in any order/i.test(x));
           // "Chọn | (in any order)" on its own row, answers on the next row
           if (!ans.length && rs[i + 2]) { ans = rs[i + 2].map(plain).filter(x => x && !/in any order/i.test(x)); i++; }
-          hn.forEach((num, k) => out.push({ t: num + '. ' + (ans[k] || ''), table: true, keyGrid: true }));
+          hn.forEach((num, k) => out.push({ t: num + '. ' + (ans[k] || ''), table: true, keyGrid: true, tbl }));
           i++; continue;
         }
         const cells = rs[i].map(c => c.filter(x => x.trim() !== '').join('\n'));
         const filled = cells.filter(c => c.trim());
-        if (filled.length > 1 && !filled.some(c => c.includes('\n'))) out.push({ t: filled.join('\t'), table: true });
-        else for (const c of filled) for (const l of c.split('\n')) out.push({ t: l, table: true });
+        if (filled.length > 1 && !filled.some(c => c.includes('\n'))) out.push({ t: filled.join('\t'), table: true, tbl });
+        else for (const c of filled) for (const l of c.split('\n')) out.push({ t: l, table: true, tbl });
       }
     }
     return out;
@@ -2022,7 +2022,10 @@ const DX = (() => {
   const SEC = /^(Part|Section|Task|Exercise)\s+([0-9]{1,2}|[A-Z])\b\s*[.:)\-–]?\s*(.*)$/i;
   const PASS = /^(Passage|Text)\s+([A-Z0-9]{1,2})\s*[.:]?\s*$/i;
   const KEYHEAD = /^(answer key|answers|key|đáp án|hướng dẫn chấm)\b/i;
-  const INSTR = /\b(choose|read|complete|write|fill|mark|answer|decide|listen|use the word|identify|underline|correct|supply|rewrite|for questions?|for each|look at|think of|match|form)\b/i;
+  // part heading without a Roman numeral: "LISTENING (15 pts) You will listen…", "WORD FORMS (40 pts)"
+  const CAPH = /^([A-Z][A-Z &\-–\/']{3,60}?)\s*\(\s*(\d+)\s*(?:pts?|points?|marks?|điểm)\s*\)\s*[.:]?\s*(.*)$/;
+  const isCapHead = p => { const m = p.match(CAPH); return m && /[A-Z]{3}/.test(m[1]) && !/^(PART|SECTION|TASK)\b/.test(m[1]) ? m : null; };
+  const INSTR = /\b(choose|read|complete|write|fill|mark|answer|give answers?|decide|listen|use the word|identify|underline|correct|supply|rewrite|for questions?|for each|look at|think of|match|form)\b/i;
   const QLINE = /^(?:question\s+)?(\d{1,3})\s*[.):]\s*(.*)$/i;
   const gapRe = () => /\(\s*(\d{1,3})\s*\)\s*_{2,}|_{2,}\s*\(\s*(\d{1,3})\s*\)|\(\s*(\d{1,3})\s*\)(?=\s*[_…]{0,1}\s*[.,;:]?\s)/g;
   /** "A. x  B. y" → {before, opts:[{key,text}]} when the letters run A, B, C… */
@@ -2041,9 +2044,19 @@ const DX = (() => {
 
   function parse(L, fileName) {
     const warnings = [], W = m => warnings.push(m);
-    const rows = L.map(l => ({ ...l, t: String(l.t || '').replace(/ /g, ' '), p: strip(l.t).replace(/ /g, ' ').trim() }));
+    let rows = L.map(l => ({ ...l, t: String(l.t || '').replace(/ /g, ' '), p: strip(l.t).replace(/ /g, ' ').trim() }));
+    // a "structure of the test" grid (SECTION | PART | Type of questions | Num. of quest. | SCORE) is not part of the paper
+    const structT = new Set(rows.filter(r => r.tbl && /type of questions|num\.? of quest/i.test(r.p)).map(r => r.tbl));
+    rows = rows.filter(r => !(r.tbl && structT.has(r.tbl)));
+    // only one copy of the paper: stop at "THE END OF THE TEST" unless an answer key comes after it
+    const endAt = rows.findIndex(r => /^(the end( of the (test|exam|paper))?|hết|[-–—]+\s*hết\s*[-–—]+)\.?$/i.test(r.p));
+    if (endAt >= 0) {
+      const after = rows.slice(endAt + 1), k = after.findIndex(r => r.keyGrid || KEYHEAD.test(r.p));
+      if (k < 0 && after.some(r => r.p)) W('Everything after "' + rows[endAt].p + '" was ignored (it looks like a second copy of the paper).');
+      rows = rows.slice(0, endAt).concat(k >= 0 ? after.slice(k) : []);
+    }
     // where the answer key starts: a heading "ANSWER KEY…", the first part heading repeated, or an answer grid
-    const firstPart = rows.findIndex(r => PART.test(r.p) && upperRatio(r.p) > 0.6);
+    const firstPart = rows.findIndex(r => (PART.test(r.p) && upperRatio(r.p) > 0.6) || (!r.table && isCapHead(r.p)));
     let keyAt = rows.findIndex((r, i) => i > firstPart && firstPart >= 0 && KEYHEAD.test(r.p) && upperRatio(r.p) > 0.5);
     if (keyAt < 0 && firstPart >= 0) { const h = rows[firstPart].p.toLowerCase(); keyAt = rows.findIndex((r, i) => i > firstPart + 3 && r.p.toLowerCase() === h); }
     const grid = rows.findIndex(r => r.keyGrid);
@@ -2052,10 +2065,14 @@ const DX = (() => {
     const body = rows.slice(0, keyAt), keyRows = rows.slice(keyAt);
 
     // title from the heading block
-    const headEnd = body.findIndex(r => (PART.test(r.p) && upperRatio(r.p) > 0.6) || SEC.test(r.p));
+    const headEnd = body.findIndex(r => (PART.test(r.p) && upperRatio(r.p) > 0.6) || SEC.test(r.p) || (!r.table && isCapHead(r.p)));
     const head = body.slice(0, headEnd < 0 ? 0 : headEnd).map(r => r.p.replace(/^[–—\-\s]+|[–—\-\s]+$/g, '')).filter(x => x && !/^_+$/.test(x));
     let title = head.find(x => /\b(test|exam|practice)\b/i.test(x)) || '';
     if (title && title.length < 22) { const nx = head[head.indexOf(title) + 1]; if (nx && /\d{4}/.test(nx) && nx.length < 30) title += ' ' + nx; }
+    if (!title) { // Vietnamese heading block: "CUỘC THI OLYMPIC … – NĂM HỌC 2024-2025 – MÔN: TIẾNG ANH – KHỐI: 10"
+      const vt = head.find(x => /(cuộc thi|kỳ thi|kì thi|đề thi|đề kiểm tra|kiểm tra|olympic)/i.test(x) && !/^đề (thi )?chính thức$/i.test(x) && !/^\(?đề gồm/i.test(x));
+      if (vt) title = [vt, head.find(x => /năm học\s*\d{4}/i.test(x) && x !== vt), head.find(x => /^môn\b|^môn:/i.test(x) && x !== vt)].filter(Boolean).map(x => x.replace(/\(.*?\)/g, '').trim()).join(' – ');
+    }
     title = tidy(title).replace(/^[–—-]\s*|\s*[–—-]$/g, '') || String(fileName || 'Imported exam').replace(/\.docx$/i, '');
 
     // ---- structure: parts → sections (raw lines) ----
@@ -2067,6 +2084,9 @@ const DX = (() => {
       if (!r.p) { if (sec) sec.lines.push(r); continue; }
       const pm = r.p.match(PART);
       if (pm && upperRatio(pm[2]) > 0.6 && !QLINE.test(r.p) && !r.table) { newPart(r.p); continue; }
+      // "LISTENING (15 pts) You will listen…": a part; the words after the points are a note for its first section
+      const ch = !r.table && isCapHead(r.p);
+      if (ch) { newPart(ch[1].trim() + ' (' + ch[2] + ' pts)'); part.note = tidy(ch[3]); continue; }
       const sm = r.p.match(SEC);
       if (sm && !r.table && r.p.length < 700 && !QLINE.test(r.p)) {
         const rest = tidy(sm[3]).replace(/^\((\d+)\s*(points?|pts)\)\s*$/i, '');
@@ -2076,12 +2096,19 @@ const DX = (() => {
         continue;
       }
       const ps = r.p.match(PASS);
-      if (ps) { const base = secBase || (sec && sec.title) || 'Section'; const ins = sec ? sec.instr.slice() : []; newSec(base + ' – ' + ps[1][0].toUpperCase() + ps[1].slice(1).toLowerCase() + ' ' + ps[2]); sec.instr = ins; continue; }
-      if (!sec) {
-        // a part without "Part 1 / Part A" headings: name its section after the part ("IV. WORD FORMS: SUPPLY…" → "Word forms")
-        const t = part && part.title ? part.title.replace(/^(?:PART\s+)?[IVX]{1,4}\s*[.:)]\s*/i, '').split(/[:(.]/)[0].trim() : '';
-        newSec(t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : 'Section');
+      if (ps) { const base = secBase || (sec && sec.title.split(' – ')[0]) || 'Section'; const ins = sec ? sec.instr.slice() : []; newSec(base + ' – ' + ps[1][0].toUpperCase() + ps[1].slice(1).toLowerCase() + ' ' + ps[2]); sec.instr = ins; continue; }
+      // a part without "Part 1 / Part A" headings: name its section after the part ("IV. WORD FORMS: SUPPLY…" → "Word forms")
+      const partName = () => { const t = part && part.title ? part.title.replace(/^(?:PART\s+)?[IVX]{1,4}\s*[.:)]\s*/i, '').split(/[:(.]/)[0].trim() : ''; return t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : 'Section'; };
+      // "A. Fill in the blank…" / "B. Put the words given…": a sub-section, not option A / B
+      const sub = !r.table && r.p.match(/^([A-H])[.)]\s+(.{25,})$/);
+      if (sub && INSTR.test(sub[2]) && sub[2].split(/\s+/).length >= 6 && !(splitOpts(r.p) && splitOpts(r.p).opts.length > 1)) {
+        const prev = sec && [...sec.lines].reverse().find(x => x.p);
+        // option A always follows a question line; sub-section B, C… only right after sub-section A, B… of this part
+        const fits = sub[1] === 'A' ? !prev || !QLINE.test(prev.p)
+          : !!sec && sec.title.endsWith(' – ' + String.fromCharCode(sub[1].charCodeAt(0) - 1)) && !(prev && /^\(?[A-L]\s*[.)]\s/.test(prev.p));
+        if (fits) { newSec((sec ? sec.title.split(' – ')[0] : partName()) + ' – ' + sub[1], sub[2]); continue; }
       }
+      if (!sec) newSec(partName());
       // an instruction line after questions starts a new group (same title)
       const hasGap = s => { const re = gapRe(); let m; while ((m = re.exec(s))) if (+(m[1] || m[2] || m[3]) > 0) return true; return false; }; // "(0)" = worked example
       const isInstr = INSTR.test(r.p) && !QLINE.test(r.p) && !hasGap(r.p) && r.p.length < 400 && !splitOpts(r.p);
@@ -2107,14 +2134,32 @@ const DX = (() => {
       // "IV. WORD FORMS: SUPPLY THE APPROPRIATE FORMS…" — no instruction line of its own: use the part title after ":"
       let instr = tidy(strip(S.instr.join(' ')));
       if (!instr && /:/.test(P.title)) { const t = P.title.split(':').slice(1).join(':').replace(/\(\s*\d+\s*(points?|pts)\s*\)\.?\s*$/i, '').trim(); if (t) instr = t[0] + t.slice(1).toLowerCase(); }
+      // "LISTENING (15 pts) You will listen to…": the note goes before the first section's own instruction
+      if (P.note && S === P.sections[0]) instr = tidy(P.note + (instr ? ' ' + instr : ''));
       const ls = S.lines.filter(r => r.p !== '');
       if (!ls.length) return null;
       const OS = { title: S.title, instruction: instr, questions: [] };
       const qIdx = ls.map((r, i) => (QLINE.test(r.p) ? i : -1)).filter(i => i >= 0);
-      const passageLines = ls.filter(r => !QLINE.test(r.p) && !splitOpts(r.p));
+      // a row of words to use (tab-separated, no numbers, no gaps): "deprive  strong  alter  know …"
+      const bankRows = ls.filter(r => !QLINE.test(r.p) && !/_{2,}|\(\s*\d/.test(r.p) && (() => { const w = r.p.split(/\t+|\s{2,}/).map(x => x.trim()).filter(Boolean); return w.length >= 4 && w.every(x => /^[A-Za-z][A-Za-z\-']*$/.test(x)); })());
+      const passageLines = ls.filter(r => !QLINE.test(r.p) && !splitOpts(r.p) && !bankRows.includes(r));
       const gapNums = [];
       for (const r of passageLines) { let m; const re = gapRe(); while ((m = re.exec(r.p))) { const g = +(m[1] || m[2] || m[3]); if (g > 0) gapNums.push(g); } } // (0) is the worked example
-      const optOnlyRows = ls.filter(r => { const q = r.p.match(QLINE), s = splitOpts(q ? q[2] : r.p); return s && !tidy(strip(s.before)) && s.opts.length >= 3; });
+      // option groups for a cloze: "6. A. long option" then "B. …", "C. …", "D. …" on the next lines (or all on one line)
+      const groups = [], grouped = new Set();
+      for (let i = 0; i < ls.length; i++) {
+        const q = ls[i].p.match(QLINE), s = splitOpts(q ? q[2] : ls[i].p);
+        if (!s || tidy(strip(s.before)) || (!q && s.opts.length < 3)) continue;
+        const g = { row: ls[i], opts: s.opts.slice(), rows: [ls[i]] };
+        for (let j = i + 1; q && j < ls.length && g.opts.length < 8; j++) {
+          const c = QLINE.test(ls[j].p) ? null : splitOpts(ls[j].p, String.fromCharCode(65 + g.opts.length));
+          if (!c || tidy(strip(c.before))) break;
+          g.opts.push(...c.opts); g.rows.push(ls[j]);
+        }
+        if (g.opts.length < 3) continue;
+        groups.push(g); g.rows.forEach(r => grouped.add(r)); i += g.rows.length - 1;
+      }
+      const optOnlyRows = groups.map(g => g.row);
       const singleOpt = ls.filter(r => { const s = splitOpts(r.p); return s && s.opts.length === 1 && !QLINE.test(r.p); });
       const isErr = /mistake|error|incorrect/i.test(instr + ' ' + P.title + ' ' + S.title);
       // fix gap numbers that break the sequence, e.g. "(7)" between 66 and 68
@@ -2144,10 +2189,9 @@ const DX = (() => {
         const extracts = ls.filter(r => /^\s*\(?([A-L])\s*[.)]\s+\S/.test(r.p) && !(splitOpts(r.p) && splitOpts(r.p).opts.length > 1));
         if (optOnlyRows.length >= Math.max(2, gapNums.length * 0.6)) { // cloze with A–D options
           OS.passage_md = gapText(paraJoin(textRows), n => '___' + n + '___');
-          optOnlyRows.forEach((r, k) => {
-            const qm = r.p.match(QLINE), n = qm ? +qm[1] : gapNums[k];
-            const s = splitOpts(qm ? qm[2] : r.t.replace(/^\s*\**\s*\d{1,3}\s*[.):]\s*\**/, ''));
-            const q = { title: String(n), type: 'mcq', skill, points: 1, content: { prompt: `Choose the word that best fits gap (${n}).`, options: s.opts.map(o => ({ key: o.key, text: tidy(strip(o.text)) })) } };
+          groups.forEach((g, k) => {
+            const qm = g.row.p.match(QLINE), n = qm ? +qm[1] : gapNums[k];
+            const q = { title: String(n), type: 'mcq', skill, points: 1, content: { prompt: `Choose the ${g.opts.some(o => strip(o.text).split(/\s+/).length > 4) ? 'option' : 'word'} that best fits gap (${n}).`, options: g.opts.map(o => ({ key: o.key, text: tidy(strip(o.text)) })) } };
             OS.questions.push(q); addSlot(n, q, 'mcq', OS);
           });
           if (optOnlyRows.length !== gapNums.length) W(`${S.title}: ${gapNums.length} gaps but ${optOnlyRows.length} option rows — check this part.`);
@@ -2167,6 +2211,7 @@ const DX = (() => {
         const numW = { one: 1, two: 2, three: 3, four: 4, five: 5 };
         const q = { title: gapNums[0] + '–' + gapNums[gapNums.length - 1], type: 'gap_fill', skill, points: gapNums.length, content: { text: gapText(paraJoin(textRows), n => '___' + n + '___') } };
         if (mw) q.content.max_words = numW[mw[1].toLowerCase()] || +mw[1]; else if (one) q.content.max_words = 1;
+        if (bankRows.length) { OS.word_bank = bankRows.flatMap(r => r.p.split(/\t+|\s{2,}/).map(x => x.trim()).filter(Boolean)); OS.instruction = tidy(instr + ' Words: ' + OS.word_bank.join(', ') + '.'); }
         OS.questions.push(q); gapNums.forEach(n => addSlot(n, q, 'blank', OS));
         return OS;
       }
@@ -2187,13 +2232,26 @@ const DX = (() => {
         return null;
       }
 
+      // a form to complete: "1. Flight number: ______   2. Destination: ______" → one gap-fill, a blank per item
+      const anyOpts = ls.some(r => { const s = splitOpts(r.p); return s && s.opts.length > 1; });
+      const formItems = [];
+      const isForm = !anyOpts && qIdx.every(i => ls[i].p.split(/(?:\t+|\s{2,})(?=\d{1,3}\s*[.)]\s)/).every(x => { const m = x.trim().match(/^(\d{1,3})\s*[.)]\s*(.{1,80}?:)\s*_{3,}\s*$/); if (m) formItems.push([+m[1], tidy(m[2])]); return !!m; }));
+      if (isForm && formItems.length >= 2) {
+        const intro = ls.slice(0, qIdx[0]).map(r => tidy(r.t)), outro = ls.slice(qIdx[qIdx.length - 1] + 1).map(r => tidy(r.t));
+        const q = { title: formItems[0][0] + '–' + formItems[formItems.length - 1][0], type: 'gap_fill', skill, points: formItems.length,
+          content: { text: [...intro, ...formItems.map(([n, l]) => n + '. ' + l + ' ___' + n + '___'), ...outro].join('\n') } };
+        OS.questions.push(q); formItems.forEach(([n]) => addSlot(n, q, 'blank', OS));
+        return OS;
+      }
       // numbered questions (MCQ, word forms, rewriting)
-      const pre = ls.slice(0, qIdx[0]).filter(r => !splitOpts(r.p) || !/^\s*\(?A\s*[.)]/.test(r.p));
+      const pre =ls.slice(0, qIdx[0]).filter(r => !splitOpts(r.p) || !/^\s*\(?A\s*[.)]/.test(r.p));
       if (pre.length) OS.passage_md = paraJoin(pre);
       for (let k = 0; k < qIdx.length; k++) {
         const a = qIdx[k], b = k + 1 < qIdx.length ? qIdx[k + 1] : ls.length, head = ls[a], qm = head.t.match(/^\s*\**\s*(?:question\s+)?(\d{1,3})\s*[.):]\s*\**\s*([\s\S]*)$/i);
         const n = +strip(head.p).match(QLINE)[1];
         let promptRaw = qm ? qm[2] : head.t, opts = [], extra = [];
+        // "23. **Two commentators are at a soccer match:**": the number took the opening "**" of a bold label
+        if (qm && (promptRaw.match(/\*\*/g) || []).length % 2 && /^\s*(?:question\s+)?\d{1,3}\s*[.):]\s*\*\*/i.test(head.t)) promptRaw = '**' + promptRaw;
         const inl = splitOpts(promptRaw);
         if (inl && inl.opts.length >= 2) { opts = inl.opts; promptRaw = inl.before; }
         for (const r of ls.slice(a + 1, b)) {
@@ -2209,10 +2267,11 @@ const DX = (() => {
           const q = { title: String(n), type: 'mcq', skill, points: 1, content: { prompt: tidy(prompt.replace(/\t+/g, ' ')), options: opts.map(o => ({ key: o.key, text: tidy(strip(o.text)) })) } };
           OS.questions.push(q); addSlot(n, q, 'mcq', OS); continue;
         }
-        const wfm = plain.match(/\(\s*([A-Z][A-Z\-]{2,})\s*\)\s*\.?\s*$/);
+        // base word in capitals "(DEPEND)", or lower case "(represent)" when the part is about word forms
+        const wfm = plain.match(/\(\s*([A-Z][A-Z\-]{2,})\s*\)\s*\.?\s*$/) || (/\bforms?\b|word formation/i.test(instr + ' ' + P.title + ' ' + S.title) ? plain.match(/\(\s*([a-z][a-z\-]{2,})\s*\)\s*\.?\s*$/) : null);
         if (wfm && /_{2,}/.test(plain)) { const q = { title: String(n), type: 'word_formation', skill, points: 1, content: { text: tidy(plain.replace(/\t/g, ' ').replace(/_{2,}/g, '______')), base_word: wfm[1] } }; OS.questions.push(q); addSlot(n, q, 'wf', OS); continue; }
         if (extra.length || /→|_{3,}/.test(plain)) { const q = { title: String(n), type: 'sentence_transformation', skill: /writ/i.test(P.title) ? 'writing' : skill, points: 1, content: { prompt: tidy(prompt.replace(/\t/g, ' ').replace(/_{4,}/g, '__________')) } }; OS.questions.push(q); addSlot(n, q, 'free', OS); continue; }
-        W(`${S.title}: question ${n} has no options — imported as an open question.`);
+        if (!/\b(answers?|give|short)\b/i.test(instr + ' ' + (OS.passage_md || ''))) W(`${S.title}: question ${n} has no options — imported as an open question.`);
         const q = { title: String(n), type: 'sentence_transformation', skill, points: 1, content: { prompt: tidy(prompt) } }; OS.questions.push(q); addSlot(n, q, 'free', OS);
       }
       return OS;
@@ -2288,7 +2347,8 @@ const DX = (() => {
     for (const s of slots) if (s.kind === 'err' && !s.q.title) s.q.title = 'Error correction';
     const missing = [...new Set(slots.filter(s => !s.q.key).map(s => s.q.title))];
     const qs = out.parts.flatMap(P => P.sections.flatMap(S => S.questions));
-    return { exam: out, warnings, report: { questions: qs.length, missingKeys: missing, types: qs.reduce((m, q) => (m[q.type] = (m[q.type] || 0) + 1, m), {}) } };
+    if (qs.length && !qs.some(q => q.key)) warnings.unshift('No answer key found in this Word file: every question was imported without an answer. Add the answers after importing (or add an "ANSWER KEY" section at the end of the file).');
+    return { exam: out, warnings, report: { questions: qs.length, items: slots.length, missingKeys: missing, types: qs.reduce((m, q) => (m[q.type] = (m[q.type] || 0) + 1, m), {}) } };
   }
   return { read, parse, lines, unzip };
 })();
