@@ -172,6 +172,12 @@ html{-webkit-text-size-adjust:100%}button,a,input,select,textarea,label{touch-ac
 .gtx input.gin{display:inline-block;box-sizing:border-box;width:92px;min-width:0;height:32px;padding:2px 8px;margin:3px 6px;text-align:center;vertical-align:baseline;border-radius:8px}
 .gtx input.gin.wide{width:150px}
 .wfb{font-weight:700;letter-spacing:.04em;color:var(--pri);margin:0 6px 0 0;white-space:nowrap}
+.wfn{margin-left:2px;white-space:nowrap}
+.wbox{margin:0 0 14px}.wbh{font-size:12px;font-weight:800;letter-spacing:.06em;margin:0 0 6px}.wbh .hint{font-weight:500;letter-spacing:0;text-transform:none}
+.wbc{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--tint);border:1px solid var(--line);border-radius:12px}
+.wbw{font:inherit;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:34px}
+.wbw.on{text-decoration:line-through;opacity:.45;background:transparent}
+.wbw:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .pp .pgt{line-height:1.8;margin:0 0 6px}.pp .gapb{margin:14px 0}
 </style>
 <style id="fix-features-css">
@@ -411,10 +417,10 @@ function done(q){const a=R.ans[q.id];if(!a)return false;const t=q.type;if(t=="mc
 
 // ===== Student: exam screen =====
 function draw(){const pp0=$(".pp"),qp0=$(".qp"),same=R.lp===R.p,s1=same&&pp0?pp0.scrollTop:0,s2=same&&qp0?qp0.scrollTop:0,pg=R.pg[R.p],nd=CT()[0],l=left(),last=R.p==R.pg.length-1;
- const ps=pg.sec&&pg.sec.passage_md||pg.part&&pg.part.passage_md,pq=!ps&&pg.qs.length==1&&pg.qs[0].type=="paragraph_gap"?pg.qs[0]:null,ins=(pg.sec&&pg.sec.instruction)||(pg.part&&pg.part.instruction)||"",ttl=(pg.sec&&pg.sec.title)||"";R.split=R.split||52;A.className="exam";
+ const ps=wfPass(pg)?"":pg.sec&&pg.sec.passage_md||pg.part&&pg.part.passage_md,pq=!ps&&pg.qs.length==1&&pg.qs[0].type=="paragraph_gap"?pg.qs[0]:null,ins=(pg.sec&&pg.sec.instruction)||(pg.part&&pg.part.instruction)||"",ttl=(pg.sec&&pg.sec.title)||"";R.split=R.split||52;A.className="exam";
  A.innerHTML=`<div class="net" id="net" style="display:${R.offline?"flex":"none"}">No connection. Your answers are safe on this device and will be sent when you are back online. <b id="netn">${pqCount()?"("+pqCount()+" unsent)":""}</b></div><div class="top">${R.prev?'<span><b>Preview</b> · <a href="#" onclick="exitPrev();return false" style="color:var(--pri)">Exit</a></span>':'<b>CA 2027-2028 Teaching</b>'}<div class="mid"><small>PART ${R.p+1} OF ${R.pg.length}</small><span class="hint">${esc(ttl)}</span></div><div style="justify-self:end"><span class="hint" id="sv"></span> <span class="clock" id="clk">${l==null?"No limit":"⏱ "+pr(Math.floor(l/60))+":"+pr(l%60)}</span></div></div><div class="prog"><i style="width:${Math.round(nd/CT()[1]*100)}%"></i></div>
  ${ins||ttl?`<div class="ins"><b>${esc(ttl)}</b>${ins?" · "+fm(ins):""}</div>`:""}
- <main class="paper ${ps||pq?"":"solo"}" style="--split:${R.split}%">${ps?`<div class="pp card pass"><div class="top2"><b>📖 Text</b><a href="#" style="font-size:12px;color:var(--pri)" onclick="clr();return false">Clear highlights</a></div><div class="hint">✎ Select text to highlight</div><div id="ps">${R.hl[pg.k]||ps.split(/\n\n+/).map(p=>"<p>"+fm(p)+"</p>").join("")}</div></div><div class="gut" onpointerdown="gut(event)" title="Drag to resize"></div>`:pq?`<div class="pp card pass"><div class="top2"><b>📖 Text</b></div>${pgText(pq)}</div><div class="gut" onpointerdown="gut(event)" title="Drag to resize"></div>`:""}<div class="qp">${recNote(pg)}<div class="qs">${pg.qs.map(card).join("")}</div></div></main>
+ <main class="paper ${ps||pq?"":"solo"}" style="--split:${R.split}%">${ps?`<div class="pp card pass"><div class="top2"><b>📖 Text</b><a href="#" style="font-size:12px;color:var(--pri)" onclick="clr();return false">Clear highlights</a></div><div class="hint">✎ Select text to highlight</div><div id="ps">${R.hl[pg.k]||ps.split(/\n\n+/).map(p=>"<p>"+fm(p)+"</p>").join("")}</div></div><div class="gut" onpointerdown="gut(event)" title="Drag to resize"></div>`:pq?`<div class="pp card pass"><div class="top2"><b>📖 Text</b></div>${pgText(pq)}</div><div class="gut" onpointerdown="gut(event)" title="Drag to resize"></div>`:""}<div class="qp">${recNote(pg)}<div class="qs">${qsHtml(pg)}</div></div></main>
  <div class="ap" id="ap"></div>
  <div class="bar">${pop()}<button class="btn" ${R.p==0?"disabled":""} onclick="R.p--;draw()">← Previous</button><button class="btn ${R.pop=="grid"?"on":""}" onclick="tp('grid')">▦ ${nd}/${CT()[1]} done</button><button class="btn ${R.tool?"on":""}" onclick="tp('hl')">✎ Highlight</button><button class="btn" onclick="tp('notes')">📝 Notes ${R.notes?"•":""}</button><button class="btn pri" onclick="${last?"review()":"R.p++;draw()"}">${last?"Submit answers":"Next →"}</button></div>`;
  const a=$(".pp"),b=$(".qp");if(a)a.scrollTop=s1;if(b)b.scrollTop=s2;R.lp=R.p;const e=$("#ps");if(e){e.onmouseup=hlSel;e.onclick=ev=>{if(R.tool=="x"&&ev.target.tagName=="MARK"){ev.target.replaceWith(...ev.target.childNodes);hs()}}}}
@@ -471,6 +477,18 @@ function pick(id,k,multi){let a=R.ans[id]||{choices:[]},c=a.choices||[];c=multi?
 function slot(id,n,v){const a=R.ans[id]||{},sl=Object.assign({},a.slots||{});if(v)sl[n]=v;else delete sl[n];put(id,{slots:sl},1)}
 function gap(id,n,v){const a=R.ans[id]||{blanks:{}};a.blanks=a.blanks||{};a.blanks[n]=v;put(id,a,0)}
 function wfBase(q){const c=q.content||{};if(c.base_word)return String(c.base_word).toUpperCase();const n=String(q.title||"").trim().replace(/[^0-9]/g,""),rx=new RegExp("\\("+n+"\\)\\s*_+\\s*\\(([A-Za-z][A-Za-z\\- ]*)\\)"),s=q.section&&q.section.passage_md,m=String(c.text||"").match(rx)||(s&&String(s).match(rx));return m?m[1].toUpperCase():""}
+// Word box: the section's words (or each question's own bank); tap a word to mark it as used (kept on this device only)
+function wbWords(pg){const s=pg.sec&&pg.sec.word_bank;if(s&&s.length)return s;const w=[];pg.qs.forEach(q=>((q.content||{}).bank||[]).forEach(x=>{if(!w.includes(x))w.push(x)}));return w}
+function wbU(){if(!R.wbu){R.wbu={};if(!R.prev&&R.aid){try{R.wbu=JSON.parse(localStorage.getItem("wb:"+R.aid)||"{}")}catch(e){}}}return R.wbu}
+function wbox(pg){const w=wbWords(pg);if(!w.length)return"";const u=wbU()[pg.k]||{};return`<div class="wbox" data-role="word-box"><div class="wbh">WORD BOX: <span class="hint">tap a word to mark it as used</span></div><div class="wbc">${w.map((x,i)=>`<button type="button" class="wbw ${u[x]?"on":""}" data-role="word-box-word" aria-pressed="${!!u[x]}" onclick="wbT(${i})">${esc(x)}</button>`).join("")}</div></div>`}
+function wbT(i){const pg=R.pg[R.p],w=wbWords(pg)[i],U=wbU(),u=U[pg.k]=U[pg.k]||{};if(u[w])delete u[w];else u[w]=1;if(!R.prev&&R.aid){try{localStorage.setItem("wb:"+R.aid,JSON.stringify(U))}catch(e){}}const b=$(".wbox");if(b)b.outerHTML=wbox(pg)}
+// word formation inside a passage ("(81) ______ (DEPEND)"): fill the gaps right in the text, like an open cloze
+const wfNum=q=>String(q.title||"").trim().replace(/[^0-9]/g,"");
+function wfPass(pg){const ps=pg&&pg.sec&&pg.sec.passage_md;return!!ps&&pg.qs.length>1&&pg.qs.every(q=>q.type=="word_formation"&&wfNum(q)&&new RegExp("\\(\\s*\\**\\s*"+wfNum(q)+"\\s*\\**\\s*\\)\\s*\\**\\s*_{2,}").test(ps))}
+function wfPassCard(pg){const by={};pg.qs.forEach(q=>by[wfNum(q)]=q);const pts=pg.qs.reduce((s,q)=>s+(+q.points||0),0),nums=pg.qs.map(wfNum);
+ const para=p=>{const x=p.split(/\(\s*\**\s*(\d{1,3})\s*\**\s*\)\s*\**\s*_{2,}\s*\**(?:\s*\**\s*\(\s*([A-Za-z][A-Za-z\- ]*)\s*\)\s*\**)?/);let h="";for(let j=0;j<x.length;j+=3){h+=fm(x[j]);if(j+1>=x.length)break;const n=x[j+1],w=x[j+2],q=by[n];if(!q){h+=esc("("+n+") ______"+(w?" ("+w+")":""));continue}const a=R.ans[q.id]||{},base=w?w.toUpperCase():wfBase(q);h+=`<b class="wfn">(${esc(n)})</b><input type="text" class="gin wide" size="12" placeholder="${esc(n)}" aria-label="Gap ${esc(n)}" ${inp} value="${esc(a.form||"")}" oninput="wf('${q.id}','form',this.value)">${base?`<span class="wfb">(${esc(base)})</span>`:""}`}return h};
+ return`<div class="card"><div class="qh"><span class="pill ${SKC[pg.qs[0].skill]||""}">${SKN[pg.qs[0].skill]||pg.qs[0].skill}</span><span class="pt">${pts} point${pts>1?"s":""}</span></div><div class="qn">QUESTIONS ${esc(nums[0])}–${esc(nums[nums.length-1])}</div><div class="qb">${String(pg.sec.passage_md).split(/\n\n+/).map(p=>`<div class="gtx">${para(p)}</div>`).join("")}</div></div>`}
+function qsHtml(pg){return wbox(pg)+(wfPass(pg)?wfPassCard(pg):pg.qs.map(card).join(""))}
 function wf(id,k,v){const a=R.ans[id]||{};a[k]=v;if(k=="form"){const q=R.Q&&R.Q.find(x=>x.id==id),b=q&&wfBase(q);if(b)a.base=b}put(id,a,0)}
 function errTok(id,i){const cur=R.ans[id]||{},ms=(cur.marks||[]).map(m=>({tokens:[...m.tokens],correction:m.correction||""})),q=R.Q.find(x=>x.id==id),N=parseInt((q&&q.content||{}).count)||0,k=ms.findIndex(m=>m.tokens.includes(i));
  if(k>=0){ms.splice(k,1);return put(id,{marks:ms},1)}
@@ -877,7 +895,7 @@ window.alert=m=>toast(String(m),!/^(Saved|Copied|Done|Uploaded)/i.test(String(m)
 {const _rpc=SB.rpc.bind(SB);SB.rpc=(n,...r)=>{if(!/^(get_|my_|list_|run_audio$|heartbeat$|log_risk$|save_answer$|save_highlights$)/.test(n))SWRC={};return _rpc(n,...r)}}
 swr("teacher","overview","t",a=>"");swr("lib","library","t",a=>a[0]||LT);swr("chl","challenges","t",a=>CF);swr("testv","library","t",a=>a[0]+"|"+(a[1]||"details"));swr("home","overview","s",a=>"");
 // exam screen: after choosing an answer only the question cards are redrawn (no flicker)
-function redrawQ(){const q=$(".qs");if(!q||!R||!R.pg)return draw();{const g0=R.pg[R.p];if(g0&&g0.qs.length==1&&pgSplit(g0.qs[0]))return draw()}const pg=R.pg[R.p],nd=CT()[0],qp=$(".qp"),s=qp?qp.scrollTop:0;q.innerHTML=pg.qs.map(card).join("");if(qp)qp.scrollTop=s;const b=$(".prog i");if(b)b.style.width=Math.round(nd/CT()[1]*100)+"%";const gb=document.querySelector('.bar button[onclick="tp(\'grid\')"]');if(gb)gb.textContent="▦ "+nd+"/"+CT()[1]+" done";if(R.pop=="grid"){const p=$(".pop");if(p)p.outerHTML=pop()}}
+function redrawQ(){const q=$(".qs");if(!q||!R||!R.pg)return draw();{const g0=R.pg[R.p];if(g0&&g0.qs.length==1&&pgSplit(g0.qs[0]))return draw()}const pg=R.pg[R.p],nd=CT()[0],qp=$(".qp"),s=qp?qp.scrollTop:0;q.innerHTML=qsHtml(pg);if(qp)qp.scrollTop=s;const b=$(".prog i");if(b)b.style.width=Math.round(nd/CT()[1]*100)+"%";const gb=document.querySelector('.bar button[onclick="tp(\'grid\')"]');if(gb)gb.textContent="▦ "+nd+"/"+CT()[1]+" done";if(R.pop=="grid"){const p=$(".pop");if(p)p.outerHTML=pop()}}
 
 // ===== Retake, public link (guests), sessions =====
 let SES=[],SESFOR="",GRPID=null;
@@ -2183,6 +2201,7 @@ const DX = (() => {
             OS.questions.push(q); addSlot(n, q, 'wf', OS);
           }
           OS.passage_md = tidy(full.replace(/_{2,}/g, '______')); OS.word_bank = base.filter(Boolean);
+          OS.questions.forEach(q => (q.content.bank = OS.word_bank.slice()));
           return OS;
         }
         // extracts / missing sentences: one lettered line each (A–L), whatever letter it starts with
@@ -2211,7 +2230,8 @@ const DX = (() => {
         const numW = { one: 1, two: 2, three: 3, four: 4, five: 5 };
         const q = { title: gapNums[0] + '–' + gapNums[gapNums.length - 1], type: 'gap_fill', skill, points: gapNums.length, content: { text: gapText(paraJoin(textRows), n => '___' + n + '___') } };
         if (mw) q.content.max_words = numW[mw[1].toLowerCase()] || +mw[1]; else if (one) q.content.max_words = 1;
-        if (bankRows.length) { OS.word_bank = bankRows.flatMap(r => r.p.split(/\t+|\s{2,}/).map(x => x.trim()).filter(Boolean)); OS.instruction = tidy(instr + ' Words: ' + OS.word_bank.join(', ') + '.'); }
+        // the exam screen shows these as a WORD BOX; each question keeps a copy too (content.bank)
+        if (bankRows.length) { OS.word_bank = bankRows.flatMap(r => r.p.split(/\t+|\s{2,}/).map(x => x.trim()).filter(Boolean)); q.content.bank = OS.word_bank.slice(); }
         OS.questions.push(q); gapNums.forEach(n => addSlot(n, q, 'blank', OS));
         return OS;
       }
