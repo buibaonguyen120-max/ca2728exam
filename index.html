@@ -712,11 +712,11 @@ async function stab(id){const{data:rs}=await SB.from("runs").select("id,join_cod
 // ----- Teacher: import
 const IMP_UP='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
 IMP_FILE='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
-function imp(){VIEW="t";EX=null;page("library",`<div class="hd"><div><small class="eyebrow">STEP 1 · SOURCE</small><h1>Import exam</h1></div></div><div class="card impc"><p class="hint">Choose the .json file prepared from your Word exam. It is checked here before anything is saved.</p><label class="drop" id="dz" for="jf"><span class="di">${IMP_UP}</span><b id="dzt">Drop your .json file here</b><small id="dzs">or click to browse · .json only</small><input type="file" id="jf" accept=".json,application/json" onchange="impFile(this)"></label><ol class="isteps"><li>Prepare the .json file from your Word exam</li><li>Drop it here. It is checked instantly</li><li>Set a time limit, then import</li></ol></div><div id="imp"></div>`)}
+function imp(){VIEW="t";EX=null;page("library",`<div class="hd"><div><small class="eyebrow">STEP 1 · SOURCE</small><h1>Import exam</h1></div></div><div class="card impc"><p class="hint">Choose your Word exam (.docx) or a prepared .json file. It is checked here before anything is saved.</p><label class="drop" id="dz" for="jf"><span class="di">${IMP_UP}</span><b id="dzt">Drop your Word (.docx) or .json file here</b><small id="dzs">or click to browse · .docx or .json</small><input type="file" id="jf" accept=".docx,.json,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="impFile(this)"></label><ol class="isteps"><li>Use your Word exam as it is: numbered questions, options A–D, answer key at the end</li><li>Drop it here. It is checked instantly</li><li>Set a time limit, then import</li></ol></div><div id="imp"></div>`)}
 function impErr(m){const o=$("#imp");if(o)o.innerHTML='<div class="card impr"><p class="badc" style="margin:0">'+esc(m)+'</p></div>';const z=$("#dz");if(z)z.classList.remove("done")}
 function impFile(inp){const f=inp.files[0];if(f)impRead(f)}
-function impRead(f){if(!f)return;if(!/\.json$/i.test(f.name)&&f.type!=="application/json"){impErr("Please choose a .json file.");return}
- f.text().then(t=>{try{EX=JSON.parse(t)}catch(e){impErr("This file is not valid JSON.");return}
+function impRead(f){if(!f)return;if(/\.docx$/i.test(f.name)&&!f.__exam)return impDocx(f);if(!f.__exam&&!/\.json$/i.test(f.name)&&f.type!=="application/json"){impErr("Please choose a Word .docx file or a .json file.");return}
+ (f.__exam?Promise.resolve(null):f.text()).then(t=>{if(f.__exam)EX=f.__exam;else{DXR=null;try{EX=JSON.parse(t)}catch(e){impErr("This file is not valid JSON.");return}}
  if(!EX||typeof EX!=="object"){impErr("This file is not a valid exam.");return}
  const qs=[];(EX.parts||[]).forEach(p=>(p.sections||[]).forEach(s=>(s.questions||[]).forEach(q=>qs.push(q))));qs.forEach(q=>{if(q.type=="error_id"&&q.key&&Array.isArray(q.key.errors)){q.content=q.content||{};if(q.content.count==null)q.content.count=q.key.errors.length}});const pts=qs.reduce((a,q)=>a+(+q.points||0),0),nk=qs.filter(q=>!q.key).map(q=>q.title),kb=f.size<1024?f.size+" B":(f.size/1024).toFixed(1)+" KB";
  const z=$("#dz");if(z){z.classList.add("done");$("#dzt").textContent="File loaded. Drop another to replace it";$("#dzs").textContent=f.name}
@@ -1880,5 +1880,437 @@ async function deckAssign(){const r=await SB.rpc("my_classes");if(clErr(r))retur
 async function deckAssignGo(){const ids=pkVals("dkc");if(!ids.length)return toast("Pick at least one class",true);
  const r=await SB.rpc("assign_deck",{p_deck:FD.id,p_classes:ids,p_note:$("#dka_note").value,p_due_at:dueIso($("#dka_due").value)});if(clErr(r))return;mclose();toast("Assigned to "+clS(ids.length,"class"));deckClsLoad()}
 async function deckUn(k){if(!confirm("Remove this deck from the class? Students keep their progress."))return;const r=await SB.rpc("unassign_deck",{p_deck:FD.id,p_class:k});if(clErr(r))return;deckClsLoad()}
+</script>
+<style id="docx-css">
+.dxr{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.dxt{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;font-size:14px}.dxt input{width:100%}
+.dxh{display:block;margin-bottom:6px}.dxs{border:1px solid var(--line);border-radius:12px;overflow:hidden}.dxp{padding:8px 12px;border-bottom:1px solid var(--line)}.dxp:last-child{border-bottom:0}.dxp>b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.dxsec{display:flex;gap:10px;align-items:baseline;padding:4px 0;flex-wrap:wrap}.dxsec .grow{flex:1 1 140px;min-width:0}.dxsec b{white-space:nowrap}
+.dxw{display:flex;flex-direction:column;gap:3px;margin-top:12px}.dxd{margin-top:12px}.dxd>summary{cursor:pointer;color:var(--pri);font-weight:600}
+.dxl{max-height:50vh;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:12px}.dxq{display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:baseline}.dxq:last-child{border-bottom:0}
+.dxq>b{flex:0 0 46px}.dxq .grow{flex:1 1 0;min-width:0;overflow-wrap:break-word}.dxq small{display:block;margin-top:2px}.dxa{flex:0 0 32%;min-width:0;overflow-wrap:break-word;font-weight:600;color:var(--pri)}
+@media(max-width:860px){.dxq{flex-wrap:wrap}.dxq .grow{flex:1 1 calc(100% - 60px)}.dxa{flex:1 1 100%;padding-left:56px}}
+</style>
+<script id="docx-js">
+// ===== Import from Word (.docx): read paragraphs, tables and list numbering, then recognise the exam by rules =====
+// Pure functions (no DOM): DX.read(bytes, inflate) → lines; DX.parse(lines, fileName) → {exam, warnings, report}.
+const DX = (() => {
+  const td = new TextDecoder();
+  async function unzip(bytes, inflate) {
+    const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), dv = new DataView(u.buffer, u.byteOffset, u.byteLength), out = {};
+    let e = u.length - 22;
+    while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('This is not a Word .docx file.');
+    let p = dv.getUint32(e + 16, true);
+    const n = dv.getUint16(e + 10, true);
+    for (let i = 0; i < n; i++) {
+      const m = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+      const name = td.decode(u.subarray(p + 46, p + 46 + nl));
+      if (/^word\/(document|numbering)\.xml$/.test(name)) {
+        const lnl = dv.getUint16(lo + 26, true), lel = dv.getUint16(lo + 28, true), d = u.subarray(lo + 30 + lnl + lel, lo + 30 + lnl + lel + cs);
+        out[name] = td.decode(m === 8 ? await inflate(d) : d);
+      }
+      p += 46 + nl + el + cl;
+    }
+    if (!out['word/document.xml']) throw new Error('This .docx file has no document text.');
+    return out;
+  }
+  const xdec = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, c) => String.fromCharCode(+c)).replace(/&amp;/g, '&');
+  function numbering(xml) {
+    const abs = {}, nums = {};
+    if (!xml) return { abs, nums };
+    for (const a of xml.match(/<w:abstractNum\b[\s\S]*?<\/w:abstractNum>/g) || []) {
+      const id = (a.match(/w:abstractNumId="(\d+)"/) || [])[1], lv = {};
+      for (const l of a.match(/<w:lvl\b[\s\S]*?<\/w:lvl>/g) || []) {
+        const il = +((l.match(/w:ilvl="(\d+)"/) || [0, 0])[1]);
+        lv[il] = { start: +((l.match(/<w:start w:val="(\d+)"/) || [0, 1])[1]), fmt: (l.match(/<w:numFmt w:val="([^"]+)"/) || [0, 'decimal'])[1], text: xdec((l.match(/<w:lvlText w:val="([^"]*)"/) || [0, '%' + (il + 1) + '.'])[1]) };
+      }
+      abs[id] = lv;
+    }
+    for (const nm of xml.match(/<w:num\b[^>]*>[\s\S]*?<\/w:num>/g) || []) {
+      const id = (nm.match(/w:numId="(\d+)"/) || [])[1], an = (nm.match(/<w:abstractNumId w:val="(\d+)"/) || [])[1], ov = {};
+      const lvl = {};
+      for (const o of nm.match(/<w:lvlOverride\b[\s\S]*?<\/w:lvlOverride>/g) || []) {
+        const il = +o.match(/w:ilvl="(\d+)"/)[1], s = o.match(/<w:startOverride w:val="(\d+)"/); if (s) ov[il] = +s[1];
+        const L = o.match(/<w:lvl\b[\s\S]*?<\/w:lvl>/);
+        if (L) { const st = L[0].match(/<w:start w:val="(\d+)"/), f = L[0].match(/<w:numFmt w:val="([^"]+)"/), t = L[0].match(/<w:lvlText w:val="([^"]*)"/); lvl[il] = { start: st ? +st[1] : null, fmt: f ? f[1] : null, text: t ? xdec(t[1]) : null }; }
+      }
+      if (id) nums[id] = { an, ov, lvl };
+    }
+    return { abs, nums };
+  }
+  const roman = (n, up) => { const t = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']]; let s = ''; for (const [v, r] of t) while (n >= v) { s += r; n -= v; } return up ? s.toUpperCase() : s; };
+  const letter = (n, up) => { let s = ''; while (n > 0) { n--; s = String.fromCharCode(97 + (n % 26)) + s; n = Math.floor(n / 26); } return up ? s.toUpperCase() : s; };
+  const fmtN = (n, f) => f === 'upperLetter' ? letter(n, 1) : f === 'lowerLetter' ? letter(n, 0) : f === 'upperRoman' ? roman(n, 1) : f === 'lowerRoman' ? roman(n, 0) : f === 'bullet' || f === 'none' ? '' : String(n);
+  function paraText(p) {
+    let s = '';
+    for (const r of p.match(/<w:r[ >][\s\S]*?<\/w:r>/g) || []) {
+      const rpr = (r.match(/<w:rPr>[\s\S]*?<\/w:rPr>/) || [''])[0];
+      const b = /<w:b\/>|<w:b w:val="(1|true|on)"\/>/.test(rpr), u = /<w:u w:val="(?!none)[^"]+"\/>/.test(rpr);
+      let t = '';
+      for (const x of r.match(/<w:t(?: [^>]*)?>[\s\S]*?<\/w:t>|<w:t\/>|<w:tab\/>|<w:br\/>|<w:noBreakHyphen\/>/g) || [])
+        t += x === '<w:tab/>' ? '\t' : x === '<w:br/>' ? '\n' : x === '<w:noBreakHyphen/>' ? '-' : xdec(x.replace(/<[^>]+>/g, ''));
+      if (!t) continue;
+      const lead = t.match(/^\s*/)[0], trail = t.match(/\s*$/)[0], core = t.trim();
+      if (core) { let c = core; if (u) c = '[[' + c + ']]'; if (b) c = '**' + c + '**'; t = lead + c + trail; }
+      s += t;
+    }
+    return s.replace(/\*\*(\s*)\*\*/g, '$1').replace(/\]\](\s*)\[\[/g, '$1');
+  }
+  /** document.xml → lines [{t, list, table, row?}] with auto-numbering written out ("11.", "A.") */
+  function lines(files) {
+    const { abs, nums } = numbering(files['word/numbering.xml']), cnt = {}, out = [];
+    const label = (numId, il) => {
+      const nm = nums[numId]; if (!nm) return '';
+      const base = abs[nm.an] || {}, lv = {};
+      for (const k of new Set([...Object.keys(base), ...Object.keys(nm.lvl || {})])) {
+        const b = base[k] || { start: 1, fmt: 'decimal', text: '%' + (+k + 1) + '.' }, o = (nm.lvl || {})[k] || {};
+        lv[k] = { start: o.start != null ? o.start : b.start, fmt: o.fmt || b.fmt, text: o.text != null ? o.text : b.text };
+      }
+      const def = lv[il]; if (!def) return '';
+      // Word: lists that share an abstract definition continue one count, unless a list restarts with startOverride
+      const ck = nm.ov[il] != null ? 'n' + numId : 'a' + nm.an, c = cnt[ck] = cnt[ck] || [];
+      c[il] = c[il] == null ? (nm.ov[il] != null ? nm.ov[il] : def.start) : c[il] + 1;
+      for (let k = il + 1; k < 9; k++) c[k] = null;
+      if (def.fmt === 'bullet' || def.fmt === 'none') return '';
+      return def.text.replace(/%(\d)/g, (_, k) => { const L = +k - 1, d = lv[L] || def, v = c[L] != null ? c[L] : d.start; return fmtN(v, d.fmt); }).trim();
+    };
+    const xml = files['word/document.xml'], body = xml.slice(xml.indexOf('<w:body'));
+    let depth = 0, rows = null, row = null, cell = null;
+    for (const tk of body.match(/<w:tbl>|<\/w:tbl>|<w:tr[ >]|<\/w:tr>|<w:tc[ >]|<\/w:tc>|<w:p[ >][\s\S]*?<\/w:p>|<w:p\/>/g) || []) {
+      if (tk === '<w:tbl>') { if (++depth === 1) rows = []; continue; }
+      if (tk === '</w:tbl>') { if (--depth === 0) { pushTable(rows); rows = null; } continue; }
+      if (depth > 1 && !tk.startsWith('<w:p')) continue;
+      if (tk.startsWith('<w:tr')) { row = []; continue; }
+      if (tk === '</w:tr>') { if (row && rows) rows.push(row); row = null; continue; }
+      if (tk.startsWith('<w:tc')) { cell = []; continue; }
+      if (tk === '</w:tc>') { if (row && cell) row.push(cell); cell = null; continue; }
+      if (tk === '<w:p/>') { if (depth) { if (cell) cell.push(''); } else out.push({ t: '' }); continue; }
+      const np = (tk.match(/<w:numPr>[\s\S]*?<\/w:numPr>/) || [])[0], nm = np && np.match(/<w:numId w:val="(\d+)"\/>/), il = np && np.match(/<w:ilvl w:val="(\d+)"\/>/);
+      const lab = nm && nm[1] !== '0' ? label(nm[1], il ? +il[1] : 0) : '';
+      const txt = (lab ? lab + ' ' : '') + paraText(tk);
+      // a soft line break (Shift+Enter) starts a new line for recognition; the list label stays on the first one
+      if (depth) { if (cell) cell.push(txt); } else txt.split('\n').forEach((x, k) => out.push({ t: x, list: !!nm && k === 0 }));
+    }
+    function pushTable(rs) {
+      // Answer-key grids: a row "Câu/Question | 1 | 2 …" followed by "Chọn/Answer | A | B …"
+      const plain = c => strip(c.join(' ')).trim();
+      for (let i = 0; i < rs.length; i++) {
+        const h = rs[i].map(plain), a = rs[i + 1] && rs[i + 1].map(plain);
+        const hn = h.slice(1).filter(x => x);
+        if (a && /^(câu|question|questions|q|no\.?|số)$/i.test(h[0]) && /^(chọn|đáp án|answer|answers|key)$/i.test(a[0]) && hn.length && hn.every(x => /^\d{1,3}$/.test(x))) {
+          let ans = a.slice(1).filter(x => x && !/in any order/i.test(x));
+          // "Chọn | (in any order)" on its own row, answers on the next row
+          if (!ans.length && rs[i + 2]) { ans = rs[i + 2].map(plain).filter(x => x && !/in any order/i.test(x)); i++; }
+          hn.forEach((num, k) => out.push({ t: num + '. ' + (ans[k] || ''), table: true, keyGrid: true }));
+          i++; continue;
+        }
+        const cells = rs[i].map(c => c.filter(x => x.trim() !== '').join('\n'));
+        const filled = cells.filter(c => c.trim());
+        if (filled.length > 1 && !filled.some(c => c.includes('\n'))) out.push({ t: filled.join('\t'), table: true });
+        else for (const c of filled) for (const l of c.split('\n')) out.push({ t: l, table: true });
+      }
+    }
+    return out;
+  }
+  async function read(bytes, inflate) { return lines(await unzip(bytes, inflate)); }
+
+  // ---------- recognising the exam ----------
+  const strip = s => String(s || '').replace(/\*\*|\[\[|\]\]/g, '');
+  const tidy = s => String(s || '').replace(/\*\*\s*\*\*/g, '').replace(/[ \t]+/g, ' ').trim();
+  const upperRatio = s => { const l = s.replace(/\([^)]*\)/g, '').replace(/[^A-Za-zÀ-ỹ]/g, ''); return l ? l.replace(/[^A-ZÀ-Ỹ]/g, '').length / l.length : 0; };
+  const PART = /^(?:PART\s+)?([IVX]{1,4})\s*[.:)]\s*(.+)$/i;
+  const SEC = /^(Part|Section|Task|Exercise)\s+([0-9]{1,2}|[A-Z])\b\s*[.:)\-–]?\s*(.*)$/i;
+  const PASS = /^(Passage|Text)\s+([A-Z0-9]{1,2})\s*[.:]?\s*$/i;
+  const KEYHEAD = /^(answer key|answers|key|đáp án|hướng dẫn chấm)\b/i;
+  const INSTR = /\b(choose|read|complete|write|fill|mark|answer|decide|listen|use the word|identify|underline|correct|supply|rewrite|for questions?|for each|look at|think of|match|form)\b/i;
+  const QLINE = /^(?:question\s+)?(\d{1,3})\s*[.):]\s*(.*)$/i;
+  const gapRe = () => /\(\s*(\d{1,3})\s*\)\s*_{2,}|_{2,}\s*\(\s*(\d{1,3})\s*\)|\(\s*(\d{1,3})\s*\)(?=\s*[_…]{0,1}\s*[.,;:]?\s)/g;
+  /** "A. x  B. y" → {before, opts:[{key,text}]} when the letters run A, B, C… */
+  function splitOpts(s, from) {
+    s = strip(s);
+    const re = /(^|\t|\s{2,}|\s)\(?([A-H])\s*[.)]\s+/g, hits = [], f0 = (from || 'A').charCodeAt(0) - 65, first = String.fromCharCode(65 + f0);
+    let m;
+    while ((m = re.exec(s))) hits.push({ i: m.index + m[1].length, end: re.lastIndex, L: m[2] });
+    const seq = [];
+    for (const h of hits) { const want = String.fromCharCode(65 + f0 + seq.length); if (h.L === want) seq.push(h); }
+    if (!seq.length || (seq.length < 2 && !new RegExp('^\\s*\\(?' + first + '\\s*[.)]').test(s))) return null;
+    const opts = seq.map((h, k) => ({ key: h.L, text: tidy(s.slice(h.end, k + 1 < seq.length ? seq[k + 1].i : s.length)).replace(/^\*\*|\*\*$/g, '').trim() }));
+    return { before: s.slice(0, seq[0].i), opts };
+  }
+  const skillOf = t => /listen/i.test(t) ? 'listening' : /read/i.test(t) ? 'reading' : /writ/i.test(t) ? 'writing' : 'vocab_grammar';
+
+  function parse(L, fileName) {
+    const warnings = [], W = m => warnings.push(m);
+    const rows = L.map(l => ({ ...l, t: String(l.t || '').replace(/ /g, ' '), p: strip(l.t).replace(/ /g, ' ').trim() }));
+    // where the answer key starts: a heading "ANSWER KEY…", the first part heading repeated, or an answer grid
+    const firstPart = rows.findIndex(r => PART.test(r.p) && upperRatio(r.p) > 0.6);
+    let keyAt = rows.findIndex((r, i) => i > firstPart && firstPart >= 0 && KEYHEAD.test(r.p) && upperRatio(r.p) > 0.5);
+    if (keyAt < 0 && firstPart >= 0) { const h = rows[firstPart].p.toLowerCase(); keyAt = rows.findIndex((r, i) => i > firstPart + 3 && r.p.toLowerCase() === h); }
+    const grid = rows.findIndex(r => r.keyGrid);
+    if (grid >= 0 && (keyAt < 0 || grid < keyAt)) keyAt = grid;
+    if (keyAt < 0) keyAt = rows.length;
+    const body = rows.slice(0, keyAt), keyRows = rows.slice(keyAt);
+
+    // title from the heading block
+    const headEnd = body.findIndex(r => (PART.test(r.p) && upperRatio(r.p) > 0.6) || SEC.test(r.p));
+    const head = body.slice(0, headEnd < 0 ? 0 : headEnd).map(r => r.p.replace(/^[–—\-\s]+|[–—\-\s]+$/g, '')).filter(x => x && !/^_+$/.test(x));
+    let title = head.find(x => /\b(test|exam|practice)\b/i.test(x)) || '';
+    if (title && title.length < 22) { const nx = head[head.indexOf(title) + 1]; if (nx && /\d{4}/.test(nx) && nx.length < 30) title += ' ' + nx; }
+    title = tidy(title).replace(/^[–—-]\s*|\s*[–—-]$/g, '') || String(fileName || 'Imported exam').replace(/\.docx$/i, '');
+
+    // ---- structure: parts → sections (raw lines) ----
+    const parts = [];
+    let part = null, sec = null, secBase = null;
+    const newPart = t => { part = { title: tidy(strip(t)), sections: [] }; parts.push(part); sec = null; secBase = null; };
+    const newSec = (t, instr) => { if (!part) newPart(''); sec = { title: tidy(t), instr: instr ? [instr] : [], lines: [] }; part.sections.push(sec); };
+    for (const r of body.slice(Math.max(0, headEnd))) {
+      if (!r.p) { if (sec) sec.lines.push(r); continue; }
+      const pm = r.p.match(PART);
+      if (pm && upperRatio(pm[2]) > 0.6 && !QLINE.test(r.p) && !r.table) { newPart(r.p); continue; }
+      const sm = r.p.match(SEC);
+      if (sm && !r.table && r.p.length < 700 && !QLINE.test(r.p)) {
+        const rest = tidy(sm[3]).replace(/^\((\d+)\s*(points?|pts)\)\s*$/i, '');
+        secBase = sm[1][0].toUpperCase() + sm[1].slice(1).toLowerCase() + ' ' + sm[2];
+        newSec(secBase, rest && INSTR.test(rest) ? rest : rest ? null : null);
+        if (rest && !INSTR.test(rest) && !sec.instr.length) sec.instr.push(rest);
+        continue;
+      }
+      const ps = r.p.match(PASS);
+      if (ps) { const base = secBase || (sec && sec.title) || 'Section'; const ins = sec ? sec.instr.slice() : []; newSec(base + ' – ' + ps[1][0].toUpperCase() + ps[1].slice(1).toLowerCase() + ' ' + ps[2]); sec.instr = ins; continue; }
+      if (!sec) {
+        // a part without "Part 1 / Part A" headings: name its section after the part ("IV. WORD FORMS: SUPPLY…" → "Word forms")
+        const t = part && part.title ? part.title.replace(/^(?:PART\s+)?[IVX]{1,4}\s*[.:)]\s*/i, '').split(/[:(.]/)[0].trim() : '';
+        newSec(t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : 'Section');
+      }
+      // an instruction line after questions starts a new group (same title)
+      const hasGap = s => { const re = gapRe(); let m; while ((m = re.exec(s))) if (+(m[1] || m[2] || m[3]) > 0) return true; return false; }; // "(0)" = worked example
+      const isInstr = INSTR.test(r.p) && !QLINE.test(r.p) && !hasGap(r.p) && r.p.length < 400 && !splitOpts(r.p);
+      if (isInstr && (sec.instr.length === 0 && !sec.lines.some(x => x.p))) { sec.instr.push(r.p); continue; }
+      if (isInstr && sec.lines.some(x => QLINE.test(x.p)) && /^(mark|choose|for questions|read|identify)/i.test(r.p)) { const t = sec.title; newSec(t, r.p); continue; }
+      sec.lines.push(r);
+    }
+
+    // ---- each section → questions ----
+    const out = { title, parts: [] }, slots = [];
+    const addSlot = (num, q, kind, sectionRef) => slots.push({ num, q, kind, sec: sectionRef });
+    for (const P of parts) {
+      const OP = { title: P.title, sections: [] };
+      for (const S of P.sections) {
+        const res = buildSection(S, P, OP);
+        if (res) OP.sections.push(res);
+      }
+      if (OP.sections.length) out.parts.push(OP);
+    }
+
+    function buildSection(S, P, OP) {
+      const skill = skillOf(P.title + ' ' + S.title + ' ' + S.instr.join(' '));
+      // "IV. WORD FORMS: SUPPLY THE APPROPRIATE FORMS…" — no instruction line of its own: use the part title after ":"
+      let instr = tidy(strip(S.instr.join(' ')));
+      if (!instr && /:/.test(P.title)) { const t = P.title.split(':').slice(1).join(':').replace(/\(\s*\d+\s*(points?|pts)\s*\)\.?\s*$/i, '').trim(); if (t) instr = t[0] + t.slice(1).toLowerCase(); }
+      const ls = S.lines.filter(r => r.p !== '');
+      if (!ls.length) return null;
+      const OS = { title: S.title, instruction: instr, questions: [] };
+      const qIdx = ls.map((r, i) => (QLINE.test(r.p) ? i : -1)).filter(i => i >= 0);
+      const passageLines = ls.filter(r => !QLINE.test(r.p) && !splitOpts(r.p));
+      const gapNums = [];
+      for (const r of passageLines) { let m; const re = gapRe(); while ((m = re.exec(r.p))) { const g = +(m[1] || m[2] || m[3]); if (g > 0) gapNums.push(g); } } // (0) is the worked example
+      const optOnlyRows = ls.filter(r => { const q = r.p.match(QLINE), s = splitOpts(q ? q[2] : r.p); return s && !tidy(strip(s.before)) && s.opts.length >= 3; });
+      const singleOpt = ls.filter(r => { const s = splitOpts(r.p); return s && s.opts.length === 1 && !QLINE.test(r.p); });
+      const isErr = /mistake|error|incorrect/i.test(instr + ' ' + P.title + ' ' + S.title);
+      // fix gap numbers that break the sequence, e.g. "(7)" between 66 and 68
+      const fixMap = {};
+      for (let i = 1; i < gapNums.length - 1; i++) if (gapNums[i] !== gapNums[i - 1] + 1 && gapNums[i + 1] === gapNums[i - 1] + 2) { fixMap[gapNums[i]] = gapNums[i - 1] + 1; W(`${S.title}: gap (${gapNums[i]}) looks like a typo for (${gapNums[i - 1] + 1}); numbered as ${gapNums[i - 1] + 1}.`); gapNums[i] = gapNums[i - 1] + 1; }
+      // keepDot=false for sentence insertion: "(51) ______." — the inserted sentence brings its own full stop
+      const gapText = (s, fmt, keepDot = true) => s.replace(/\(\s*\*{0,2}\s*(\d{1,3})\s*\*{0,2}\s*\)\s*\*{0,2}\s*_{2,}\.?\s*\*{0,2}|_{2,}\s*\(\s*(\d{1,3})\s*\)/g, (m, a, b) => { const n = fixMap[a || b] || +(a || b); return fmt(n) + (keepDot && /\.\s*\**$/.test(m) ? '.' : '') + ' '; }).replace(/\s+([.,;:])/g, '$1').replace(/[ \t]+/g, ' ').trim();
+      const paraJoin = rs => rs.map(r => tidy(r.t)).filter(Boolean).join('\n\n');
+
+      if (gapNums.length && !qIdx.filter(i => !optOnlyRows.includes(ls[i])).length) {
+        const textRows = passageLines.filter(r => !/^\(?[A-L]\s*[.)]/.test(r.p) && !/^(extracts?|missing sentences|options)\b/i.test(r.p.replace(/[:\s]+$/, '')));
+        const wf = passageLines.some(r => /\(\s*\d{1,3}\s*\)\s*_{2,}\s*\(\s*[A-Z][A-Z\-]+\s*\)/.test(r.p));
+        if (wf) { // word formation inside a passage
+          const full = paraJoin(textRows), base = [];
+          const sents = full.replace(/\n\n/g, ' \n\n').split(/(?<=[.!?])\s+/);
+          for (const n of gapNums) {
+            const s = sents.find(x => new RegExp('\\(\\s*\\**' + n + '\\**\\s*\\)').test(strip(x))) || '';
+            const bw = (strip(s).match(new RegExp('\\(\\s*' + n + '\\s*\\)\\s*_{2,}\\s*\\(\\s*([A-Z][A-Z\\-]+)\\s*\\)')) || [])[1] || '';
+            base.push(bw);
+            const q = { title: String(n), type: 'word_formation', skill, points: 1, content: { text: tidy(strip(s).replace(/_{2,}/g, '______')), base_word: bw } };
+            OS.questions.push(q); addSlot(n, q, 'wf', OS);
+          }
+          OS.passage_md = tidy(full.replace(/_{2,}/g, '______')); OS.word_bank = base.filter(Boolean);
+          return OS;
+        }
+        // extracts / missing sentences: one lettered line each (A–L), whatever letter it starts with
+        const extracts = ls.filter(r => /^\s*\(?([A-L])\s*[.)]\s+\S/.test(r.p) && !(splitOpts(r.p) && splitOpts(r.p).opts.length > 1));
+        if (optOnlyRows.length >= Math.max(2, gapNums.length * 0.6)) { // cloze with A–D options
+          OS.passage_md = gapText(paraJoin(textRows), n => '___' + n + '___');
+          optOnlyRows.forEach((r, k) => {
+            const qm = r.p.match(QLINE), n = qm ? +qm[1] : gapNums[k];
+            const s = splitOpts(qm ? qm[2] : r.t.replace(/^\s*\**\s*\d{1,3}\s*[.):]\s*\**/, ''));
+            const q = { title: String(n), type: 'mcq', skill, points: 1, content: { prompt: `Choose the word that best fits gap (${n}).`, options: s.opts.map(o => ({ key: o.key, text: tidy(strip(o.text)) })) } };
+            OS.questions.push(q); addSlot(n, q, 'mcq', OS);
+          });
+          if (optOnlyRows.length !== gapNums.length) W(`${S.title}: ${gapNums.length} gaps but ${optOnlyRows.length} option rows — check this part.`);
+          return OS;
+        }
+        const ext = extracts.length ? extracts : singleOpt;
+        if (ext.length >= gapNums.length || /extracts?|missing sentences|paragraphs? (A|a)|sentences? A/i.test(instr + ' ' + ls.map(r => r.p).join(' ').slice(0, 99999).match(/extracts?:|missing sentences/i))) {
+          if (ext.length) { // paragraph / sentence insertion
+            const q = { title: gapNums[0] + '–' + gapNums[gapNums.length - 1], type: 'paragraph_gap', skill, points: gapNums.length,
+              content: { text: gapText(paraJoin(textRows.filter(r => !ext.includes(r))), n => '[' + n + ']', false), paragraphs: ext.map(r => { const m = r.p.match(/^\s*\(?([A-L])\s*[.)]\s+([\s\S]*)$/); return { key: m[1], text: tidy(m[2]) }; }) } };
+            OS.questions.push(q); gapNums.forEach(n => addSlot(n, q, 'slot', OS));
+            return OS;
+          }
+        }
+        // open gaps: one question for the whole text
+        const mw = instr.match(/no more than (one|two|three|four|five|\d) words?/i), one = /\bONE word\b/i.test(instr);
+        const numW = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+        const q = { title: gapNums[0] + '–' + gapNums[gapNums.length - 1], type: 'gap_fill', skill, points: gapNums.length, content: { text: gapText(paraJoin(textRows), n => '___' + n + '___') } };
+        if (mw) q.content.max_words = numW[mw[1].toLowerCase()] || +mw[1]; else if (one) q.content.max_words = 1;
+        OS.questions.push(q); gapNums.forEach(n => addSlot(n, q, 'blank', OS));
+        return OS;
+      }
+
+      if (!qIdx.length) {
+        if (isErr) { // error identification: the whole text
+          let text = paraJoin(ls.filter(r => !/^[\d\s\t]+$/.test(r.p) && !/^\(?0\)?\t/.test(r.p) && !/^(question|\(0\))\b/i.test(r.p) && !/^\*\*\d+\*\*$/.test(r.t.trim()) && r.p.split('\t').length < 3));
+          const ex = ls.find(r => /^\(0\)\t/.test(r.p));
+          if (ex) { const [, wrong, right] = ex.p.split('\t'); text = text.replace(/\(\s*0\s*\)\s*/, '').replace(new RegExp('\\*\\*\\[\\[' + wrong + '\\]\\]\\*\\*|\\[\\[' + wrong + '\\]\\]'), right || wrong); }
+          else if (/\(\s*0\s*\)/.test(text)) W(`${S.title}: the worked example (0) is still in the text.`);
+          const und = (text.match(/\[\[[^\]]+\]\]/g) || []);
+          if (und.length) W(`${S.title}: underlined ${und.join(', ')} kept in the text — if it is the worked example, fix it after importing.`);
+          const q = { title: '', type: 'error_id', skill, points: 0, content: { text: tidy(strip(text)).replace(/\n\n/g, ' ') } };
+          OS.questions.push(q); addSlot(null, q, 'err', OS);
+          return OS;
+        }
+        W(`${S.title || P.title}: no questions recognised (${ls.length} lines skipped).`);
+        return null;
+      }
+
+      // numbered questions (MCQ, word forms, rewriting)
+      const pre = ls.slice(0, qIdx[0]).filter(r => !splitOpts(r.p) || !/^\s*\(?A\s*[.)]/.test(r.p));
+      if (pre.length) OS.passage_md = paraJoin(pre);
+      for (let k = 0; k < qIdx.length; k++) {
+        const a = qIdx[k], b = k + 1 < qIdx.length ? qIdx[k + 1] : ls.length, head = ls[a], qm = head.t.match(/^\s*\**\s*(?:question\s+)?(\d{1,3})\s*[.):]\s*\**\s*([\s\S]*)$/i);
+        const n = +strip(head.p).match(QLINE)[1];
+        let promptRaw = qm ? qm[2] : head.t, opts = [], extra = [];
+        const inl = splitOpts(promptRaw);
+        if (inl && inl.opts.length >= 2) { opts = inl.opts; promptRaw = inl.before; }
+        for (const r of ls.slice(a + 1, b)) {
+          const s = splitOpts(r.t, String.fromCharCode(65 + opts.length));
+          if (s && (opts.length || /^\s*\(?A\s*[.)]/.test(strip(r.t)))) { opts = opts.concat(s.opts); continue; }
+          if (r.list && !strip(r.t).match(/^[A-H][.)]/) && extra.length === 0 && opts.length < 8 && ls.slice(a + 1, b).every(x => x.list)) { opts.push({ key: String.fromCharCode(65 + opts.length), text: r.t }); continue; }
+          extra.push(r);
+        }
+        let prompt = tidy([promptRaw, ...extra.map(r => r.t)].join('\n')).replace(/^\*\*\s*|\s*\*\*$/g, m => m.includes('**') && (promptRaw.match(/\*\*/g) || []).length % 2 ? '' : m);
+        const plain = strip(prompt);
+        if (opts.length >= 2) {
+          if (!plain.trim()) prompt = instr.split(/(?<=\.)\s/)[0] || 'Choose the correct answer.';
+          const q = { title: String(n), type: 'mcq', skill, points: 1, content: { prompt: tidy(prompt.replace(/\t+/g, ' ')), options: opts.map(o => ({ key: o.key, text: tidy(strip(o.text)) })) } };
+          OS.questions.push(q); addSlot(n, q, 'mcq', OS); continue;
+        }
+        const wfm = plain.match(/\(\s*([A-Z][A-Z\-]{2,})\s*\)\s*\.?\s*$/);
+        if (wfm && /_{2,}/.test(plain)) { const q = { title: String(n), type: 'word_formation', skill, points: 1, content: { text: tidy(plain.replace(/\t/g, ' ').replace(/_{2,}/g, '______')), base_word: wfm[1] } }; OS.questions.push(q); addSlot(n, q, 'wf', OS); continue; }
+        if (extra.length || /→|_{3,}/.test(plain)) { const q = { title: String(n), type: 'sentence_transformation', skill: /writ/i.test(P.title) ? 'writing' : skill, points: 1, content: { prompt: tidy(prompt.replace(/\t/g, ' ').replace(/_{4,}/g, '__________')) } }; OS.questions.push(q); addSlot(n, q, 'free', OS); continue; }
+        W(`${S.title}: question ${n} has no options — imported as an open question.`);
+        const q = { title: String(n), type: 'sentence_transformation', skill, points: 1, content: { prompt: tidy(prompt) } }; OS.questions.push(q); addSlot(n, q, 'free', OS);
+      }
+      return OS;
+    }
+
+    // ---- answer key ----
+    const segs = []; let seg = { head: '', items: [] }; segs.push(seg);
+    for (const r of keyRows) {
+      const p = r.p.trim(); if (!p || /in any order/i.test(p) || KEYHEAD.test(p) || /^(câu|chọn|question|questions|answers?|mistakes?|corrections?)$/i.test(p)) continue;
+      if (!r.keyGrid && ((PART.test(p) && upperRatio(p) > 0.6) || (SEC.test(p) && p.length < 60 && !/\d+\s*[.)]\s*\S+\t/.test(p)))) { seg = { head: p, items: [] }; segs.push(seg); continue; }
+      const cells = r.p.split('\t').map(x => x.trim()).filter(Boolean), nums = [];
+      // "Câu | 76 | 77 | …" with the answers listed underneath, one per row
+      if (/^(câu|question|questions|no\.?)$/i.test(cells[0] || '') && cells.length > 1 && cells.slice(1).every(c => /^\d{1,3}$/.test(c))) { seg.pend = cells.slice(1).map(Number); continue; }
+      if (seg.pend && seg.pend.length && !/^\d{1,3}\s*[.):]/.test(p)) { seg.items.push({ n: seg.pend.shift(), v: p }); continue; }
+      for (const c of cells) { const m = c.match(/^(\d{1,3})\s*[.):]?\s+(.+)$/) || c.match(/^(\d{1,3})\s*[.):]\s*(\S.*)$/); if (m && !(r.list && !r.table)) nums.push([+m[1], m[2]]); }
+      if (nums.length && (nums.length === cells.length || r.keyGrid)) nums.forEach(([n, v]) => seg.items.push({ n, v }));
+      else { const v = r.list ? p.replace(/^\s*(\d{1,3}|[A-Za-z])[.)]\s*/, '') : p; if (v.trim()) seg.items.push({ n: null, v: v.trim() }); }
+    }
+    const byNum = new Map(); slots.forEach(s => { if (s.num != null && !byNum.has(s.num)) byNum.set(s.num, s); });
+    const filled = new Set();
+    const put = (s, v) => { if (!s || filled.has(s)) return false; filled.add(s); s.v = v; return true; };
+    for (const sg of segs) for (const it of sg.items) if (it.n != null) put(byNum.get(it.n), it.v);
+    // numbered answers nobody claimed (e.g. 76–80 for an error-correction text) go to an unfilled error slot
+    const loose = segs.flatMap(sg => sg.items.filter(it => it.n != null && !byNum.has(it.n)));
+    const eSlot = slots.find(s => s.kind === 'err' && !filled.has(s));
+    if (eSlot && loose.length) { filled.add(eSlot); eSlot.v = loose.map(i => i.v); loose.forEach(i => (i.used = 1)); if (!eSlot.q.title) eSlot.q.title = loose[0].n + '–' + loose[loose.length - 1].n; }
+    const secSlots = os => slots.filter(s => s.sec === os);
+    const norm = s => strip(s).toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(part|section|i|ii|iii|iv|v|vi|vii|points?|pts)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    for (const sg of segs) {
+      const seq = sg.items.filter(i => i.n == null); if (!seq.length) continue;
+      const pm = sg.head.match(/\b(part|section|task)\s+([0-9]+|[A-Z])\b/i);
+      let targets = [];
+      if (pm) targets = out.parts.flatMap(P => P.sections).filter(S => new RegExp('^' + pm[1] + '\\s+' + pm[2] + '\\b', 'i').test(S.title));
+      if (!targets.length && sg.head) { const h = norm(sg.head).split(' ').filter(w => w.length > 3); const P = out.parts.find(P => h.some(w => norm(P.title).includes(w.replace(/s$/, '')))); if (P) targets = P.sections; }
+      if (!targets.length) targets = out.parts.flatMap(P => P.sections).filter(S => secSlots(S).some(s => !filled.has(s))).slice(0, 1);
+      const open = targets.flatMap(secSlots).filter(s => !filled.has(s));
+      const errSlot = open.find(s => s.kind === 'err');
+      if (errSlot) { filled.add(errSlot); errSlot.v = seq.map(i => i.v); continue; }
+      seq.forEach((it, k) => { if (open[k]) put(open[k], it.v); });
+      if (seq.length > open.length) W(`Answer key "${sg.head || 'list'}": ${seq.length - open.length} answer(s) left over.`);
+    }
+    for (const sg of segs) for (const it of sg.items) if (it.n != null && !byNum.has(it.n) && !it.used) W(`Answer key has ${it.n}. ${it.v} but no question ${it.n} was found.`);
+    // keys onto questions
+    // "vary / differ" → 2 answers; "effect(s)" → effect, effects
+    const alts = v => [...new Set(strip(v).split(/\s*\/\s*|\s*;\s*/).flatMap(x => { x = x.trim(); const m = x.match(/^(.*?)\(([a-z]{1,3})\)(.*)$/i); return m ? [m[1] + m[3], m[1] + m[2] + m[3]] : [x.replace(/^\(|\)$/g, '')]; }).map(x => x.trim()).filter(Boolean))];
+    for (const s of slots) {
+      const q = s.q, v = s.v;
+      if (v == null) continue;
+      if (s.kind === 'mcq') { const L = (strip(v).match(/\b([A-H])\b/) || [])[1]; if (L) q.key = { correct: [L] }; else W(`Question ${s.num}: answer "${v}" is not a letter.`); }
+      else if (s.kind === 'blank') { q.key = q.key || { blanks: {} }; q.key.blanks[s.num] = { accept: alts(v) }; }
+      else if (s.kind === 'slot') { q.key = q.key || { slots: {} }; const L = (strip(v).match(/\b([A-L])\b/) || [])[1]; if (L) q.key.slots[s.num] = L; }
+      else if (s.kind === 'wf') q.key = { base: q.content.base_word, accept: alts(v) };
+      else if (s.kind === 'free') q.key = { accept: alts(v) };
+      else if (s.kind === 'err') {
+        const toks = q.content.text.split(/\s+/), clean = w => w.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
+        const errs = []; let from = 0;
+        for (const raw of v) {
+          const m = strip(raw).match(/^(.+?)\s*(?:→|->|=>|\t|\s{2,}|,\s+)\s*(.+)$/); if (!m) { W(`Error correction: cannot read "${raw}".`); continue; }
+          const ws = m[1].trim().split(/\s+/).map(clean), find = st => { for (let i = st; i <= toks.length - ws.length; i++) if (ws.every((w, k) => clean(toks[i + k]) === w)) return i; return -1; };
+          let at = find(from); if (at < 0) at = find(0);
+          if (at < 0) { W(`Error correction: "${m[1]}" is not in the text.`); continue; }
+          let count = 0; for (let i = find(0); i >= 0; i = find(i + 1)) count++;
+          if (count > 1) W(`Error correction: "${m[1]}" appears ${count} times; using the one after the previous mistake — check it.`);
+          // "preserving, preserve / preserving, to preserve" → accept preserve, to preserve (never the mistake itself)
+          const acc = [...new Set(m[2].split(/\s*\/\s*|\s*,\s*(?=[a-z])/i).map(x => x.trim()).filter(x => x && clean(x) !== ws.join(' ')))];
+          errs.push({ tokens: ws.map((_, k) => at + k), accept: acc }); from = at + ws.length;
+        }
+        q.key = { errors: errs }; q.content.count = errs.length; q.points = errs.length;
+        const nums = slots.filter(x => x.sec === s.sec);
+        if (!q.title) { const ins = (s.sec.instruction.match(/questions?\s+(\d+)\s*[-–]\s*(\d+)/i) || []); q.title = ins[1] ? ins[1] + '–' + ins[2] : 'Error correction'; }
+      }
+    }
+    for (const s of slots) if (s.kind === 'err' && !s.q.title) s.q.title = 'Error correction';
+    const missing = [...new Set(slots.filter(s => !s.q.key).map(s => s.q.title))];
+    const qs = out.parts.flatMap(P => P.sections.flatMap(S => S.questions));
+    return { exam: out, warnings, report: { questions: qs.length, missingKeys: missing, types: qs.reduce((m, q) => (m[q.type] = (m[q.type] || 0) + 1, m), {}) } };
+  }
+  return { read, parse, lines, unzip };
+})();
+
+// ----- Import page: accept .docx too; the exam then goes through the same review + import as a .json file
+DX.inflate=async d=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+let DXR=null;
+async function impDocx(f){const o=$("#imp");if(o)o.innerHTML='<div class="card impr"><p class="hint" style="margin:0">Reading the Word file…</p></div>';
+ try{if(typeof DecompressionStream=="undefined")throw new Error("This browser is too old to read Word files. Update it, or use a .json file.");
+  const L=await DX.read(await f.arrayBuffer(),DX.inflate);DXR=DX.parse(L,f.name)}catch(e){impErr(e&&e.message||"Could not read this Word file.");return}
+ if(!DXR.report.questions){impErr("No questions were recognised in this Word file. Check that questions are numbered (1. 2. …) and options are written A. B. C. D.");return}
+ f.__exam=DXR.exam;impRead(f);await new Promise(r=>setTimeout(r,0));const box=$("#imp .impr");if(!box)return;
+ const qs=DXR.exam.parts.flatMap(p=>p.sections.flatMap(s=>s.questions)),TN={mcq:"Multiple choice",gap_fill:"Gap fill",word_formation:"Word formation",error_id:"Error correction",paragraph_gap:"Sentence / paragraph insertion",sentence_transformation:"Rewriting (you grade)"};
+ const ans=q=>{const k=q.key;if(!k)return'<span class="badc">no answer</span>';if(k.correct)return esc(k.correct.join(", "));if(k.blanks)return esc(Object.entries(k.blanks).map(([n,v])=>n+": "+v.accept.join(" / ")).join(" · "));if(k.slots)return esc(Object.entries(k.slots).map(([n,v])=>n+"→"+v).join(" · "));if(k.errors){const t=q.content.text.split(/\s+/);return esc(k.errors.map(e=>e.tokens.map(i=>t[i]).join(" ")+" → "+e.accept.join(" / ")).join(" · "))}return esc((k.accept||[]).join(" / "))};
+ const what=q=>q.type=="mcq"||q.type=="sentence_transformation"?q.content.prompt:q.content.text;
+ const cnt=q=>q.type=="gap_fill"||q.type=="paragraph_gap"?Object.keys((q.key&&(q.key.blanks||q.key.slots))||{}).length||1:q.type=="error_id"?(q.content.count||1):1;
+ box.insertAdjacentHTML("beforeend",`<div class="dxr"><label class="dxt"><span>Exam title</span><input type="text" id="dxtitle" maxlength="200" value="${esc(DXR.exam.title)}" oninput="EX.title=this.value"></label>
+ <b class="dxh">What was recognised in the Word file</b><div class="dxs">${DXR.exam.parts.map(p=>`<div class="dxp"><b>${esc(p.title)}</b>${p.sections.map(s=>{const c={};s.questions.forEach(q=>c[q.type]=(c[q.type]||0)+1);
+   return`<div class="dxsec"><span class="grow">${esc(s.title)}${s.passage_md?' <span class="hint">· with a passage</span>':""}</span><span class="hint">${Object.entries(c).map(([t,k])=>(TN[t]||t)+(k>1?" ×"+k:"")).join(", ")}</span><b>${s.questions.reduce((a,q)=>a+cnt(q),0)} q.</b></div>`}).join("")}</div>`).join("")}</div>
+ ${DXR.warnings.length?`<div class="iwarn dxw"><b>Please check (${DXR.warnings.length})</b>${DXR.warnings.map(w=>`<span>• ${esc(w)}</span>`).join("")}</div>`:'<p class="iok">✓ No problems found while reading the file</p>'}
+ <details class="dxd"><summary data-role="dx-all">Show every question and its answer (${qs.length})</summary><div class="dxl">${qs.map(q=>`<div class="dxq"><b>${esc(q.title)}</b><span class="grow">${esc(String(what(q)||"").replace(/\*\*|\[\[|\]\]/g,"").slice(0,160))}${q.type=="mcq"?`<small class="hint">${q.content.options.map(o=>o.key+". "+esc(o.text)).join("   ")}</small>`:""}</span><span class="dxa">${ans(q)}</span></div>`).join("")}</div></details>
+ <p class="hint">After importing you can still fix any question in Library → the test → Questions.</p><div class="acts" style="justify-content:flex-start"><button class="btn" data-role="dx-json" onclick="impDxJson()">⇩ Download as .json</button></div></div>`)}
+function impDxJson(){if(!EX)return;const b=new Blob([JSON.stringify(EX,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(EX.title||"exam").replace(/[\\/:*?"<>|]+/g," ").slice(0,80)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 </script>
 </body></html>

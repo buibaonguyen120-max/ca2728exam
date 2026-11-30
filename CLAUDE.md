@@ -61,6 +61,14 @@ Teacher/user speaks **Vietnamese**; UI is English with some bilingual text (pare
 - Flashcards teacher view (`VIEW=="t"`): deck page shows "Class progress" (`deckClassProg`, per assigned class) and hides the
   study modes in a "Try the study modes yourself" `<details>`; deck list shows assigned classes instead of own progress.
 - Exam saving: a non-network rejection from `save_answer` calls `badAns(id,msg)` (red toast, `R.bad`), not a silent drop.
+- Import from Word (.docx): `<script id="docx-js">` + `docx-css` at the end of index.html. `DX.read(bytes, inflate)` unzips with
+  `DecompressionStream` (no library), reads paragraphs/tables/**bold**/[[underline]], writes out Word auto-numbering (lists that share
+  an abstractNum continue counting; `lvlOverride` may redefine the level) and soft line breaks. `DX.parse(lines)` → `{exam, warnings,
+  report}` in the same JSON as a .json import (types mcq, gap_fill, word_formation, error_id, paragraph_gap, sentence_transformation),
+  answer key from "N. X" lines, "Câu/Chọn" grids, or unnumbered lists matched to "Part N". `impRead` sends .docx to `impDocx`, then the
+  usual review + `import_exam`. Check changes with `node tools/docx-check.js [file.docx] [--json out.json]` (runs the code inside
+  index.html). Samples: the 3 teacher exams (Dec/Oct 2026, B2+) — Dec matches the hand-made JSON on 59/70 items; the rest differ
+  because of the Word file itself (stray quote in 59, the word-form key 91–100 belongs to another text).
 - Inline handlers: never write `onclick="open(...)"` — inside an HTML attribute `open` resolves to `document.open` and
   wipes the page. Use `window.open(...)` (the app's `open` replaces window.open).
   - 11 import_exam keeps passages/word bank; audio bucket + policies.
